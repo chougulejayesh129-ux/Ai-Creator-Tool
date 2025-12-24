@@ -1,0 +1,187 @@
+/* ========================= AUTH PAGE BACKGROUND ========================= */
+.auth-page {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 9999;
+  overflow-y: auto;
+}
+
+.auth-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkAjh7vGiHa50MVpO3an4dfj5818K99wATEKfFkTkZtvGljwWjB6lGnHvAqITYrplGe8E&usqp=CAU");
+  background-size: cover;
+  background-position: center;
+  filter: blur(8px);
+  transform: scale(1.1);
+  z-index: -1;
+}
+
+/* ========================= AUTH CONTAINER ========================= */
+.auth-container {
+  width: 100%;
+  max-width: 380px;
+  padding: 32px 26px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+  color: #ece4e4;
+  text-align: center;
+}
+
+/* ========================= HEADINGS ========================= */
+.auth-container h1 {
+  font-size: 32px;
+  color: #fff;
+}
+
+.subtitle {
+  margin: 16px 0 22px;
+  color: #ccc;
+  font-size: 14px;
+}
+
+/* ========================= MESSAGES ========================= */
+.error {
+  background: rgba(255, 0, 0, 0.3);
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: #ffaaaa;
+}
+
+.success {
+  background: rgba(0, 255, 150, 0.25);
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: #aaffdd;
+}
+
+/* ========================= FORM ========================= */
+form {
+  text-align: left;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #fff;
+  font-size: 15px;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.25);
+}
+
+/* ========================= PASSWORD + EYE ========================= */
+.password-group {
+  position: relative;
+}
+
+.password-group input {
+  padding-right: 42px;
+}
+
+.eye-btn {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #fff;
+  font-size: 18px;
+}
+
+.eye-btn:hover {
+  color: #00bfff;
+}
+
+/* ========================= FORGOT PASSWORD ========================= */
+.forgot-password {
+  text-align: right;
+  margin: -6px 0 14px;
+}
+
+.forgot-password button {
+  background: none;
+  border: none;
+  color: #00bfff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.forgot-password button:hover {
+  text-decoration: underline;
+}
+
+/* ========================= SUBMIT BUTTON ========================= */
+button[type="submit"] {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #14c8e3, #14c8e3);
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+}
+
+button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ========================= TOGGLE LOGIN ========================= */
+.toggle-login {
+  margin-top: 22px;
+  text-align: center;
+}
+
+.toggle-login button {
+  background: none;
+  border: none;
+  color: #39b6df;
+  cursor: pointer;
+}
+
+/* ========================= BACK HOME ========================= */
+.back-home {
+  margin-top: 18px;
+  text-align: center;
+}
+
+.back-home a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+/* ========================= MOBILE ========================= */
+@media (max-width: 480px) {
+  .auth-container {
+    padding: 24px 18px;
+  }
+
+  .auth-container h1 {
+    font-size: 26px;
+  }
+}
