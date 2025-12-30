@@ -54,19 +54,22 @@ const CinematicSidebar = () => {
 
         <nav className="sidebar-nav">
           <Link to="/" className="nav-link" onClick={closeSidebar}>
-            🏠 Dashboard
+             Dashboard
           </Link>
 
           <Link to="/Features" className="nav-link" onClick={closeSidebar}>
-            ⚙️ Features
+             Features
           </Link>
 
           <Link to="/pricing" className="nav-link" onClick={closeSidebar}>
-            💰 Pricing
+             Pricing
           </Link>
 
           <Link to="/Support" className="nav-link" onClick={closeSidebar}>
-            📞 Support
+             Support
+          </Link>
+          <Link to="/auth" className="nav-link" onClick={closeSidebar}>
+            Signin/Login
           </Link>
         </nav>
       </aside>
