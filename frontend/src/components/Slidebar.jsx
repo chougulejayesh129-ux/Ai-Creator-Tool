@@ -25,9 +25,8 @@ const CinematicSidebar = () => {
   }, [isOpen]);
 
   // ── sirf allowed routes pe sidebar ────────────
-  const allowedRoutes = ["/", "/Features", "/pricing", "/Support"];
+  const allowedRoutes = ["/", "/features", "/pricing", "/support"];
   if (!allowedRoutes.includes(location.pathname)) return null;
-
   return (
     <>
       {/* ── toggle button ───────────────────────── */}

@@ -157,7 +157,8 @@ const AuthPage = () => {
         </div>
 
         {showSuccesMessageAfterSignUp && (
-          <div style={{
+          
+          <div className="success-popup" style={{
             position: 'fixed',
             top: '20px',
             right: '20px',

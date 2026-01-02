@@ -3,6 +3,7 @@ import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 
+
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { user, logout } = useAuth();
@@ -19,11 +20,13 @@ const Header = () => {
         : "";
     return first + last;
   };
+  
 
   const handleLogout = () => {
     logout();
     navigate("/", { replace: true });
   };
+
 
   return (
     <header className="header">
@@ -69,11 +72,13 @@ const Header = () => {
               <div className="profile-dropdown">
                 <p className="profile-name">{user.name}</p>
                 <button onClick={handleLogout}>Logout</button>
+
               </div>
             </div>
           )}
         </div>
       </div>
+      
 
       {/* ===== MOBILE NAVIGATION ===== */}
       {isMenuOpen && (
@@ -107,8 +112,10 @@ const Header = () => {
             )}
           </nav>
         </div>
+       
       )}
     </header>
+    
   );
 };
 
