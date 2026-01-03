@@ -27,6 +27,7 @@ const CinematicSidebar = () => {
   // ── sirf allowed routes pe sidebar ────────────
   const allowedRoutes = ["/", "/features", "/pricing", "/support"];
   if (!allowedRoutes.includes(location.pathname)) return null;
+
   return (
     <>
       {/* ── toggle button ───────────────────────── */}
@@ -56,7 +57,7 @@ const CinematicSidebar = () => {
              Dashboard
           </Link>
 
-          <Link to="/Features" className="nav-link" onClick={closeSidebar}>
+          <Link to="/features" className="nav-link" onClick={closeSidebar}>
              Features
           </Link>
 
@@ -64,11 +65,11 @@ const CinematicSidebar = () => {
              Pricing
           </Link>
 
-          <Link to="/Support" className="nav-link" onClick={closeSidebar}>
+          <Link to="/support" className="nav-link" onClick={closeSidebar}>
              Support
           </Link>
           <Link to="/auth" className="nav-link" onClick={closeSidebar}>
-            Signin/Login
+             Signin/Login
           </Link>
         </nav>
       </aside>
