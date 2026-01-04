@@ -191,3 +191,10 @@
     font-size: 17px;
   }
 }
+/* sirf sidebar ke liye */
+.sidebar .nav-link.active {
+  background:#007bff;
+  color:#fff;
+  font-weight:600;
+}
+

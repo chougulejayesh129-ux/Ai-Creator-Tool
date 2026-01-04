@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { useLocation, Link } from "react-router-dom";
+import { useLocation, NavLink } from "react-router-dom";
 import "../styles/Slidebar.css";
 
 const CinematicSidebar = () => {
@@ -10,39 +10,37 @@ const CinematicSidebar = () => {
   const toggleSidebar = () => setIsOpen((prev) => !prev);
   const closeSidebar = () => setIsOpen(false);
 
-  // ── ESC key se close ─────────────────────────
   useEffect(() => {
-    const closeOnEscape = (e) => {
-      if (e.key === "Escape") setIsOpen(false);
-    };
+    const closeOnEscape = (e) => e.key === "Escape" && setIsOpen(false);
     document.addEventListener("keydown", closeOnEscape);
     return () => document.removeEventListener("keydown", closeOnEscape);
   }, []);
 
-  // ── focus for accessibility ──────────────────
   useEffect(() => {
     if (isOpen && sidebarRef.current) sidebarRef.current.focus();
   }, [isOpen]);
 
-  // ── sirf allowed routes pe sidebar ────────────
-  const allowedRoutes = ["/", "/features", "/pricing", "/support"];
-  if (!allowedRoutes.includes(location.pathname)) return null;
+  const allowedRoutes = [
+    "/",
+    "/features",
+    "/pricing",
+    "/support",
+    "/dashboard"
+  ];
+
+  if (!allowedRoutes.includes(location.pathname.toLowerCase())) return null;
 
   return (
     <>
-      {/* ── toggle button ───────────────────────── */}
       <button
         className={`sidebar-toggle ${isOpen ? "active" : ""}`}
         onClick={toggleSidebar}
         aria-label="Toggle sidebar"
         aria-expanded={isOpen}
       >
-        <span></span>
-        <span></span>
-        <span></span>
+        <span></span><span></span><span></span>
       </button>
 
-      {/* ── sidebar ─────────────────────────────── */}
       <aside
         className={`sidebar ${isOpen ? "open" : ""}`}
         ref={sidebarRef}
@@ -53,28 +51,50 @@ const CinematicSidebar = () => {
         </div>
 
         <nav className="sidebar-nav">
-          <Link to="/" className="nav-link" onClick={closeSidebar}>
-             Dashboard
-          </Link>
 
-          <Link to="/features" className="nav-link" onClick={closeSidebar}>
-             Features
-          </Link>
+          <NavLink 
+            to="/" 
+            className="nav-link"
+            onClick={closeSidebar}
+          >
+            Dashboard
+          </NavLink>
 
-          <Link to="/pricing" className="nav-link" onClick={closeSidebar}>
-             Pricing
-          </Link>
+          <NavLink 
+            to="/features"
+            className="nav-link"
+            onClick={closeSidebar}
+          >
+            Features
+          </NavLink>
 
-          <Link to="/support" className="nav-link" onClick={closeSidebar}>
-             Support
-          </Link>
-          <Link to="/auth" className="nav-link" onClick={closeSidebar}>
-             Signin/Login
-          </Link>
+          <NavLink 
+            to="/pricing"
+            className="nav-link"
+            onClick={closeSidebar}
+          >
+            Pricing
+          </NavLink>
+
+          <NavLink 
+            to="/support"
+            className="nav-link"
+            onClick={closeSidebar}
+          >
+            Support
+          </NavLink>
+
+          <NavLink 
+            to="/auth"
+            className="nav-link"
+            onClick={closeSidebar}
+          >
+            Signin/Login
+          </NavLink>
+
         </nav>
       </aside>
 
-      {/* ── overlay click se close ───────────────── */}
       {isOpen && <div className="sidebar-overlay" onClick={closeSidebar} />}
     </>
   );
