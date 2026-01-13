@@ -25,29 +25,71 @@
 }
 
 /* ========================= AUTH CONTAINER ========================= */
+/* ========================= AUTH CONTAINER ========================= */
 .auth-container {
   width: 100%;
-  max-width: 380px;
-  padding: 32px 26px;
+  max-width: 380px;          /* desktop/laptop size */
+  padding: 28px 24px;        /* desktop padding */
   border-radius: 16px;
   background: rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(10px);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
   color: #ece4e4;
   text-align: center;
+  transition: all 0.3s ease;
 }
 
 /* ========================= HEADINGS ========================= */
 .auth-container h1 {
-  font-size: 32px;
+  font-size: 28px;          /* desktop heading */
   color: #fff;
+  margin-bottom: 14px;
 }
 
 .subtitle {
-  margin: 16px 0 22px;
+  margin: 10px 0 16px;     /* desktop spacing */
   color: #ccc;
-  font-size: 14px;
+  font-size: 13px;
 }
+
+/* ========================= RESPONSIVE ========================= */
+
+/* Tablet */
+@media (max-width: 768px) {
+  .auth-container {
+    max-width: 300px;       /* tablet smaller */
+    padding: 20px 16px;
+  }
+
+  .auth-container h1 {
+    font-size: 24px;
+  }
+
+  .subtitle {
+    font-size: 12px;
+    margin: 8px 0 14px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .auth-container {
+    max-width: 260px;       /* very small phone */
+    padding: 16px 12px;
+    border-radius: 12px;
+  }
+
+  .auth-container h1 {
+    font-size: 20px;
+  }
+
+  .subtitle {
+    font-size: 11px;
+    margin: 6px 0 12px;
+  }
+}
+
+
 
 /* ========================= MESSAGES ========================= */
 .error {
@@ -87,6 +129,12 @@ form {
   color: #fff;
   font-size: 15px;
   box-shadow: 0 0 10px rgba(255, 255, 255, 0.25);
+  transition: box-shadow 0.3s ease;
+}
+
+.form-group input:hover,
+.password-group input:hover {
+  box-shadow: 0 0 12px rgba(0, 191, 255, 0.4);
 }
 
 /* ========================= PASSWORD + EYE ========================= */
@@ -143,6 +191,12 @@ button[type="submit"] {
   font-weight: 600;
   color: #fff;
   cursor: pointer;
+  transition: 0.3s ease, transform 0.2s ease;
+}
+
+button[type="submit"]:hover:not(:disabled) {
+  background: linear-gradient(135deg, #0ab9d6, #00d4ff);
+  transform: translateY(-1px);
 }
 
 button[type="submit"]:disabled {
@@ -163,7 +217,6 @@ button[type="submit"]:disabled {
   cursor: pointer;
 }
 
-/* ========================= BACK HOME ========================= */
 .back-home {
   margin-top: 18px;
   text-align: center;
@@ -175,20 +228,14 @@ button[type="submit"]:disabled {
   font-size: 15px;
 }
 
-/* ========================= MOBILE ========================= */
-@media (max-width: 480px) {
-  .auth-container {
-    padding: 24px 18px;
-  }
-
-  .auth-container h1 {
-    font-size: 26px;
-  }
+.error-text {
+  color: #ff6b6b;
+  font-size: 13px;
+  margin-top: 6px;
+  display: block;
 }
 
-/* Pop up msg after signup  */
-
-/* Animation */
+/* ========================= ANIMATIONS ========================= */
 @keyframes slideIn {
   from {
     opacity: 0;
@@ -200,23 +247,191 @@ button[type="submit"]:disabled {
   }
 }
 
-/* 📱 Mobile responsive */
+/* ========================= RESPONSIVE ========================= */
+
+/* Tablets & smaller laptops */
+@media (max-width: 800px) {
+  .auth-container {
+    padding: 24px 20px;
+    margin: 5px 20px;
+    max-width: 1px;
+  }
+
+  .auth-container h1 {
+    font-size: 28px;
+  }
+
+  .subtitle {
+    font-size: 13px;
+  }
+}
+
+/* Mobile */
 @media (max-width: 768px) {
+  .auth-container {
+    padding: 20px 16px;
+    margin: 5px 16px;
+    max-width: 300px;
+  }
+
+  .auth-container h1 {
+    font-size: 24px;
+  }
+
+  .subtitle {
+    font-size: 12px;
+  }
+
+  .form-group input {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  button[type="submit"] {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .toggle-login button {
+    font-size: 13px;
+  }
+
+  .back-home a {
+    font-size: 13px;
+  }
+
+  .forgot-password button {
+    font-size: 12px;
+  }
+
   .success-popup {
     top: 10px;
     right: 10px;
-    left: 10px;        /* center adjust */
-    max-width: none;   /* full width allowed */
+    left: 10px;
+    max-width: none;
     font-size: 14px;
     padding: 12px 14px;
   }
 }
 
-/* 📱 Very small phones */
+/* Very small phones */
 @media (max-width: 480px) {
+  .auth-container {
+    padding: 16px 12px;
+    margin: 5px 10px;
+    border-radius: 12px;
+  }
+
+  .auth-container h1 {
+    font-size: 20px;
+  }
+
+  .subtitle {
+    font-size: 11px;
+  }
+
+  .form-group input {
+    padding: 8px;
+    font-size: 13px;
+  }
+
+  button[type="submit"] {
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  .toggle-login button {
+    font-size: 12px;
+  }
+
+  .back-home a {
+    font-size: 12px;
+  }
+
+  .forgot-password button {
+    font-size: 11px;
+  }
+
   .success-popup {
     font-size: 13px;
     padding: 10px 12px;
     border-radius: 8px;
   }
+}
+
+/* ========================= SIGNUP SUCCESS POPUP ========================= */
+.signup-popup {
+  position: relative;
+  background: rgba(0, 200, 150, 0.85);
+  color: #fff;
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  text-align: center;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.signup-popup button {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* ========================= PASSWORD TIP ========================= */
+.password-tip {
+  font-size: 12px;
+  margin-top: 6px;
+  display: block;
+  color: #00ffcc;
+}
+
+/* ========================= HOVER EFFECTS ========================= */
+.toggle-login button:hover {
+  color: #00ffff;
+  text-decoration: underline;
+}
+
+.back-home a:hover {
+  color: #00ffff;
+  text-decoration: underline;
+}
+
+button[type="submit"]:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+/* Input hover */
+.form-group input:hover,
+.password-group input:hover {
+  box-shadow: 0 0 14px rgba(0, 191, 255, 0.5);
+}
+.password-tips {
+  margin-top: 4px;
+  padding-left: 2px;
+  font-size: 11px;
+  color: #9e9e9e;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;   /* 🔥 spacing slightly increased */
+  align-items: center;
+  white-space: normal;
+}
+
+.password-tips p {
+  margin: 0;
+  line-height: 1.2;
+  display: flex;
+  gap: 6px;   /* 🔥 icon aur text ke beech bhi little spacing */
+  align-items: center;
+  transition: 0.2s ease;
+}
+
+.password-tips p.valid {
+  color: #1dbf73;
+  font-weight: 500;
 }

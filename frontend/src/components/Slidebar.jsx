@@ -25,7 +25,6 @@ const CinematicSidebar = () => {
     "/features",
     "/pricing",
     "/support",
-    "/dashboard"
   ];
 
   if (!allowedRoutes.includes(location.pathname.toLowerCase())) return null;
