@@ -6,7 +6,7 @@ import { useAuth } from "../context/AuthContext";
 import "../styles/AuthPage.css";
 
 const AuthPage = () => {
-  const { login, signup, loading, user } = useAuth();
+  const { login, signup, loading, user, resetPassword } = useAuth();
   const navigate = useNavigate();
   const errorTimerRef = useRef(null);
 
@@ -39,7 +39,7 @@ const AuthPage = () => {
       newErrors.name = "Username is required";
     if (!formData.email.trim())
       newErrors.email = "Email is required";
-    if (!formData.password)
+    if (!formData.password && isLogin)
       newErrors.password = "Password is required";
     if (!isLogin && !formData.confirmPassword)
       newErrors.confirmPassword = "Confirm your password";
@@ -52,7 +52,7 @@ const AuthPage = () => {
         newErrors.email = "Invalid email format";
       }
 
-      if (formData.password.length > 15) {
+      if (formData.password && formData.password.length > 15) {
         newErrors.password = "Password cannot exceed 15 characters";
       }
 
@@ -72,7 +72,7 @@ const AuthPage = () => {
         if (formData.name && !/^[A-Za-z ]+$/.test(formData.name))
           newErrors.name = "Only alphabets allowed";
       } else {
-        if (formData.password.length < 6)
+        if (formData.password && formData.password.length < 6)
           newErrors.password = "Minimum 6 characters required";
       }
     }
@@ -111,6 +111,24 @@ const AuthPage = () => {
       delete updated[name];
       return updated;
     });
+  };
+
+  const handleForgotPassword = async () => {
+    if (!formData.email) {
+      setErrors({ email: "Enter email to reset password" });
+      return;
+    }
+
+    try {
+      await resetPassword(formData.email);
+      setSuccessMessage("Password reset link sent to your email");
+
+      setTimeout(() => {
+        setSuccessMessage("");
+      }, 2000);
+    } catch (err) {
+      setErrors({ general: err.message || "Failed to send reset email" });
+    }
   };
 
   const handleSubmit = async (e) => {
@@ -184,7 +202,6 @@ const AuthPage = () => {
             {errors.email && <span className="error-text">{errors.email}</span>}
           </div>
 
-          {/* PASSWORD */}
           <div className="form-group">
             <div className="password-input-wrapper">
               <input
@@ -207,12 +224,18 @@ const AuthPage = () => {
             )}
           </div>
 
+          {isLogin && (
+            <div className="forgot-password">
+              <button type="button" onClick={handleForgotPassword}>
+                Forgot Password?
+              </button>
+            </div>
+          )}
+
           {!isLogin && (
             <div className="password-tips vertical">
               <p className={passwordRules.length ? "valid" : ""}>✓ 8 characters</p>
-              <p className={passwordRules.uppercase ? "valid" : ""}>
-                ✓ One uppercase
-              </p>
+              <p className={passwordRules.uppercase ? "valid" : ""}>✓ One uppercase</p>
               <p className={passwordRules.number ? "valid" : ""}>✓ One number</p>
               <p className={passwordRules.symbol ? "valid" : ""}>✓ One symbol</p>
             </div>
