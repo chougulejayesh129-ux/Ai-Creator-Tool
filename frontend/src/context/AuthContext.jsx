@@ -80,6 +80,9 @@ export function AuthProvider({ children }) {
       const storedUsers = JSON.parse(localStorage.getItem("users")) || [];
       if (storedUsers.find((u) => u.email === email))
         throw new Error("User with this email already exists");
+      if (password.length > 15)
+  throw new Error("Password cannot exceed 15 characters");
+
 
       // 5️⃣ Create new user
       const newUser = {
