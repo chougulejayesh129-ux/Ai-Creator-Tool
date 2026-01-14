@@ -9,13 +9,23 @@ const Dashboard = () => {
   const [showWelcomeBonus, setShowWelcomeBonus] = useState(false);
 
   // Check if user is new and show welcome message
-  useEffect(() => {
-    if (user?.isNewUser && user?.credits === 10) {
-      setShowWelcomeBonus(true);
-      // Hide welcome message after 5 seconds
-      setTimeout(() => setShowWelcomeBonus(false), 5000);
-    }
-  }, [user]);
+ useEffect(() => {
+  const hasSeenWelcome = localStorage.getItem("welcome_seen");
+
+  if (
+    user?.isNewUser &&
+    user?.credits === 10 &&
+    !hasSeenWelcome
+  ) {
+    setShowWelcomeBonus(true);
+    localStorage.setItem("welcome_seen", "true");
+
+    setTimeout(() => {
+      setShowWelcomeBonus(false);
+    }, 2000);
+  }
+}, [user]);
+
 
   // Get actual credits - never fallback to 10, only 0
   const actualCredits = user?.credits ?? 0;
