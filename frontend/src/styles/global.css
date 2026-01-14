@@ -955,6 +955,14 @@ p {
     font-size: 14px;
   }
 
+   .mobile-nav .mobile-logout {
+    font-size: 12.5px;
+    padding: 50px 8px;
+    width: auto;
+    display: flex;
+    justify-content: center;
+  }
+
   .profile-dropdown {
     right: -10px;
     min-width: 160px;
@@ -965,18 +973,51 @@ p {
    SMALL DEVICES
 ===================== */
 @media (max-width: 480px) {
-  .profile-dropdown {
+.profile-dropdown {
     position: fixed;
     top: 70px;
-    right: 16px;
-    left: 16px;
-    width: auto;
+    right: 16px;   
+    left: auto;   
+    width: 150px;  
+    padding: 10px 16px;
     border-radius: 12px;
   }
+  .profile-name{
+    font-size: 13px;
+  }
+  
 
   .profile-dropdown button {
     font-size: 15px;
     padding: 10px;
+  }
+}
+.user-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+
+@media (max-width: 768px) {
+  .desktop-nav {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: block;
+  }
+
+  .header-content {
+    justify-content: space-between;
   }
 }
 

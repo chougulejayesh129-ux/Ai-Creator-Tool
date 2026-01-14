@@ -94,6 +94,7 @@ const AuthPage = () => {
 
       return;
     }
+    
 
     setFormData({ ...formData, [name]: value });
 
@@ -107,10 +108,24 @@ const AuthPage = () => {
     }
 
     setErrors((prev) => {
-      const updated = { ...prev };
-      delete updated[name];
-      return updated;
-    });
+  if (!prev) return {};
+
+  const updated = { ...prev };
+
+  // field ka error hatao
+  delete updated[name];
+
+  // jaise hi user type kare ya field blank kare
+  if (value.trim() === "") {
+    delete updated.general;
+  }
+
+  // typing pe bhi general error hatao
+  delete updated.general;
+
+  return Object.keys(updated).length ? updated : {};
+});
+
   };
 
   const handleForgotPassword = async () => {

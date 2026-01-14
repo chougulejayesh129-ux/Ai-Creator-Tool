@@ -232,6 +232,7 @@ button[type="submit"]:disabled {
   color: #ff6b6b;
   font-size: 13px;
   margin-top: 6px;
+  margin-bottom: 5px;
   display: block;
 }
 
