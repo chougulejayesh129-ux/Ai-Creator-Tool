@@ -1,42 +1,103 @@
+/* ============================================
+   AI FEATURES SECTION – MODERN STYLING
+============================================ */
+
 /* Root Variables */
 :root {
-  --ai-ft-primary: #4f46e5;
-  --ai-ft-secondary: #6366f1;
-  --ai-ft-bg: #FFF8DC;
-  --ai-ft-text: #111827;
-  --ai-ft-gradient: linear-gradient(90deg, var(--ai-ft-primary), var(--ai-ft-secondary));
+  --ai-ft-primary: #6366f1;
+  --ai-ft-secondary: #ec4899;
+  --ai-ft-bg: #f4f4fb;
+  --ai-ft-text: #0f172a;
+  --ai-ft-muted: #6b7280;
+  --ai-ft-surface: #ffffff;
+  --ai-ft-surface-soft: #f9fafb;
+  --ai-ft-border: rgba(148, 163, 184, 0.45);
+  --ai-ft-gradient: linear-gradient(120deg, var(--ai-ft-primary), var(--ai-ft-secondary));
+  --ai-ft-gradient-soft: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(236, 72, 153, 0.1));
   --ai-ft-radius: 1.2rem;
+  --ai-ft-radius-lg: 2.5rem;
+  --ai-ft-shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.12);
+  --ai-ft-shadow-strong: 0 26px 70px rgba(15, 23, 42, 0.24);
 }
 
-/* Container */
+/* ============================================
+   CONTAINER
+============================================ */
+
 #ai-ft-container {
   font-family: "Poppins", sans-serif;
-  background: var(--ai-ft-bg);
+  background:
+    radial-gradient(circle at top left, rgba(129, 140, 248, 0.18), transparent 55%),
+    radial-gradient(circle at bottom right, rgba(236, 72, 153, 0.16), transparent 55%),
+    var(--ai-ft-bg);
   color: var(--ai-ft-text);
   text-align: center;
-  padding-bottom: 4rem;
+  padding-bottom: 0;
+  position: relative;
+  overflow: hidden;
 }
 
-/* Hero Section */
+/* ============================================
+   HERO SECTION
+============================================ */
+
 .ai-ft-hero {
-  padding: 6rem 2rem 4rem;
-  background: var(--ai-ft-gradient);
-  color: #fff;
+  position: relative;
+  padding: 6rem 2rem 4.25rem;
+  color: #0f172a;
   border-bottom-left-radius: 80px;
   border-bottom-right-radius: 80px;
+  overflow: hidden;
+}
+
+/* background gradient + soft shapes */
+.ai-ft-hero::before,
+.ai-ft-hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(40px);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.ai-ft-hero::before {
+  inset: -10% 20% auto -20%;
+  background:
+    radial-gradient(circle at 0 0, rgba(129, 230, 217, 0.7), transparent 60%);
+}
+
+.ai-ft-hero::after {
+  inset: auto -30% -20% 40%;
+  background:
+    radial-gradient(circle at 100% 100%, rgba(129, 140, 248, 0.8), transparent 55%);
+}
+
+/* subtle overlay gradient */
+.ai-ft-hero {
+  background:
+    linear-gradient(135deg, rgba(224, 242, 254, 0.92), rgba(238, 242, 255, 0.96)),
+    var(--ai-ft-gradient);
+  background-blend-mode: soft-light;
+}
+
+.ai-ft-hero > * {
+  position: relative;
+  z-index: 1;
 }
 
 .ai-ft-hero h1 {
-  font-size: 3rem;
-  max-width: 800px;
-  margin: 0 auto 1.5rem;
+  font-size: clamp(2.3rem, 4vw, 3rem);
+  max-width: 820px;
+  margin: 0 auto 1.2rem;
   font-weight: 700;
-  line-height: 1.2;
-  color: black;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  color: #020617;
 }
 
 .ai-ft-hero h1 span {
-  background: linear-gradient(90deg, #fff, #d1d5ff);
+  background: linear-gradient(90deg, #111827, #4f46e5, #ec4899);
   background-clip: text;
   color: transparent;
   -webkit-background-clip: text;
@@ -44,47 +105,96 @@
 }
 
 .ai-ft-hero p {
-  max-width: 600px;
+  max-width: 620px;
   margin: 0 auto;
-  font-size: 1.1rem;
-  opacity: 0.95;
-  color: black;
+  font-size: 1.02rem;
+  opacity: 0.96;
+  color: #1f2933;
 }
 
-/* Feature Grid */
+/* ============================================
+   FEATURE GRID
+============================================ */
+
 .ai-ft-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 2rem;
-  margin: 5rem auto;
-  max-width: 1200px;
+  margin: 4.5rem auto 4.75rem;
+  max-width: 1150px;
   padding: 0 2rem;
 }
 
+/* Base card */
 .ai-ft-card {
   position: relative;
-  background: #fff;
+  background:
+    linear-gradient(180deg, #ffffff, #f9fafb);
   border-radius: var(--ai-ft-radius);
-  padding: 2.5rem 1.5rem;
-  box-shadow: 0 10px 20px rgba(79, 70, 229, 0.1);
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  padding: 2.4rem 1.7rem;
+  box-shadow: var(--ai-ft-shadow-soft);
+  border: 1px solid var(--ai-ft-border);
+  overflow: hidden;
+
   opacity: 0;
-  transform: translateY(40px);
+  transform: translateY(40px) scale(0.98);
+  transition:
+    opacity 0.45s ease-out,
+    transform 0.45s ease-out,
+    box-shadow 0.35s ease-out,
+    border-color 0.35s ease-out,
+    background-color 0.35s ease-out;
 }
 
+/* reveal from JS */
 .ai-ft-card.active {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
+}
+
+/* glow layer */
+.ai-ft-card::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background:
+    radial-gradient(circle at 0 0, rgba(129, 140, 248, 0.18), transparent 55%),
+    radial-gradient(circle at 100% 100%, rgba(236, 72, 153, 0.16), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.35s ease-out;
+  pointer-events: none;
 }
 
 .ai-ft-card:hover {
-  transform: translateY(-10px) scale(1.03);
-  box-shadow: 0 15px 25px rgba(79, 70, 229, 0.2);
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: var(--ai-ft-shadow-strong);
+  border-color: rgba(129, 140, 248, 0.85);
+  background:
+    linear-gradient(180deg, #ffffff, #f3f4ff);
 }
 
+.ai-ft-card:hover::before {
+  opacity: 1;
+}
+
+/* Icon */
 .ai-ft-icon {
-  font-size: 3rem;
-  margin-bottom: 1rem;
+  width: 3.2rem;
+  height: 3.2rem;
+  margin: 0 auto 1rem;
+  border-radius: 1.1rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 1.7rem;
+  background: var(--ai-ft-gradient-soft);
+  color: var(--ai-ft-primary);
+}
+
+/* if you use emoji or icon directly, keep gradient text: */
+.ai-ft-icon span {
   background: var(--ai-ft-gradient);
   background-clip: text;
   color: transparent;
@@ -92,100 +202,182 @@
   -webkit-text-fill-color: transparent;
 }
 
+/* Titles and copy */
 .ai-ft-card h3 {
-  font-size: 1.4rem;
-  margin-bottom: 1rem;
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+  color: #020617;
 }
 
 .ai-ft-card p {
-  color: #4b5563;
-  font-size: 0.95rem;
-  line-height: 1.6;
+  color: var(--ai-ft-muted);
+  font-size: 0.96rem;
+  line-height: 1.7;
 }
 
-/* CTA Section */
+/* ============================================
+   CTA SECTION
+============================================ */
+
 .ai-ft-cta {
+  position: relative;
   background: var(--ai-ft-gradient);
   color: #fff;
   margin: 4rem auto;
-  border-radius: var(--ai-ft-radius);
-  padding: 3rem 2rem;
-  max-width: 800px;
-  transition: all 0.3s ease;
+  border-radius: var(--ai-ft-radius-lg);
+  padding: 3.1rem 2.4rem;
+  max-width: 820px;
+  box-shadow: var(--ai-ft-shadow-strong);
+  overflow: hidden;
+
   opacity: 0;
-  transform: translateY(40px);
+  transform: translateY(40px) scale(0.98);
+  transition:
+    opacity 0.45s ease-out,
+    transform 0.45s ease-out,
+    box-shadow 0.3s ease-out;
 }
 
+/* reveal from JS */
 .ai-ft-cta.active {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
+}
+
+/* glossy overlay */
+.ai-ft-cta::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(circle at 0 0, rgba(248, 250, 252, 0.4), transparent 60%),
+    radial-gradient(circle at 100% 100%, rgba(254, 226, 226, 0.3), transparent 60%);
+  mix-blend-mode: screen;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.ai-ft-cta > * {
+  position: relative;
+  z-index: 1;
 }
 
 .ai-ft-cta h2 {
   font-size: 2rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.7rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
 }
 
+.ai-ft-cta p {
+  font-size: 1rem;
+  opacity: 0.95;
+}
+
+/* CTA main button */
 .ai-ft-cta button.ai-ft-btn {
-  background: #fff;
-  color: var(--ai-ft-primary);
+  background: #ffffff;
+  color: #4f46e5;
   font-weight: 600;
   border: none;
-  padding: 0.9rem 2.2rem;
-  border-radius: 50px;
+  padding: 0.9rem 2.3rem;
+  border-radius: 999px;
   margin-top: 1.5rem;
   cursor: pointer;
-  transition: all 0.3s ease;
+  font-size: 0.98rem;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.45);
+  transition:
+    transform 0.22s ease-out,
+    box-shadow 0.28s ease-out,
+    background 0.26s ease-out,
+    color 0.26s ease-out;
 }
 
 .ai-ft-cta button.ai-ft-btn:hover {
-  background: var(--ai-ft-secondary);
-  color: #fff;
+  transform: translateY(-2px);
+  background: #0f172a;
+  color: #e5e7eb;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.8);
 }
 
-/* Footer */
+/* ============================================
+   FOOTER
+============================================ */
+
 .ai-ft-footer {
-  margin-top: 4rem;
-  padding: 2rem;
+  margin-top: 3rem;
+  padding: 2rem 2rem 3rem;
   font-size: 0.9rem;
-  color: #6b7280;
+  color: var(--ai-ft-muted);
 }
 
-/* Scroll Reveal Animation */
+/* ============================================
+   GENERIC SCROLL REVEAL UTILITY
+============================================ */
+
 .ai-ft-reveal {
   opacity: 0;
-  transform: translateY(40px);
-  transition: all 0.4s ease;
+  transform: translateY(40px) scale(0.98);
+  transition:
+    opacity 0.45s ease-out,
+    transform 0.45s ease-out;
 }
 
 .ai-ft-reveal.active {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
 }
 
-/* Premium Badge */
+/* ============================================
+   PREMIUM BADGE & CARD
+============================================ */
+
 .ai-ft-badge {
   position: absolute;
   top: 1rem;
   right: 1rem;
-  background: linear-gradient(90deg, #facc15, #f97316);
-  color: #fff;
-  padding: 0.3rem 0.8rem;
+  background: linear-gradient(120deg, #facc15, #f97316);
+  color: #111827;
+  padding: 0.28rem 0.85rem;
   font-size: 0.75rem;
-  font-weight: 600;
-  border-radius: 12px;
+  font-weight: 700;
+  border-radius: 999px;
   text-transform: uppercase;
+  letter-spacing: 0.08em;
+  box-shadow: 0 10px 24px rgba(180, 83, 9, 0.4);
 }
 
 /* Premium Card Highlight */
 .ai-ft-premium {
-  border: 2px solid var(--ai-ft-gradient);
-  box-shadow: 0 15px 35px rgba(99, 102, 241, 0.25);
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  border-radius: var(--ai-ft-radius);
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#ffffff, #f9fafb) padding-box,
+    var(--ai-ft-gradient) border-box;
+  box-shadow: 0 20px 45px rgba(79, 70, 229, 0.35);
+  position: relative;
+  z-index: 1;
+}
+
+.ai-ft-premium::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at top, rgba(129, 140, 248, 0.16), transparent 55%);
+  opacity: 0.7;
+  pointer-events: none;
 }
 
 .ai-ft-premium:hover {
-  box-shadow: 0 20px 40px rgba(99, 102, 241, 0.35);
+  box-shadow: 0 26px 65px rgba(79, 70, 229, 0.5);
 }
 
 /* Unlock Now Button (Premium Card) */
@@ -194,63 +386,75 @@
   background: var(--ai-ft-gradient);
   color: #fff;
   border: none;
-  padding: 0.6rem 1.5rem;
-  border-radius: 30px;
+  padding: 0.6rem 1.6rem;
+  border-radius: 999px;
   font-weight: 600;
+  font-size: 0.92rem;
   cursor: pointer;
-  transition: all 0.3s ease;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  transition:
+    transform 0.22s ease-out,
+    box-shadow 0.28s ease-out,
+    opacity 0.2s ease-out;
 }
 
 .ai-ft-btn-small:hover {
-  transform: scale(1.05);
-  box-shadow: 0 5px 15px rgba(79, 70, 229, 0.4);
+  transform: translateY(-1px) scale(1.04);
+  opacity: 0.96;
+  box-shadow: 0 12px 30px rgba(79, 70, 229, 0.45);
 }
 
-/* ====================
+/* ============================================
    RESPONSIVE FIXES
-   ==================== */
+============================================ */
+
 @media (max-width: 1024px) {
   .ai-ft-hero h1 {
-    font-size: 2.6rem;
+    font-size: 2.4rem;
   }
 }
 
 @media (max-width: 768px) {
   .ai-ft-hero {
-    padding: 5rem 1.5rem 3rem;
-    border-bottom-left-radius: 50px;
-    border-bottom-right-radius: 50px;
+    padding: 5rem 1.5rem 3.2rem;
+    border-bottom-left-radius: 56px;
+    border-bottom-right-radius: 56px;
   }
 
   .ai-ft-hero h1 {
-    font-size: 2.2rem;
+    font-size: 2.1rem;
   }
 
   .ai-ft-hero p {
-    font-size: 1rem;
+    font-size: 0.98rem;
   }
 
   .ai-ft-grid {
-    gap: 1.5rem;
-    padding: 0 1.5rem;
+    gap: 1.6rem;
+    padding: 0 1.6rem;
   }
 
   .ai-ft-card {
-    padding: 2rem 1rem;
-  }
-
-  .ai-ft-cta h2 {
-    font-size: 1.6rem;
+    padding: 2.1rem 1.3rem;
   }
 
   .ai-ft-cta {
-    padding: 2.5rem 1.5rem;
+    padding: 2.6rem 1.7rem;
+  }
+
+  .ai-ft-cta h2 {
+    font-size: 1.7rem;
   }
 }
 
 @media (max-width: 480px) {
   .ai-ft-hero h1 {
-    font-size: 1.9rem;
+    font-size: 1.85rem;
   }
 
   .ai-ft-hero p {
@@ -259,27 +463,28 @@
 
   .ai-ft-grid {
     grid-template-columns: 1fr;
+    padding: 0 1.3rem;
   }
 
   .ai-ft-card {
-    padding: 1.8rem 1rem;
+    padding: 1.9rem 1.1rem;
   }
 
   .ai-ft-cta {
-    padding: 2rem 1rem;
+    padding: 2.1rem 1.2rem;
   }
 
   .ai-ft-cta h2 {
-    font-size: 1.4rem;
+    font-size: 1.45rem;
   }
 
   .ai-ft-cta button.ai-ft-btn {
-    padding: 0.7rem 1.5rem;
+    padding: 0.75rem 1.6rem;
     font-size: 0.95rem;
   }
 
   .ai-ft-btn-small {
-    padding: 0.5rem 1.2rem;
-    font-size: 0.9rem;
+    padding: 0.5rem 1.25rem;
+    font-size: 0.88rem;
   }
 }

@@ -1,35 +1,59 @@
 import { Link } from "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import Demovideo from "../DemoVideo/Demovideo";
 import "../styles/LandingPage.css";
+import { useState } from "react";
 
 const LandingPage = () => {
+
+  const [showVideo, setShowVideo] = useState(false);
   return (
     <div className="landing-page">
       <Header />
 
       {/* Hero Section */}
       <section className="hero">
-        <div className="container">
-          <div className="hero-content">
-            <h1>AI-Powered Creator Tools</h1>
-            <p>
-              Generate viral scripts, optimize captions, and create stunning
-              thumbnails with AI. The all-in-one toolkit for YouTube, Instagram,
-              and TikTok creators.
-            </p>
+        <div className="hero-content">
+          <h1>AI-Powered Creator Tools</h1>
+          <p>
+            Generate viral scripts, optimize captions, and create stunning
+            thumbnails with AI. The all-in-one toolkit for YouTube, Instagram,
+            and TikTok creators.
+          </p>
 
-            <div className="hero-buttons">
-              <Link to="/auth" className="btn btn-primary">
-                Start Creating Free →
-              </Link>
-              <Link to="/auth" className="btn btn-secondary">
-                Learn More
-              </Link>
-            </div>
+          <div className="hero-buttons">
+            <Link to="/auth" className="btn btn-primary">
+              Start Creating Free →
+            </Link>
+            <Link to="/auth" className="btn btn-secondary">
+              Learn More
+            </Link>
+          </div>
+        </div>
+
+        <div className="hero-side">
+          <div className="Right-side-text">
+            <h2>See How It Works in 60 Seconds </h2>
+            <p>No long tutorials — just a quick demo showing how you can create viral scripts, captions & thumbnails in minutes</p>
+
+            <button
+              className="demo-btn"
+              onClick={() => setShowVideo(true)}
+            >
+             → Watch Demo
+            </button>
           </div>
         </div>
       </section>
+
+       {/* Popup Call */}
+      {showVideo && (
+        <Demovideo close={() => setShowVideo(false)} 
+         link="https://youtu.be/0bDxcktC7yU?si=U5Exz4ZAeYO6l-xv"
+        />
+        
+      )}
 
       {/* About Us Section */}
       <section id="about" className="about-us-pro">
@@ -93,22 +117,6 @@ const LandingPage = () => {
             “Creating smarter, faster, and more impactful content — powered by
             AI.”
           </p>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="hero">
-        <div className="container">
-          <div className="hero-content">
-            <h2>Ready to 10x Your Content Creation?</h2>
-            <p>
-              Join thousands of creators who've already transformed their
-              workflow with AI.
-            </p>
-            <Link to="/auth" className="btn btn-primary">
-              Start Your Free Trial →
-            </Link>
-          </div>
         </div>
       </section>
 

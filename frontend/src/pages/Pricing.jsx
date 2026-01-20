@@ -85,9 +85,8 @@ const Pricing = () => {
       <Header />
 
       {/* Hero Section */}
-      <section className="hero reveal">
-        <div className="hero-overlay"></div>
-        <div className="hero-content">
+      <section className="pricing-hero reveal">
+        <div className="hero-content-pricing">
           <h1>Choose Your Creator Plan</h1>
           <p>
             Scale your content creation with AI-powered tools. Start free, upgrade when you're ready.

@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useRef } from "react";
+import React, { useState, useCallback } from "react";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
 import { Link, useNavigate, Navigate } from "react-router-dom";
@@ -6,14 +6,21 @@ import { useAuth } from "../context/AuthContext";
 import "../styles/AuthPage.css";
 
 const AuthPage = () => {
-  const { login, signup, loading, user, resetPassword } = useAuth();
+  const { login, signup, loading, user } = useAuth();
   const navigate = useNavigate();
-  const errorTimerRef = useRef(null);
+  // const errorTimerRef = useRef(null);
 
   const [isLogin, setIsLogin] = useState(true);
   const [showPassword, setShowPassword] = useState(false);
+  const [isForgot, setIsForgot] = useState(false);
+  const [emailVerified, setEmailVerified] = useState(false);
+
+
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
+  // const [acceptedTerms, setAcceptedTerms] = useState(false);
+
+
 
   const [formData, setFormData] = useState({
     email: "",
@@ -84,17 +91,19 @@ const AuthPage = () => {
   const handleChange = (e) => {
     const { name, value } = e.target;
 
-    if (name === "password" && value.length > 15) {
-      setErrors({ password: "Password cannot exceed 15 characters" });
 
-      clearTimeout(errorTimerRef.current);
-      errorTimerRef.current = setTimeout(() => {
-        setErrors({});
-      }, 2000);
+    if (name === "password") {
 
-      return;
+      // Agar length 15 se zyada → error dikhao
+      if (value.length > 15) {
+        setErrors({ password: "Password cannot exceed 15 characters" });
+        return;
+      }
+
+      // Jaise hi length 15 ya usse kam ho → error hata do
+
     }
-    
+
 
     setFormData({ ...formData, [name]: value });
 
@@ -107,44 +116,98 @@ const AuthPage = () => {
       });
     }
 
-    setErrors((prev) => {
-  if (!prev) return {};
-
-  const updated = { ...prev };
-
-  // field ka error hatao
-  delete updated[name];
-
-  // jaise hi user type kare ya field blank kare
-  if (value.trim() === "") {
+     setErrors((prev) => {
+    const updated = { ...prev };
+    // Input type karte hi field ka error clear
+    delete updated[name];
+    // General login error bhi clear
     delete updated.general;
-  }
-
-  // typing pe bhi general error hatao
-  delete updated.general;
-
-  return Object.keys(updated).length ? updated : {};
-});
-
+    return updated;
+  });
   };
 
-  const handleForgotPassword = async () => {
-    if (!formData.email) {
-      setErrors({ email: "Enter email to reset password" });
+  // ===== FORGOT PASSWORD START =====
+
+  const handleForgotPassword = () => {
+    setIsForgot(true);
+    setEmailVerified(false);
+
+    setFormData({
+      email: "",
+      password: "",
+      confirmPassword: "",
+      name: "",
+    });
+
+    setErrors({});
+  };
+
+  const handleVerifyEmail = () => {
+    const users = JSON.parse(localStorage.getItem("users")) || [];
+
+    const exist = users.find((u) => u.email === formData.email);
+
+    if (!exist) {
+      setErrors({ email: "Enter your registered email" });
       return;
     }
 
-    try {
-      await resetPassword(formData.email);
-      setSuccessMessage("Password reset link sent to your email");
-
-      setTimeout(() => {
-        setSuccessMessage("");
-      }, 2000);
-    } catch (err) {
-      setErrors({ general: err.message || "Failed to send reset email" });
-    }
+    setEmailVerified(true);
+    setErrors({});
   };
+
+  const handleSetNewPassword = () => {
+    // ==== SAME RULES AS SIGNUP ====
+
+    if (formData.password.length < 8) {
+      setErrors({ password: "Minimum 8 characters required" });
+      return;
+    }
+
+    if (!/[A-Z]/.test(formData.password)) {
+      setErrors({ password: "One uppercase required" });
+      return;
+    }
+
+    if (!/\d/.test(formData.password)) {
+      setErrors({ password: "One number required" });
+      return;
+    }
+
+    if (!/[\W_]/.test(formData.password)) {
+      setErrors({ password: "One special symbol required" });
+      return;
+    }
+
+    if (formData.password !== formData.confirmPassword) {
+      setErrors({ confirmPassword: "Passwords do not match" });
+      return;
+    }
+
+    // ==== UPDATE LOCAL STORAGE ====
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    users = users.map((u) =>
+      u.email === formData.email
+        ? { ...u, password: formData.password }
+        : u
+    );
+
+    localStorage.setItem("users", JSON.stringify(users));
+
+    setSuccessMessage("Password updated successfully");
+
+    setTimeout(() => {
+      setIsForgot(false);
+      setIsLogin(true);
+      navigate("/auth");
+    }, 1500);
+  };
+
+  // ===== FORGOT PASSWORD END =====
+
+
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -189,122 +252,173 @@ const AuthPage = () => {
   return (
     <div className="auth-page">
       <div className="auth-container">
-        <h1>{isLogin ? "Login" : "Sign Up"}</h1>
+        <h1>
+          {isForgot ? (emailVerified ? "Email Verified ✅" : "Reset Password ?") : isLogin ? "Login" : "Sign Up"}
+        </h1>
 
         {successMessage && <div className="success-msg">{successMessage}</div>}
         {errors.general && <div className="error-text">{errors.general}</div>}
 
         <form onSubmit={handleSubmit}>
-          {!isLogin && (
-            <div className="form-group">
-              <input
-                name="name"
-                placeholder="Full Name"
-                value={formData.name}
-                onChange={handleChange}
-              />
-              {errors.name && <span className="error-text">{errors.name}</span>}
-            </div>
-          )}
 
-          <div className="form-group">
-            <input
-              name="email"
-              placeholder="Email Address"
-              value={formData.email}
-              onChange={handleChange}
-            />
-            {errors.email && <span className="error-text">{errors.email}</span>}
-          </div>
+          {/* FORGOT PASSWORD FLOW */}
+          {isForgot ? (
+            <>
+              {!emailVerified && (
+                <div className="form-group">
+                  <input
+                    name="email"
+                    placeholder="Enter your registered email"
+                    value={formData.email}
+                    onChange={handleChange}
+                  />
+                  {errors.email && <span className="error-text">{errors.email}</span>}
+                  <button type="button" className="verify-btn" onClick={handleVerifyEmail}>
+                    Verify Email
+                  </button>
+                </div>
+              )}
 
-          <div className="form-group">
-            <div className="password-input-wrapper">
-              <input
-                type={showPassword ? "text" : "password"}
-                name="password"
-                placeholder="Password"
-                value={formData.password}
-                onChange={handleChange}
-              />
-              <button
-                type="button"
-                className="eye-btn"
-                onClick={() => setShowPassword(!showPassword)}
-              >
-                {showPassword ? <FaEyeSlash /> : <FaEye />}
-              </button>
-            </div>
-            {errors.password && (
-              <span className="error-text">{errors.password}</span>
-            )}
-          </div>
+              {emailVerified && (
+                <>
+                  {/* NEW PASSWORD */}
+                  <div className="form-group">
+                    <div className="password-input-wrapper">
+                      <input
+                        type={showPassword ? "text" : "password"}
+                        name="password"
+                        placeholder="New Password"
+                        value={formData.password}
+                        onChange={handleChange}
+                      />
+                      <button type="button" className="eye-btn" onClick={() => setShowPassword(!showPassword)}>
+                        {showPassword ? <FaEyeSlash /> : <FaEye />}
+                      </button>
+                    </div>
+                    {errors.password && <span className="error-text">{errors.password}</span>}
+                  </div>
 
-          {isLogin && (
-            <div className="forgot-password">
-              <button type="button" onClick={handleForgotPassword}>
-                Forgot Password?
-              </button>
-            </div>
-          )}
+                  {/* PASSWORD RULES */}
+                  <div className="password-tips vertical">
+                    <p className={passwordRules.length ? "valid" : ""}>✓ 8 characters</p>
+                    <p className={passwordRules.uppercase ? "valid" : ""}>✓ One uppercase</p>
+                    <p className={passwordRules.number ? "valid" : ""}>✓ One number</p>
+                    <p className={passwordRules.symbol ? "valid" : ""}>✓ One special symbol</p>
+                  </div>
 
-          {!isLogin && (
-            <div className="password-tips vertical">
-              <p className={passwordRules.length ? "valid" : ""}>✓ 8 characters</p>
-              <p className={passwordRules.uppercase ? "valid" : ""}>✓ One uppercase</p>
-              <p className={passwordRules.number ? "valid" : ""}>✓ One number</p>
-              <p className={passwordRules.symbol ? "valid" : ""}>✓ One symbol</p>
-            </div>
-          )}
+                  {/* CONFIRM PASSWORD */}
+                  <div className="form-group">
+                    <div className="password-input-wrapper">
+                      <input
+                        type={showConfirmPassword ? "text" : "password"}
+                        name="confirmPassword"
+                        placeholder="Confirm Password"
+                        value={formData.confirmPassword}
+                        onChange={handleChange}
+                      />
+                      <button type="button" className="eye-btn" onClick={() => setShowConfirmPassword(!showConfirmPassword)}>
+                        {showConfirmPassword ? <FaEyeSlash /> : <FaEye />}
+                      </button>
+                    </div>
+                    {errors.confirmPassword && <span className="error-text">{errors.confirmPassword}</span>}
+                  </div>
 
-          {!isLogin && (
-            <div className="form-group">
-              <div className="password-input-wrapper">
-                <input
-                  type={showConfirmPassword ? "text" : "password"}
-                  name="confirmPassword"
-                  placeholder="Confirm Password"
-                  value={formData.confirmPassword}
-                  onChange={handleChange}
-                />
-                <button
-                  type="button"
-                  className="eye-btn"
-                  onClick={() =>
-                    setShowConfirmPassword(!showConfirmPassword)
-                  }
-                >
-                  {showConfirmPassword ? <FaEyeSlash /> : <FaEye />}
+                  <button type="button" className="setpass-btn" onClick={handleSetNewPassword}>
+                    Set New Password
+                  </button>
+                </>
+              )}
+            </>
+          ) : (
+            <>
+              {/* LOGIN / SIGNUP FLOW */}
+              {!isLogin && (
+                <div className="form-group">
+                  <input name="name" placeholder="Full Name" value={formData.name} onChange={handleChange} />
+                  {errors.name && <span className="error-text">{errors.name}</span>}
+                </div>
+              )}
+
+              <div className="form-group">
+                <input name="email" placeholder="Email Address" value={formData.email} onChange={handleChange} />
+                {errors.email && <span className="error-text">{errors.email}</span>}
+              </div>
+
+              <div className="form-group">
+                <div className="password-input-wrapper">
+                  <input type={showPassword ? "text" : "password"} name="password" placeholder="Password" value={formData.password} onChange={handleChange} />
+                  <button type="button" className="eye-btn" onClick={() => setShowPassword(!showPassword)}>
+                    {showPassword ? <FaEyeSlash /> : <FaEye />}
+                  </button>
+                </div>
+                {errors.password && <span className="error-text">{errors.password}</span>}
+              </div>
+
+              {isLogin && (
+                <div className="forgot-password">
+                  <button type="button" onClick={handleForgotPassword}>Forgot Password?</button>
+                </div>
+              )}
+
+              {!isLogin && (
+                <div className="password-tips vertical">
+                  <p className={passwordRules.length ? "valid" : ""}>✓ 8 characters</p>
+                  <p className={passwordRules.uppercase ? "valid" : ""}>✓ One uppercase</p>
+                  <p className={passwordRules.number ? "valid" : ""}>✓ One number</p>
+                  <p className={passwordRules.symbol ? "valid" : ""}>✓ One special symbol</p>
+                </div>
+              )}
+
+              {!isLogin && (
+                <div className="form-group">
+                  <div className="password-input-wrapper">
+                    <input type={showConfirmPassword ? "text" : "password"} name="confirmPassword" placeholder="Confirm Password" value={formData.confirmPassword} onChange={handleChange} />
+                    <button type="button" className="eye-btn" onClick={() => setShowConfirmPassword(!showConfirmPassword)}>
+                      {showConfirmPassword ? <FaEyeSlash /> : <FaEye />}
+                    </button>
+                  </div>
+                  {errors.confirmPassword && <span className="error-text">{errors.confirmPassword}</span>}
+                </div>
+              )}
+
+              <button type="submit" disabled={loading}>{isLogin ? "Login" : "Sign Up"}</button>
+
+              <div className="google-auth">
+                <button type="button" className="google-btn">
+                  <FcGoogle size={20} />
+                  <span>Continue with Google</span>
                 </button>
               </div>
-              {errors.confirmPassword && (
-                <span className="error-text">{errors.confirmPassword}</span>
-              )}
-            </div>
+            </>
           )}
 
-          <button type="submit" disabled={loading}>
-            {isLogin ? "Login" : "Sign Up"}
-          </button>
-
-          <div className="google-auth">
-            <button type="button" className="google-btn">
-              <FcGoogle size={20} />
-              <span>Continue with Google</span>
-            </button>
-          </div>
         </form>
 
-        <div className="toggle-login">
-          <button onClick={() => setIsLogin(!isLogin)}>
-            {isLogin
-              ? "Don't have an account? Sign Up"
-              : "Already registered? Login"}
-          </button>
-        </div>
+        {!isForgot && (
+          <div className="toggle-login">
+            <button onClick={() => setIsLogin(!isLogin)}>
+              {isLogin ? "Don't have an account? Sign Up" : "Already registered? Login"}
+            </button>
+          </div>
+        )}
 
-        <div className="back-home">
-          <Link to="/">← Back to Home</Link>
-        </div>
+        {isForgot ? (
+          <div className="back-login">
+            <button type="button" onClick={() => {
+              setIsForgot(false);
+              setEmailVerified(false);
+              setErrors({});
+              setFormData({ email: "", password: "", confirmPassword: "", name: "" });
+            }}>
+              Back to Login
+            </button>
+          </div>
+        ) : (
+          <div className="back-home">
+            <Link to="/"> Back to Home</Link>
+          </div>
+        )}
+
       </div>
     </div>
   );

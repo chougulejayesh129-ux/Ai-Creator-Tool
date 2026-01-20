@@ -83,13 +83,13 @@ const CinematicSidebar = () => {
             Support
           </NavLink>
 
-          <NavLink 
+          {/* <NavLink 
             to="/auth"
             className="nav-link"
             onClick={closeSidebar}
           >
             Signin/Login
-          </NavLink>
+          </NavLink> */}
 
         </nav>
       </aside>

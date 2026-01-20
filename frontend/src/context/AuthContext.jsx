@@ -23,6 +23,36 @@ export function AuthProvider({ children }) {
     }
   }, []);
 
+  // forgot password 
+
+  // ===== VERIFY EMAIL =====
+const verifyEmail = (email) => {
+  const users = JSON.parse(localStorage.getItem("users") || "[]");
+  const exist = users.find((u) => u.email === email);
+  if (!exist) throw new Error("Email does not exist");
+  return true;
+};
+
+// ===== RESET PASSWORD =====
+const resetPassword = (email, newPassword, confirmPassword) => {
+  if (!newPassword) throw new Error("Password is required");
+  if (newPassword.length < 8) throw new Error("Password must be at least 8 characters");
+  if (newPassword.length > 15) throw new Error("Password cannot exceed 15 characters");
+  if (!/[A-Z]/.test(newPassword)) throw new Error("Password must include an uppercase letter");
+  if (!/\d/.test(newPassword)) throw new Error("Password must include a number");
+  if (!/[\W_]/.test(newPassword)) throw new Error("Password must include a special symbol");
+  if (newPassword !== confirmPassword) throw new Error("Passwords do not match");
+
+  // Update in localStorage
+  const users = JSON.parse(localStorage.getItem("users") || "[]");
+  const updated = users.map((u) =>
+    u.email === email ? { ...u, password: newPassword } : u
+  );
+  localStorage.setItem("users", JSON.stringify(updated));
+  return true;
+};
+
+
   const login = async (email, password) => {
     setLoading(true);
     try {
@@ -52,6 +82,7 @@ export function AuthProvider({ children }) {
       setLoading(false);
     }
   };
+  
 
   // ------------------- SIGNUP WITH STRONG PASSWORD CHECK -------------------
   const signup = async (email, password, confirmPassword, name) => {
@@ -82,6 +113,7 @@ export function AuthProvider({ children }) {
         throw new Error("User with this email already exists");
       if (password.length > 15)
   throw new Error("Password cannot exceed 15 characters");
+
 
 
       // 5️⃣ Create new user
@@ -154,8 +186,19 @@ export function AuthProvider({ children }) {
 
   return (
     <AuthContext.Provider
-      value={{ user, loading, login, signup, logout, updateCredits, useCredits }}
-    >
+  value={{
+    user,
+    loading,
+    login,
+    signup,
+    logout,
+    updateCredits,
+    useCredits,
+    verifyEmail,
+    resetPassword, // <- ab context ke through access hoga
+  }}
+>
+
       {children}
     </AuthContext.Provider>
   );

@@ -1,113 +1,209 @@
-/* ========================= AUTH PAGE BACKGROUND ========================= */
+/* ============================================
+   AUTH PAGE – MODERN GLASSMORPHIC DESIGN
+============================================ */
+
+/* ========================= PAGE BACKGROUND ========================= */
 .auth-page {
+  /* Design tokens – tweak to match brand */
+  --auth-primary: #6366f1;
+  --auth-primary-strong: #4f46e5;
+  --auth-accent: #06b6d4;
+  --auth-danger: #f97373;
+  --auth-success: #22c55e;
+  --auth-bg: #020617;
+  --auth-surface: rgba(15, 23, 42, 0.9);
+  --auth-border: rgba(148, 163, 184, 0.6);
+  --auth-radius-lg: 20px;
+  --auth-radius-md: 12px;
+  --auth-radius-pill: 999px;
+  --auth-shadow-card: 0 22px 55px rgba(15, 23, 42, 0.98);
+  --auth-text-main: #e5e7eb;
+  --auth-text-muted: #9ca3af;
+  --auth-error-bg: rgba(248, 113, 113, 0.12);
+  --auth-success-bg: rgba(34, 197, 94, 0.14);
+
   position: fixed;
   inset: 0;
   width: 100vw;
-  height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 16px;
   z-index: 9999;
   overflow-y: auto;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
+/* Blurred background image */
 .auth-page::before {
   content: "";
-  position: absolute;
+  position: fixed;
   inset: 0;
-  background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkAjh7vGiHa50MVpO3an4dfj5818K99wATEKfFkTkZtvGljwWjB6lGnHvAqITYrplGe8E&usqp=CAU");
+  /* background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkAjh7vGiHa50MVpO3an4dfj5818K99wATEKfFkTkZtvGljwWjB6lGnHvAqITYrplGe8E&usqp=CAU"); */
   background-size: cover;
   background-position: center;
-  filter: blur(8px);
-  transform: scale(1.1);
-  z-index: -1;
+  filter: blur(10px);
+  transform: scale(1.06);
+  z-index: -2;
 }
 
-/* ========================= AUTH CONTAINER ========================= */
+
+/* Dark gradient overlay */
+.auth-page::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.4), transparent 55%),
+    radial-gradient(circle at 100% 100%, rgba(129, 140, 248, 0.38), transparent 55%),
+    linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.98));
+  mix-blend-mode: soft-light;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Hide scrollbars but keep scroll */
+.auth-page::-webkit-scrollbar,
+.auth-container::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+.auth-page,
+.auth-container {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
 /* ========================= AUTH CONTAINER ========================= */
 .auth-container {
   width: 100%;
-  max-width: 380px;          /* desktop/laptop size */
-  padding: 28px 24px;        /* desktop padding */
-  border-radius: 16px;
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
-  color: #ece4e4;
+  max-width: 420px;
+  margin: auto;
+  padding: 28px 26px 24px;
+  border-radius: var(--auth-radius-lg);
+
+  background:
+    radial-gradient(circle at 0 0, rgba(148, 163, 184, 0.35), transparent 60%),
+    radial-gradient(circle at 100% 100%, rgba(15, 23, 42, 0.9), transparent 55%),
+    rgba(15, 23, 42, 0.9);
+  border: 1px solid var(--auth-border);
+  backdrop-filter: blur(22px);
+
+  box-shadow: var(--auth-shadow-card);
+  color: var(--auth-text-main);
   text-align: center;
-  transition: all 0.3s ease;
+  transition: transform 0.3s ease-out, box-shadow 0.3s ease-out, border-color 0.3s ease-out;
+  animation: slideIn 0.45s ease-out;
+
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+}
+
+/* Subtle hover lift on desktop */
+@media (min-width: 769px) {
+  .auth-container:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 26px 70px rgba(15, 23, 42, 1);
+    border-color: rgba(191, 219, 254, 0.7);
+  }
 }
 
 /* ========================= HEADINGS ========================= */
 .auth-container h1 {
-  font-size: 28px;          /* desktop heading */
-  color: #fff;
-  margin-bottom: 14px;
+  font-size: 1.7rem;
+  color: #f9fafb;
+  margin-bottom: 10px;
+  letter-spacing: -0.03em;
+  font-weight: 700;
 }
 
 .subtitle {
-  margin: 10px 0 16px;     /* desktop spacing */
-  color: #ccc;
-  font-size: 13px;
+  margin: 8px 0 18px;
+  color: var(--auth-text-muted);
+  font-size: 0.86rem;
 }
-
-/* ========================= RESPONSIVE ========================= */
-
-/* Tablet */
-@media (max-width: 768px) {
-  .auth-container {
-    max-width: 300px;       /* tablet smaller */
-    padding: 20px 16px;
-  }
-
-  .auth-container h1 {
-    font-size: 24px;
-  }
-
-  .subtitle {
-    font-size: 12px;
-    margin: 8px 0 14px;
-  }
-}
-
-/* Mobile */
-@media (max-width: 480px) {
-  .auth-container {
-    max-width: 260px;       /* very small phone */
-    padding: 16px 12px;
-    border-radius: 12px;
-  }
-
-  .auth-container h1 {
-    font-size: 20px;
-  }
-
-  .subtitle {
-    font-size: 11px;
-    margin: 6px 0 12px;
-  }
-}
-
-
 
 /* ========================= MESSAGES ========================= */
-.error {
-  background: rgba(255, 0, 0, 0.3);
-  padding: 12px;
-  border-radius: 8px;
-  margin-bottom: 20px;
-  font-size: 14px;
-  color: #ffaaaa;
+.error,
+.success,
+.success-msg {
+  padding: 11px 14px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  font-size: 0.85rem;
+  text-align: center;
 }
 
+/* error banner */
+.error {
+  background: var(--auth-error-bg);
+  color: #fecaca;
+  border: 1px solid rgba(248, 113, 113, 0.5);
+}
+
+/* success banner (general) */
 .success {
-  background: rgba(0, 255, 150, 0.25);
-  padding: 12px;
-  border-radius: 8px;
-  margin-bottom: 20px;
-  font-size: 14px;
-  color: #aaffdd;
+  background: var(--auth-success-bg);
+  color: #bbf7d0;
+  border: 1px solid rgba(34, 197, 94, 0.6);
+}
+
+/* success message (inline) */
+.success-msg {
+  background: var(--auth-success-bg);
+  color: #4ade80;
+  border: 1px solid #4ade80;
+  animation: fadeIn 0.3s ease-in;
+}
+
+/* SIGNUP SUCCESS POPUP */
+.signup-popup {
+  position: relative;
+  background: rgba(16, 185, 129, 0.9);
+  color: #f9fafb;
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  text-align: left;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.signup-popup button {
+  background: transparent;
+  border: none;
+  color: #f9fafb;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* success toast (fixed) */
+.success-popup {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  max-width: 320px;
+  background: rgba(16, 185, 129, 0.95);
+  color: #ecfdf5;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  box-shadow: 0 18px 45px rgba(22, 163, 74, 0.85);
+  z-index: 10000;
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Field-level error */
+.error-text {
+  color: hsl(0, 100%, 90%);
+  font-size: 0.8rem;
+  margin-top: 4px;
+  margin-bottom: 4px;
+  display: block;
 }
 
 /* ========================= FORM ========================= */
@@ -116,36 +212,60 @@ form {
 }
 
 .form-group {
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
+/* Inputs */
 .form-group input {
   width: 100%;
-  padding: 12px;
-  border-radius: 8px;
-  border: none;
+  padding: 11px 12px;
+  border-radius: var(--auth-radius-md);
+  border: 1px solid rgba(75, 85, 99, 0.8);
   outline: none;
-  background: transparent;
-  color: #fff;
-  font-size: 15px;
-  box-shadow: 0 0 10px rgba(255, 255, 255, 0.25);
-  transition: box-shadow 0.3s ease;
+  background: rgba(15, 23, 42, 0.8);
+  color: #f9fafb;
+  font-size: 0.94rem;
+  transition:
+    border-color 0.25s ease-out,
+    box-shadow 0.25s ease-out,
+    background-color 0.25s ease-out,
+    transform 0.15s ease-out;
 }
 
-.form-group input:hover,
-.password-group input:hover {
-  box-shadow: 0 0 12px rgba(0, 191, 255, 0.4);
+.form-group input::placeholder {
+  color: var(--auth-text-muted);
+}
+
+.form-group input:focus {
+  border-color: rgba(129, 140, 248, 0.95);
+  background: rgba(15, 23, 42, 0.95);
+  box-shadow:
+    0 0 0 1px rgba(129, 140, 248, 0.9),
+    0 14px 30px rgba(37, 99, 235, 0.45);
+  transform: translateY(-1px);
+}
+
+/* Hover (subtle) */
+.form-group input:hover {
+  box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.7);
 }
 
 /* ========================= PASSWORD + EYE ========================= */
-.password-group {
+/* Support both old .password-group and new .password-input-wrapper */
+.password-group,
+.password-input-wrapper {
   position: relative;
+  width: 100%;
 }
 
-.password-group input {
+.password-group input,
+.password-input-wrapper input {
   padding-right: 42px;
+  min-height: 42px;
+  box-sizing: border-box;
 }
 
+/* Eye icon button */
 .eye-btn {
   position: absolute;
   top: 50%;
@@ -154,298 +274,172 @@ form {
   background: none;
   border: none;
   cursor: pointer;
-  color: #fff;
-  font-size: 18px;
+  color: #e5e7eb;
+  font-size: 1.1rem;
+  z-index: 2;
+  transition: color 0.2s ease-out, transform 0.15s ease-out;
 }
 
 .eye-btn:hover {
-  color: #00bfff;
+  color: var(--auth-accent);
+  transform: translateY(-50%) scale(1.05);
 }
 
 /* ========================= FORGOT PASSWORD ========================= */
 .forgot-password {
   text-align: right;
-  margin: -6px 0 14px;
+  margin: -4px 0 12px;
 }
 
 .forgot-password button {
   background: none;
   border: none;
-  color: #00bfff;
-  font-size: 13px;
+  color: var(--auth-accent);
+  font-size: 0.8rem;
   cursor: pointer;
+  padding: 0;
+  transition: color 0.2s ease-out, text-decoration 0.2s ease-out;
 }
 
 .forgot-password button:hover {
+  color: #7dd3fc;
   text-decoration: underline;
 }
 
-/* ========================= SUBMIT BUTTON ========================= */
+/* ========================= PRIMARY SUBMIT BUTTON ========================= */
 button[type="submit"] {
   width: 100%;
   padding: 12px;
-  border-radius: 10px;
+  border-radius: var(--auth-radius-md);
   border: none;
-  background: linear-gradient(135deg, #14c8e3, #14c8e3);
-  font-size: 15px;
+  background: linear-gradient(135deg, var(--auth-primary), var(--auth-accent));
+  font-size: 0.95rem;
   font-weight: 600;
-  color: #fff;
+  color: #ffffff;
   cursor: pointer;
-  transition: 0.3s ease, transform 0.2s ease;
-}
-
-button[type="submit"]:hover:not(:disabled) {
-  background: linear-gradient(135deg, #0ab9d6, #00d4ff);
-  transform: translateY(-1px);
-}
-
-button[type="submit"]:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-/* ========================= TOGGLE LOGIN ========================= */
-.toggle-login {
-  margin-top: 22px;
-  text-align: center;
-}
-
-.toggle-login button {
-  background: none;
-  border: none;
-  color: #39b6df;
-  cursor: pointer;
-}
-
-.back-home {
-  margin-top: 18px;
-  text-align: center;
-}
-
-.back-home a {
-  color: #fff;
-  text-decoration: none;
-  font-size: 15px;
-}
-
-.error-text {
-  color: #ff6b6b;
-  font-size: 13px;
-  margin-top: 6px;
-  margin-bottom: 5px;
-  display: block;
-}
-
-/* ========================= ANIMATIONS ========================= */
-@keyframes slideIn {
-  from {
-    opacity: 0;
-    transform: translateY(-15px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* ========================= RESPONSIVE ========================= */
-
-/* Tablets & smaller laptops */
-@media (max-width: 800px) {
-  .auth-container {
-    padding: 24px 20px;
-    margin: 5px 20px;
-    max-width: 1px;
-  }
-
-  .auth-container h1 {
-    font-size: 28px;
-  }
-
-  .subtitle {
-    font-size: 13px;
-  }
-}
-
-/* Mobile */
-@media (max-width: 768px) {
-  .auth-container {
-    padding: 20px 16px;
-    margin: 5px 16px;
-    max-width: 300px;
-  }
-
-  .auth-container h1 {
-    font-size: 24px;
-  }
-
-  .subtitle {
-    font-size: 12px;
-  }
-
-  .form-group input {
-    padding: 10px;
-    font-size: 14px;
-  }
-
-  button[type="submit"] {
-    padding: 10px;
-    font-size: 14px;
-  }
-
-  .toggle-login button {
-    font-size: 13px;
-  }
-
-  .back-home a {
-    font-size: 13px;
-  }
-
-  .forgot-password button {
-    font-size: 12px;
-  }
-
-  .success-popup {
-    top: 10px;
-    right: 10px;
-    left: 10px;
-    max-width: none;
-    font-size: 14px;
-    padding: 12px 14px;
-  }
-}
-
-/* Very small phones */
-@media (max-width: 480px) {
-  .auth-container {
-    padding: 16px 12px;
-    margin: 5px 10px;
-    border-radius: 12px;
-  }
-
-  .auth-container h1 {
-    font-size: 20px;
-  }
-
-  .subtitle {
-    font-size: 11px;
-  }
-
-  .form-group input {
-    padding: 8px;
-    font-size: 13px;
-  }
-
-  button[type="submit"] {
-    padding: 10px;
-    font-size: 13px;
-  }
-
-  .toggle-login button {
-    font-size: 12px;
-  }
-
-  .back-home a {
-    font-size: 12px;
-  }
-
-  .forgot-password button {
-    font-size: 11px;
-  }
-
-  .success-popup {
-    font-size: 13px;
-    padding: 10px 12px;
-    border-radius: 8px;
-  }
-}
-
-/* ========================= SIGNUP SUCCESS POPUP ========================= */
-.signup-popup {
-  position: relative;
-  background: rgba(0, 200, 150, 0.85);
-  color: #fff;
-  padding: 12px 16px;
-  border-radius: 10px;
-  margin-bottom: 14px;
-  text-align: center;
-  font-weight: 600;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.signup-popup button {
-  background: none;
-  border: none;
-  color: #fff;
-  font-size: 18px;
-  cursor: pointer;
-}
-
-/* ========================= PASSWORD TIP ========================= */
-.password-tip {
-  font-size: 12px;
-  margin-top: 6px;
-  display: block;
-  color: #00ffcc;
-}
-
-/* ========================= HOVER EFFECTS ========================= */
-.toggle-login button:hover {
-  color: #00ffff;
-  text-decoration: underline;
-}
-
-.back-home a:hover {
-  color: #00ffff;
-  text-decoration: underline;
+  transition:
+    transform 0.2s ease-out,
+    box-shadow 0.26s ease-out,
+    background 0.26s ease-out,
+    opacity 0.2s ease-out;
+  box-shadow: 0 18px 40px rgba(37, 99, 235, 0.6);
 }
 
 button[type="submit"]:hover:not(:disabled) {
   transform: translateY(-2px);
+  background: linear-gradient(135deg, var(--auth-primary-strong), #22c55e);
+  box-shadow: 0 24px 60px rgba(37, 99, 235, 0.9);
 }
 
-/* Input hover */
-.form-group input:hover,
-.password-group input:hover {
-  box-shadow: 0 0 14px rgba(0, 191, 255, 0.5);
+button[type="submit"]:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.75);
 }
+
+button[type="submit"]:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ========================= TOGGLE LOGIN (SIGNUP / LOGIN SWITCH) ========================= */
+.toggle-login {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.toggle-login button {
+  background: transparent;
+  border: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: #a5b4fc;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    color 0.2s ease-out,
+    background 0.2s ease-out,
+    transform 0.15s ease-out;
+  position: relative;
+}
+
+/* Gradient underline */
+.toggle-login button::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(90deg, #7c3aed, #4f46e5);
+  transition: width 0.22s ease-out, transform 0.22s ease-out;
+  transform: translateX(-50%);
+}
+
+.toggle-login button:hover {
+  color: #c4b5fd;
+  background: rgba(79, 70, 229, 0.08);
+}
+
+.toggle-login button:hover::after {
+  width: 80%;
+}
+
+.toggle-login button:active {
+  transform: scale(0.97);
+}
+
+.toggle-login button:focus-visible {
+  outline: 2px solid #7c3aed;
+  outline-offset: 2px;
+}
+
+/* ========================= PASSWORD TIPS ========================= */
+.password-tip {
+  font-size: 0.78rem;
+  margin-top: 5px;
+  display: block;
+  color: #a5f3fc;
+}
+
+/* inline tips row */
 .password-tips {
   margin-top: 4px;
   padding-left: 2px;
-  font-size: 11px;
-  color: #9e9e9e;
+  font-size: 0.72rem;
+  color: #9ca3af;
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;   /* 🔥 spacing slightly increased */
+  gap: 12px;
   align-items: center;
-  white-space: normal;
 }
 
 .password-tips p {
   margin: 0;
-  line-height: 1.2;
+  line-height: 1.3;
   display: flex;
-  gap: 6px;   /* 🔥 icon aur text ke beech bhi little spacing */
+  gap: 6px;
   align-items: center;
   transition: 0.2s ease;
 }
 
 .password-tips p.valid {
-  color: #1dbf73;
+  color: #4ade80;
   font-weight: 500;
 }
-/* 🔥 Password rules LEFT aligned */
+
+/* vertical tips list */
 .password-tips.vertical {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
   gap: 6px;
-  margin: 6px 0 12px;
-  font-size: 12px;
-  color: #aaa;
+  margin: 6px 0 10px;
+  font-size: 0.78rem;
+  color: #a1a1aa;
 }
 
 .password-tips.vertical p {
@@ -456,43 +450,193 @@ button[type="submit"]:hover:not(:disabled) {
 }
 
 .password-tips.vertical .valid {
-  color: #1dbf73;
+  color: #4ade80;
 }
 
-/* 🔥 Google button */
+/* ========================= GOOGLE AUTH BUTTON ========================= */
 .google-auth {
-  margin-top: 14px;
+  margin-top: 12px;
 }
 
 .google-btn {
   width: 100%;
   padding: 11px;
-  border-radius: 10px;
+  border-radius: var(--auth-radius-md);
   border: none;
-  background: #fff;
-  color: #000;
+  background: #f9fafb;
+  color: #111827;
   font-weight: 500;
+  font-size: 0.9rem;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
   cursor: pointer;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.25);
+  transition:
+    transform 0.18s ease-out,
+    box-shadow 0.24s ease-out,
+    background 0.24s ease-out;
 }
 
 .google-btn:hover {
-  background: #f1f1f1;
+  background: #e5e7eb;
+  transform: translateY(-1px);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.38);
 }
 
-.success-msg {
-  background: rgba(29, 191, 115, 0.15);
-  color: #1dbf73;
-  border: 1px solid #1dbf73;
-  padding: 10px 14px;
-  border-radius: 6px;
-  font-size: 14px;
-  margin-bottom: 14px;
+/* ========================= BACK TO HOME BUTTON ========================= */
+.back-home {
+  margin: 16px 0 4px;
+  display: flex;
+  justify-content: center;
+}
+
+.back-home a {
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+  color: #f9fafb;
+  font-weight: 600;
+  font-size: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition:
+    transform 0.2s ease-out,
+    box-shadow 0.24s ease-out,
+    background 0.24s ease-out;
+  box-shadow: 0 10px 24px rgba(79, 70, 229, 0.45);
+}
+
+.back-home a::before {
+  content: "←";
+  transition: transform 0.2s ease-out;
+}
+
+.back-home a:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 32px rgba(79, 70, 229, 0.8);
+}
+
+.back-home a:hover::before {
+  transform: translateX(-2px);
+}
+
+.back-home a:active {
+  transform: scale(0.97);
+}
+
+/* ========================= FORGOT FLOW BUTTONS ========================= */
+.verify-btn,
+.setpass-btn {
+  width: 100%;
+  padding: 12px 16px;
+  margin-top: 10px;
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  color: white;
+  border: none;
+  border-radius: var(--auth-radius-md);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease-out,
+    box-shadow 0.26s ease-out,
+    background 0.26s ease-out,
+    opacity 0.2s ease-out;
+  box-shadow: 0 16px 38px rgba(79, 70, 229, 0.55);
+}
+
+.verify-btn:hover,
+.setpass-btn:hover {
+  background: linear-gradient(135deg, #4338ca, #4f46e5);
+  transform: translateY(-1px);
+}
+
+.verify-btn:active,
+.setpass-btn:active {
+  transform: translateY(1px);
+}
+
+.verify-btn:disabled,
+.setpass-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ========================= BACK TO LOGIN BUTTON ========================= */
+.back-login {
+  margin-top: 12px;
   text-align: center;
-  animation: fadeIn 0.3s ease-in;
+}
+
+.back-login button {
+  background: transparent;
+  border: 1.5px solid #4f46e5;
+  color: #c4b5fd;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.24s ease-out,
+    color 0.24s ease-out,
+    transform 0.18s ease-out;
+}
+
+.back-login button:hover {
+  background: #4f46e5;
+  color: #f9fafb;
+}
+
+.back-login button:active {
+  transform: scale(0.98);
+}
+
+/* ========================= TERMS CHECKBOX ========================= */
+.terms-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+  font-size: 0.86rem;
+  color: #e5e7eb;
+}
+
+.terms-box input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: #4f46e5;
+}
+
+.terms-box label {
+  cursor: pointer;
+}
+
+.terms-box a {
+  color: #a5b4fc;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.terms-box a:hover {
+  text-decoration: underline;
+}
+
+/* ========================= ANIMATIONS ========================= */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 @keyframes fadeIn {
@@ -505,177 +649,158 @@ button[type="submit"]:hover:not(:disabled) {
     transform: translateY(0);
   }
 }
-/* ========================= AUTH PAGE BACKGROUND ========================= */
-.auth-page {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  z-index: 9999;
-  overflow-y: auto;
+
+/* ========================= RESPONSIVE ========================= */
+@media (max-width: 768px) {
+  .auth-page {
+    padding: 16px 14px;
+  }
+
+  .auth-container {
+    max-width: 340px;
+    padding: 24px 20px 20px;
+    border-radius: 16px;
+  }
+
+  .auth-container h1 {
+    font-size: 1.45rem;
+  }
+
+  .subtitle {
+    font-size: 0.8rem;
+  }
+
+  .form-group input {
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+
+  button[type="submit"],
+  .verify-btn,
+  .setpass-btn {
+    padding: 11px;
+    font-size: 0.9rem;
+  }
+
+  .forgot-password button {
+    font-size: 0.78rem;
+  }
+
+  .success-popup {
+    top: 10px;
+    right: 10px;
+    left: 10px;
+    max-width: none;
+    font-size: 0.84rem;
+    padding: 10px 12px;
+  }
+
+  .back-home a {
+    font-size: 0.78rem;
+    padding: 7px 12px;
+  }
+
+  .toggle-login button {
+    font-size: 0.82rem;
+    padding: 6px 10px;
+  }
+
+  .back-login button {
+    width: 100%;
+  }
 }
 
-.auth-page::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkAjh7vGiHa50MVpO3an4dfj5818K99wATEKfFkTkZtvGljwWjB6lGnHvAqITYrplGe8E&usqp=CAU");
-  background-size: cover;
-  background-position: center;
-  filter: blur(8px);
-  transform: scale(1.1);
-  z-index: -1;
+@media (max-width: 480px) {
+  .auth-page {
+    padding: 12px 10px;
+  }
+
+  .auth-container {
+    max-width: 310px;
+    padding: 18px 14px 16px;
+    border-radius: 14px;
+  }
+
+  .auth-container h1 {
+    font-size: 1.3rem;
+  }
+
+  .subtitle {
+    font-size: 0.78rem;
+  }
+
+  .form-group input {
+    padding: 8px 10px;
+    font-size: 0.85rem;
+  }
+
+  button[type="submit"],
+  .verify-btn,
+  .setpass-btn {
+    padding: 10px;
+    font-size: 0.85rem;
+  }
+
+  .success-popup {
+    font-size: 0.82rem;
+    padding: 9px 10px;
+    border-radius: 8px;
+  }
+
+  .terms-box {
+    font-size: 0.8rem;
+  }
+}
+/* ========================= MODE SUBTITLE ========================= */
+.auth-mode-subtitle {
+  margin: 4px 0 18px;
+  font-size: 0.85rem;
+  color: var(--auth-text-muted, #9ca3af);
+  line-height: 1.5;
 }
 
-/* ========================= AUTH CONTAINER ========================= */
-.auth-container {
-  width: 100%;
-  max-width: 380px;
-  padding: 28px 24px;
-  border-radius: 16px;
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
-  color: #ece4e4;
-  text-align: center;
-  transition: all 0.3s ease;
+/* Slightly tighter spacing when showing success message or general error */
+.success-msg + .auth-mode-subtitle,
+.error-text + .auth-mode-subtitle {
+  margin-top: 8px;
 }
 
-/* ========================= HEADINGS ========================= */
-.auth-container h1 {
-  font-size: 28px;
-  color: #fff;
-  margin-bottom: 14px;
+/* ========================= FORGOT PASSWORD FLOW REFINEMENTS ========================= */
+
+/* when in forgot mode, we often only have one or two blocks – add a bit more breathing room */
+.forgot-password {
+  margin: -2px 0 12px;
 }
 
-.subtitle {
-  margin: 10px 0 16px;
-  color: #ccc;
-  font-size: 13px;
+/* Make verify/set password buttons stand out a bit more from inputs */
+.verify-btn,
+.setpass-btn {
+  margin-top: 12px;
 }
 
-/* ========================= FORM ========================= */
-form {
+/* Ensure password tips in forgot mode line up cleanly */
+.password-tips.vertical {
+  margin-top: 4px;
+  margin-bottom: 10px;
+}
+
+/* A bit more gap before Back to Login in forgot flow */
+.back-login {
+  margin-top: 16px;
+}
+
+/* For normal login/signup, space between Google and toggle/back links */
+.google-auth {
+  margin-top: 14px;
+  margin-bottom: 10px;
+}
+
+/* When errors.general is shown at top, center-align it visually */
+.error-text {
   text-align: left;
 }
 
-.form-group {
-  margin-bottom: 16px;
-}
-
-.form-group input {
-  width: 100%;
-  padding: 12px;
-  border-radius: 8px;
-  border: none;
-  outline: none;
-  background: transparent;
-  color: #fff;
-  font-size: 15px;
-  box-shadow: 0 0 10px rgba(255, 255, 255, 0.25);
-  transition: box-shadow 0.3s ease;
-}
-
-/* ========================= 🔥 PASSWORD WRAPPER FIX (NEW) ========================= */
-.password-input-wrapper {
-  position: relative;
-  width: 100%;
-}
-
-.password-input-wrapper input {
-  padding-right: 42px;
-  min-height: 42px;   /* 🔒 height lock so eye never moves */
-  box-sizing: border-box;
-}
-
-.password-input-wrapper .eye-btn {
-  position: absolute;
-  top: 50%;
-  right: 12px;
-  transform: translateY(-50%);
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: #fff;
-  font-size: 18px;
-  z-index: 2;
-}
-
-.password-input-wrapper .eye-btn:hover {
-  color: #00bfff;
-}
-/* ========================= 🔥 PERFECT MOBILE KEYBOARD FIX ========================= */
-
-/* Use dynamic viewport height instead of 100vh */
-.auth-page {
-  min-height: 100dvh;   /* 🔥 KEY FIX */
-  height: auto;
-}
-
-/* Maintain center but allow scroll when keyboard opens */
-@media (max-width: 768px) {
-  .auth-page {
-    align-items: center;       /* ✅ center stays */
-    justify-content: center;
-    padding-top: 16px;
-    padding-bottom: 16px;
-  }
-
-  .auth-container {
-    max-height: calc(100dvh - 32px);
-    overflow-y: auto;          /* ✅ scroll instead of hide */
-  }
-}
-
-/* Small phones extra safety */
-@media (max-width: 480px) {
-  .auth-container {
-    max-height: calc(100dvh - 24px);
-  }
-}
-/* ========================= 🔥 PC + MOBILE CENTER STABILITY FIX ========================= */
-
-/* Make page a safe scroll container */
-.auth-page {
-  min-height: 100dvh;
-  height: auto;
-  overflow-y: auto;          /* ✅ scroll instead of jump */
-}
-
-/* Lock container center & prevent touching top */
-.auth-container {
-  margin: auto;              /* ✅ always center */
-  max-height: calc(100dvh - 40px);
-  overflow-y: auto;          /* ✅ errors grow → scroll */
-}
-
-/* When many errors appear (PC & mobile) */
-@media (min-width: 769px) {
-  .auth-page {
-    align-items: stretch;    /* 🔥 prevents top snap */
-  }
-}
-/* ========================= 🔥 HIDE SCROLLBAR (KEEP SCROLL) ========================= */
-
-/* Hide scrollbar - Chrome, Edge, Safari */
-.auth-page::-webkit-scrollbar,
-.auth-container::-webkit-scrollbar {
-  width: 0px;
-  height: 0px;
-}
-
-/* Hide scrollbar - Firefox */
-.auth-page,
-.auth-container {
-  scrollbar-width: none;     /* Firefox */
-}
-
-/* Hide scrollbar - IE / old Edge */
-.auth-page,
-.auth-container {
-  -ms-overflow-style: none;
+/* But the top-level general error under heading should be centered visually */
+.auth-container > .error-text {
+  text-align: center;
 }

@@ -180,7 +180,9 @@ What's your experience with ${formData.topic}? Let me know in the comments!
                     onChange={(e) => setFormData({ ...formData, topic: e.target.value })}
                     className="form-input"
                     placeholder="e.g., How to grow Instagram followers fast"
+                    style={{ color: "black" }}
                   />
+
                 </div>
               </div>
 

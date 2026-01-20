@@ -1,0 +1,293 @@
+/* --------------------------------------------------
+   Professional Footer Styles
+   (Drop-in replacement for your existing CSS)
+-------------------------------------------------- */
+
+.footer-wrapper {
+  /* Design tokens (easy to customize) */
+  --footer-bg: #020617;
+  --footer-bg-alt: #020617;
+  --footer-text: #e5e7eb;
+  --footer-text-muted: #9ca3af;
+  --footer-heading: #f9fafb;
+  --footer-border: rgba(148, 163, 184, 0.35);
+  --footer-link: #e5e7eb;
+  --footer-link-hover: #a5b4fc;
+  --footer-accent: #6366f1;
+  --footer-accent-soft: rgba(99, 102, 241, 0.15);
+  --footer-radius-lg: 18px;
+  --footer-radius-md: 12px;
+  --footer-shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.7);
+
+  position: relative;
+  overflow: hidden;
+  padding: 60px 16px 24px;
+
+  color: var(--footer-text);
+  background:
+    radial-gradient(circle at top left, rgba(59, 130, 246, 0.15), transparent 55%),
+    radial-gradient(circle at bottom right, rgba(236, 72, 153, 0.14), transparent 55%),
+    linear-gradient(145deg, #020617 0%, #020617 50%, #020617 100%);
+}
+
+/* subtle overlay glow */
+.footer-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background:
+    radial-gradient(circle at 10% 20%, rgba(96, 165, 250, 0.08), transparent 55%),
+    radial-gradient(circle at 80% 80%, rgba(244, 114, 182, 0.08), transparent 55%);
+  opacity: 0.8;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Container */
+.footer-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 20px 0;
+  border-radius: var(--footer-radius-lg);
+  background: radial-gradient(circle at top, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.96));
+  box-shadow: var(--footer-shadow-soft);
+  backdrop-filter: blur(20px);
+}
+
+/* Grid */
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 32px;
+  margin-bottom: 40px;
+  align-items: flex-start;
+}
+
+/* Brand */
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.footer-logo {
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+
+  background: conic-gradient(
+    from 160deg,
+    #4f46e5,
+    #a855f7,
+    #ec4899,
+    #6366f1
+  );
+  box-shadow:
+    0 10px 25px rgba(56, 189, 248, 0.35),
+    0 0 0 1px rgba(148, 163, 184, 0.35);
+
+  transition:
+    transform 0.25s ease-out,
+    box-shadow 0.25s ease-out,
+    filter 0.25s ease-out;
+}
+
+.footer-logo:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow:
+    0 14px 32px rgba(56, 189, 248, 0.45),
+    0 0 0 1px rgba(191, 219, 254, 0.7);
+  filter: brightness(1.05);
+}
+
+.footer-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--footer-heading);
+  letter-spacing: 0.02em;
+}
+
+.footer-desc {
+  margin-bottom: 22px;
+  max-width: 380px;
+  line-height: 1.7;
+  font-size: 14px;
+  color: var(--footer-text-muted);
+  text-align: left;
+}
+
+/* Social */
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+
+  font-size: 18px;
+  color: var(--footer-link);
+  background: radial-gradient(circle at 30% 30%, rgba(148, 163, 184, 0.25), transparent 60%);
+  border: 1px solid rgba(148, 163, 184, 0.55);
+
+  transition:
+    transform 0.2s ease-out,
+    box-shadow 0.2s ease-out,
+    border-color 0.2s ease-out,
+    background-color 0.2s ease-out,
+    color 0.2s ease-out;
+}
+
+.footer-social a:hover {
+  transform: translateY(-1px) scale(1.03);
+  color: #ffffff;
+  border-color: rgba(129, 140, 248, 0.9);
+  background:
+    radial-gradient(circle at 30% 30%, rgba(129, 140, 248, 0.55), transparent 70%),
+    var(--footer-accent-soft);
+  box-shadow: 0 10px 18px rgba(15, 23, 42, 0.9);
+}
+
+.footer-social a:focus-visible {
+  outline: 2px solid var(--footer-accent);
+  outline-offset: 3px;
+}
+
+/* Headings */
+.footer-heading {
+  margin-bottom: 14px;
+  color: var(--footer-heading);
+  font-size: 16px;
+  font-weight: 600;
+  text-align: left;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.95;
+}
+
+/* Links */
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+.footer-links a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  color: var(--footer-text-muted);
+  font-size: 14px;
+  text-decoration: none;
+
+  transition:
+    color 0.2s ease-out,
+    transform 0.2s ease-out;
+}
+
+.footer-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, #6366f1, #ec4899);
+  transition: width 0.25s ease-out;
+  opacity: 0.9;
+}
+
+.footer-links a:hover {
+  color: var(--footer-link-hover);
+  transform: translateX(2px);
+}
+
+.footer-links a:hover::after {
+  width: 100%;
+}
+
+.footer-links a:focus-visible {
+  outline: 2px solid var(--footer-accent);
+  outline-offset: 2px;
+}
+
+/* Bottom */
+.footer-bottom {
+  border-top: 1px solid var(--footer-border);
+  padding: 16px 2px 18px;
+  text-align: left;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--footer-text-muted);
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+/* Optional: small secondary text inside bottom (if you have spans/links) */
+.footer-bottom a {
+  color: var(--footer-link);
+  text-decoration: none;
+  transition: color 0.2s ease-out, opacity 0.2s ease-out;
+  opacity: 0.9;
+}
+
+.footer-bottom a:hover {
+  color: var(--footer-link-hover);
+  opacity: 1;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .footer-wrapper {
+    padding: 40px 12px 18px;
+  }
+
+  .footer-container {
+    padding: 22px 16px 0;
+    border-radius: 14px;
+  }
+
+  .footer-grid {
+    gap: 24px;
+    margin-bottom: 28px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 12px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .footer-container {
+    padding-inline: 32px;
+  }
+}

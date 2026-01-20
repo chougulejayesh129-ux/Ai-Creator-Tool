@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import '../styles/Features.css'
+import { useNavigate } from "react-router-dom";
 
 const features = [
   { title: "AI Script Generator", desc: "Generate high-converting scripts for Reels, YouTube, or Shorts instantly using AI.", icon: "📝", premium: false },
@@ -25,10 +26,16 @@ const Features = () => {
     revealOnScroll();
     return () => window.removeEventListener("scroll", revealOnScroll);
   }, []);
-  
+
+  const navigate = useNavigate();
+
+  const handleClick = () => {
+    navigate("/auth");
+  };
+
 
   return (
-    
+
     <section id="ai-ft-container">
       <Header />
       {/* Hero Section */}
@@ -61,13 +68,11 @@ const Features = () => {
       <div className="ai-ft-cta ai-ft-reveal">
         <h2>Ready to Create Smarter?</h2>
         <p>Start your free trial today and experience the future of content creation.</p>
-        <button className="ai-ft-btn">Get Started</button>
+        <button className="ai-ft-btn" onClick={handleClick}>Get Started</button>
       </div>
 
       {/* Footer */}
-      <footer className="ai-ft-footer">
-        <p>© 2025 AI Creator Tool. All rights reserved.</p>
-      </footer>
+     
       <Footer />
     </section>
   );

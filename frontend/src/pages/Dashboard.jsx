@@ -9,22 +9,26 @@ const Dashboard = () => {
   const [showWelcomeBonus, setShowWelcomeBonus] = useState(false);
 
   // Check if user is new and show welcome message
- useEffect(() => {
-  const hasSeenWelcome = localStorage.getItem("welcome_seen");
+useEffect(() => {
+  if (!user) return;
+
+  const key = `welcome_seen_${user.id}`;
+  const hasSeenWelcome = localStorage.getItem(key);
 
   if (
-    user?.isNewUser &&
-    user?.credits === 10 &&
+    user.isNewUser &&
+    user.credits === 10 &&
     !hasSeenWelcome
   ) {
     setShowWelcomeBonus(true);
-    localStorage.setItem("welcome_seen", "true");
+    localStorage.setItem(key, "true");
 
     setTimeout(() => {
       setShowWelcomeBonus(false);
     }, 2000);
   }
 }, [user]);
+
 
 
   // Get actual credits - never fallback to 10, only 0
@@ -88,6 +92,7 @@ const Dashboard = () => {
     { label: 'This Month', value: '8', trend: '+25%' },
     { label: 'Success Rate', value: '94%', trend: '+2%' }
   ];
+ 
 
   return (
     <DashboardLayout>
@@ -129,10 +134,10 @@ const Dashboard = () => {
           </div>
           <div className="quick-stats-row">
             {quickStats.map((stat, index) => (
-              <div key={index} className="quick-stat">
-                <div className="stat-value">{stat.value}</div>
-                <div className="stat-label">{stat.label}</div>
-                <div className="stat-trend">{stat.trend}</div>
+              <div key={index} className="quick-stat" style={{borderRadius : '40px' , border: '1px solid black'}}>
+                <div className="stat-value" style={{color : 'black' , fontWeight : '400' }}>{stat.value}</div>
+                <div className="stat-label" style={{color : 'Green' , fontSize : '20px' , fontFamily: 'Nunito, sans-serif' }}>{stat.label}</div>
+                <div className="stat-trend" style={{color : 'black' , fontWeight : 500, fontSize : '15px' }}>{stat.trend}</div>
               </div>
             ))}
           </div>

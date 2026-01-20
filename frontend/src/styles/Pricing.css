@@ -3,116 +3,237 @@
 /* Google Fonts Import */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
+/* ============================================
+   GLOBAL / PAGE WRAPPER
+============================================ */
+
 .pricing-page {
+  /* Design tokens – tweak to match your brand */
+  --pricing-bg: #0b1120;
+  --pricing-surface: #ffffff;
+  --pricing-surface-soft: #f9fafb;
+  --pricing-border: rgba(148, 163, 184, 0.4);
+  --pricing-primary: #6366f1;
+  --pricing-primary-soft: rgba(99, 102, 241, 0.12);
+  --pricing-primary-strong: #4f46e5;
+  --pricing-secondary: #ec4899;
+  --pricing-text-main: #0f172a;
+  --pricing-text-subtle: #64748b;
+  --pricing-muted: #94a3b8;
+  --pricing-success: #16a34a;
+  --pricing-danger: #ef4444;
+  --pricing-radius-lg: 20px;
+  --pricing-radius-md: 16px;
+  --pricing-shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.14);
+  --pricing-shadow-strong: 0 24px 60px rgba(15, 23, 42, 0.3);
+
   font-family: 'Poppins', sans-serif;
-  background: #f9fafb;
-  color: #1a202c;
+  background:
+    radial-gradient(circle at top left, rgba(129, 140, 248, 0.14), transparent 55%),
+    radial-gradient(circle at bottom right, rgba(236, 72, 153, 0.12), transparent 55%),
+    #f9fafb;
+  color: var(--pricing-text-main);
 }
 
-/* Hero Section */
-.hero {
-  padding: 6rem 2rem 4rem;
-  color: #1a202c;
-  text-align: center;
+/* ============================================
+   HERO SECTION
+============================================ */
+
+.pricing-hero {
   position: relative;
+  padding: 5.5rem 1.5rem 4.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+  background:
+    radial-gradient(circle at 10% 0, rgba(129, 230, 217, 0.65), transparent 60%),
+    radial-gradient(circle at 80% 20%, rgba(129, 140, 248, 0.7), transparent 60%),
+    linear-gradient(135deg, #e0f9f3 0%, #e0f2fe 35%, #eef2ff 100%);
+  overflow: hidden;
 }
 
+/* subtle decorative orbs */
+.pricing-hero::before,
+.pricing-hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(40px);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.pricing-hero::before {
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, rgba(96, 165, 250, 0.4), transparent 65%);
+  top: -80px;
+  left: -40px;
+}
+
+.pricing-hero::after {
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.4), transparent 65%);
+  bottom: -90px;
+  right: -30px;
+}
+
+.hero-content-pricing {
+  position: relative;
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  text-align: center;
+  z-index: 1;
+}
+
+.pricing-hero h1 {
+  font-size: clamp(2.4rem, 4vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: #020617;
+  margin-bottom: 0.8rem;
+}
+
+/* Generic hero typography (if you reuse .hero elsewhere) */
 .hero h1 {
   font-size: clamp(1.8rem, 4vw, 2.8rem);
   font-weight: 700;
   margin-bottom: 16px;
+  letter-spacing: -0.03em;
+  color: #020617;
 }
 
 .hero p {
-  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-size: clamp(1rem, 2vw, 1.15rem);
   max-width: 650px;
-  margin: 0 auto;
-  color: #1a202c;
+  margin: 0.5rem auto 0;
+  color: #1e293b;
 }
 
-.hero-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.2);
-  z-index: 1;
-}
+/* ============================================
+   PRICING CARDS GRID
+============================================ */
 
-/* Pricing Cards Grid */
 .pricing-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 2rem;
-  max-width: 1200px;
-  margin: 3rem auto 5rem;
+  max-width: 1100px;
+  margin: 3.5rem auto 5rem;
   padding: 0 1.5rem;
 }
 
+/* Base card */
 .pricing-cards .card {
-  background: #fff;
-  border-radius: 16px;
-  padding: 2rem 1.5rem;
-  box-shadow: 0 10px 20px rgba(0,0,0,0.08);
   position: relative;
-  transform: scale(1);
-  transition: all 0.3s ease-in-out;
+  background: radial-gradient(circle at top, #ffffff, #f9fafb);
+  border-radius: var(--pricing-radius-lg);
+  padding: 2.1rem 1.7rem;
+  box-shadow: var(--pricing-shadow-soft);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+
+  transform: translateY(0) scale(1);
+  transition:
+    transform 0.25s ease-out,
+    box-shadow 0.25s ease-out,
+    border-color 0.25s ease-out,
+    background-color 0.25s ease-out;
   cursor: pointer;
-  border: 2px solid #e2e8f0;
+  overflow: hidden;
+}
+
+.pricing-cards .card::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background: radial-gradient(circle at top, rgba(129, 140, 248, 0.12), transparent 65%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease-out;
 }
 
 .pricing-cards .card:hover {
-  transform: scale(1.02);
-  box-shadow: 0 20px 40px rgba(102, 126, 234, 0.2);
-  border-color: #667eea;
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: var(--pricing-shadow-strong);
+  border-color: rgba(99, 102, 241, 0.7);
+  background-color: #ffffff;
 }
 
-/* Popular Plan Highlight */
+.pricing-cards .card:hover::before {
+  opacity: 1;
+}
+
+/* ============================================
+   POPULAR PLAN HIGHLIGHT
+============================================ */
+
 .popular-plan {
-  background: linear-gradient(180deg, #667eea 0%, #7e4ba2 100%);
-  color: #fff;
-  box-shadow: 0 20px 40px rgba(102,126,234,0.3);
+  background: linear-gradient(145deg, #4f46e5 0%, #6366f1 40%, #ec4899 100%);
+  color: #ffffff;
+  box-shadow:
+    0 22px 55px rgba(88, 80, 236, 0.6),
+    0 0 0 1px rgba(191, 219, 254, 0.7);
+  border-color: transparent;
 }
 
 .popular-plan::before {
   content: '👑 Most Popular';
   position: absolute;
-  top: -18px;
+  top: -16px;
   left: 50%;
   transform: translateX(-50%);
-  background: #fff;
-  color: #667eea;
+  background: #ffffff;
+  color: #4f46e5;
   font-weight: 700;
-  padding: 6px 16px;
-  border-radius: 24px;
-  font-size: 13px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  padding: 5px 16px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
 }
 
-/* Plan Header */
+/* ============================================
+   PLAN HEADER
+============================================ */
+
 .card h3 {
-  font-size: 1.6rem;
-  margin-bottom: 12px;
+  font-size: 1.5rem;
+  margin-bottom: 4px;
+  font-weight: 600;
 }
 
 .card p.plan-description {
-  margin-bottom: 16px;
-  font-size: 1rem;
+  margin-bottom: 18px;
+  font-size: 0.98rem;
+  color: var(--pricing-text-subtle);
 }
 
-/* Price */
+.popular-plan h3,
+.popular-plan p.plan-description {
+  color: #e5e7eb;
+}
+
+/* ============================================
+   PRICE
+============================================ */
+
 .card .plan-price {
   display: flex;
   align-items: baseline;
   justify-content: center;
-  gap: 4px;
-  margin-bottom: 16px;
+  gap: 6px;
+  margin-bottom: 18px;
 }
 
 .card .price {
-  font-size: 2rem;
+  font-size: 2.2rem;
   font-weight: 700;
+  letter-spacing: -0.05em;
 }
 
 .card .period {
@@ -120,11 +241,18 @@
   color: #718096;
 }
 
-/* Feature List */
+.popular-plan .period {
+  color: rgba(226, 232, 240, 0.85);
+}
+
+/* ============================================
+   FEATURE LIST
+============================================ */
+
 .card ul {
   list-style: none;
   padding: 0;
-  margin-bottom: 24px;
+  margin: 0 0 24px;
 }
 
 .card ul li {
@@ -133,129 +261,238 @@
   gap: 10px;
   margin-bottom: 8px;
   font-size: 0.95rem;
+  color: var(--pricing-text-main);
 }
 
 .card ul li span:first-child {
   font-size: 16px;
-  color: #38a169;
+  color: var(--pricing-success);
 }
 
 .card ul li.limitation span:first-child {
-  color: #e53e3e;
-  opacity: 0.8;
+  color: var(--pricing-danger);
+  opacity: 0.85;
 }
 
-/* Buttons */
+.card ul li.limitation {
+  color: var(--pricing-muted);
+}
+
+.popular-plan ul li {
+  color: #e5e7eb;
+}
+
+/* ============================================
+   BUTTONS
+============================================ */
+
 .card .btn-primary {
   display: block;
   width: 100%;
   text-align: center;
   padding: 12px 20px;
-  border-radius: 12px;
+  border-radius: 999px;
   font-weight: 600;
   text-decoration: none;
-  transition: all 0.3s ease-in-out;
+  border: none;
+
+  transition:
+    transform 0.22s ease-out,
+    box-shadow 0.26s ease-out,
+    background 0.26s ease-out,
+    color 0.26s ease-out,
+    opacity 0.2s ease-out;
 }
 
 .card .btn-primary:hover {
-  opacity: 0.85;
+  transform: translateY(-1px);
+  box-shadow: 0 14px 35px rgba(15, 23, 42, 0.25);
+  opacity: 0.95;
 }
 
+/* Primary button inside popular (inverted) */
 .popular-plan .btn-primary {
-  background: #fff;
-  color: #667eea;
+  background: #ffffff;
+  color: #4f46e5;
 }
 
+/* Primary for regular cards */
 .card:not(.popular-plan) .btn-primary {
-  background: #667eea;
-  color: #fff;
+  background: linear-gradient(135deg, var(--pricing-primary), var(--pricing-primary-strong));
+  color: #ffffff;
+  box-shadow: 0 14px 35px rgba(79, 70, 229, 0.35);
 }
 
-/* Trial Highlight */
+.card:not(.popular-plan) .btn-primary:hover {
+  background: linear-gradient(135deg, var(--pricing-primary-strong), var(--pricing-secondary));
+}
+
+/* ============================================
+   TRIAL HIGHLIGHT SECTION
+============================================ */
+
 .trial-highlight {
   text-align: center;
-  padding: 40px 20px;
+  padding: 0 1.5rem 4rem;
 }
 
 .trial-highlight .trial-card {
   display: inline-block;
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  border-radius: 16px;
-  padding: 2rem 1.5rem;
-  color: #fff;
-  box-shadow: 0 20px 40px rgba(102,126,234,0.3);
-  max-width: 600px;
+  background: linear-gradient(135deg, #4f46e5, #6366f1, #ec4899);
+  border-radius: var(--pricing-radius-lg);
+  padding: 2.2rem 2rem;
+  color: #ffffff;
+  box-shadow: 0 28px 65px rgba(79, 70, 229, 0.65);
+  max-width: 640px;
   width: 100%;
   margin: 0 auto;
-  transition: all 0.3s ease-in-out;
+  position: relative;
+  overflow: hidden;
+
+  transition:
+    transform 0.25s ease-out,
+    box-shadow 0.28s ease-out;
+}
+
+.trial-highlight .trial-card::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(circle at 20% 0, rgba(248, 250, 252, 0.45), transparent 60%),
+    radial-gradient(circle at 80% 100%, rgba(252, 231, 243, 0.35), transparent 60%);
+  opacity: 0.8;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.trial-highlight .trial-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 80px rgba(76, 81, 191, 0.9);
 }
 
 .trial-highlight h3 {
+  position: relative;
   font-size: 1.8rem;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
 }
 
 .trial-highlight p {
-  font-size: 1.1rem;
+  position: relative;
+  font-size: 1.05rem;
   margin-bottom: 24px;
+  color: #f9fafb;
 }
 
 .trial-highlight .btn-light {
-  background: #fff;
-  color: #667eea;
+  position: relative;
+  background: #ffffff;
+  color: #4f46e5;
   font-weight: 600;
-  padding: 12px 24px;
-  border-radius: 12px;
+  padding: 12px 26px;
+  border-radius: 999px;
   text-decoration: none;
-  transition: all 0.3s ease-in-out;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.98rem;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.55);
+
+  transition:
+    transform 0.2s ease-out,
+    box-shadow 0.25s ease-out,
+    opacity 0.2s ease-out;
 }
 
 .trial-highlight .btn-light:hover {
-  opacity: 0.85;
+  transform: translateY(-1px);
+  opacity: 0.95;
+  box-shadow: 0 22px 55px rgba(15, 23, 42, 0.75);
 }
 
-/* Scroll Reveal Animation */
+/* ============================================
+   SCROLL REVEAL ANIMATION
+============================================ */
+
 .reveal {
   opacity: 0;
-  transform: translateY(40px);
-  transition: all 0.4s ease;
+  transform: translateY(40px) scale(0.98);
+  filter: blur(2px);
+  transition:
+    opacity 0.5s ease-out,
+    transform 0.5s ease-out,
+    filter 0.5s ease-out;
 }
 
 .reveal.active {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
+  filter: blur(0);
 }
 
-/* Responsive Media Queries */
+/* ============================================
+   RESPONSIVE MEDIA QUERIES
+============================================ */
+
 @media (max-width: 1024px) {
   .pricing-cards {
-    gap: 24px;
+    gap: 1.8rem;
   }
+
   .card .plan-price {
     flex-direction: column;
-    gap: 2px;
+    gap: 4px;
   }
 }
 
 @media (max-width: 768px) {
-  .hero h1 { font-size: 2rem; }
-  .hero p { font-size: 1rem; }
+  .pricing-hero {
+    padding: 4.5rem 1.5rem 3.5rem;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
   .pricing-cards {
     grid-template-columns: 1fr;
-    padding: 0 1rem;
+    padding: 0 1.2rem;
   }
+
   .card {
-    padding: 1.8rem 1.2rem;
+    padding: 1.8rem 1.4rem;
   }
+
   .trial-highlight .trial-card {
-    padding: 1.5rem 1rem;
+    padding: 1.8rem 1.4rem;
   }
 }
 
 @media (max-width: 480px) {
-  .hero h1 { font-size: 1.6rem; }
-  .hero p { font-size: 0.95rem; }
-  .card h3 { font-size: 1.4rem; }
-  .card .price { font-size: 1.6rem; }
-  .trial-highlight h3 { font-size: 1.5rem; }
+  .hero h1 {
+    font-size: 1.6rem;
+  }
+
+  .hero p {
+    font-size: 0.95rem;
+  }
+
+  .card h3 {
+    font-size: 1.35rem;
+  }
+
+  .card .price {
+    font-size: 1.8rem;
+  }
+
+  .trial-highlight h3 {
+    font-size: 1.55rem;
+  }
 }
