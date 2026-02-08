@@ -169,7 +169,7 @@ const Support = () => {
 
   const [showModal, setShowModal] = useState(false);
 
-   useEffect(() => {
+  useEffect(() => {
     const handleClickOutside = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
         setDropdownOpen(false);
@@ -379,11 +379,12 @@ const Support = () => {
           {/* Custom File Upload */}
           <div className="custom-file-input">
             <label
-              htmlFor="file-upload"
+              htmlFor={!formData.file ? "file-upload" : undefined}
               className={formData.file ? "file-selected" : ""}
             >
               {formData.file ? formData.file.name : "Choose File"}
             </label>
+
             <input
               type="file"
               id="file-upload"

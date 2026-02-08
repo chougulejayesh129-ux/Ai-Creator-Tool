@@ -119,7 +119,7 @@ useEffect(() => {
         {/* Welcome Section */}
         <div className="dash-header">
           <div className="welcome-content">
-            <h1>Welcome back, {user?.name}! 👋</h1>
+            <h1>Welcome back, {user?.name}!</h1>
             <p>Ready to create amazing content? Choose a tool to get started.</p>
             {user?.isNewUser && actualCredits === 10 && (
               <p style={{ color: '#4CAF50', fontWeight: 'bold' }}>

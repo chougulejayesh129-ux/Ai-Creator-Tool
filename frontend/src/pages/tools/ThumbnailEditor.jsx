@@ -1,39 +1,49 @@
-import React, { useState, useRef } from 'react';
-import DashboardLayout from '../../components/DashboardLayout';
-import { useAuth } from '../../context/AuthContext';
-import axios from 'axios';
+import React, { useState, useRef } from "react";
+import DashboardLayout from "../../components/DashboardLayout";
+import { useAuth } from "../../context/AuthContext";
+import axios from "axios";
 
 const ThumbnailEditor = () => {
   const { user, updateCredits } = useAuth();
+
   const [uploadedImage, setUploadedImage] = useState(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [isDragOver, setIsDragOver] = useState(false);
+
   const fileInputRef = useRef(null);
-  const [thumbnailText, setThumbnailText] = useState('');
-  const [textColor, setTextColor] = useState('#FFFFFF');
-  const [bgColor, setBgColor] = useState('#FF6B35');
-  const [fontSize, setFontSize] = useState(32);
-  const [textPosition, setTextPosition] = useState('center');
-  const [selectedRatio, setSelectedRatio] = useState('16:9');
-  const [shadowIntensity, setShadowIntensity] = useState(50);
+  const canvasRef = useRef(null);
 
-  // Responsive helper functions
+  const [thumbnailText, setThumbnailText] = useState("");
+  const [textColor, setTextColor] = useState("#111827");
+  const [bgColor, setBgColor] = useState("#ffffff");
+  const [fontSize, setFontSize] = useState(34);
+  const [shadowIntensity, setShadowIntensity] = useState(40);
+
+  // draggable text position (% of canvas width/height)
+  const [textPosition, setTextPosition] = useState({ x: 50, y: 50 });
+  const [textAnchor, setTextAnchor] = useState("center"); // 'top' | 'center' | 'bottom' | 'custom'
+  const [isDraggingText, setIsDraggingText] = useState(false);
+
+  const [selectedRatio, setSelectedRatio] = useState("16:9");
+
+  // ---------- Responsive helper ----------
   const getScreenSize = () => {
-    if (typeof window !== 'undefined') {
-      if (window.innerWidth <= 360) return 'xs';
-      if (window.innerWidth <= 480) return 'sm';
-      if (window.innerWidth <= 768) return 'md';
-      if (window.innerWidth <= 1024) return 'lg';
-      return 'xl';
+    if (typeof window !== "undefined") {
+      if (window.innerWidth <= 360) return "xs";
+      if (window.innerWidth <= 480) return "sm";
+      if (window.innerWidth <= 768) return "md";
+      if (window.innerWidth <= 1024) return "lg";
+      return "xl";
     }
-    return 'lg';
+    return "lg";
   };
-
   const screenSize = getScreenSize();
+  const isSmall = screenSize === "xs" || screenSize === "sm";
 
-  const handleFileUpload = (event) => {
-    const file = event.target.files?.[0];
-    if (file && file.size <= 10 * 1024 * 1024) { // 10MB limit
+  // ---------- Upload (click + drag & drop) ----------
+  const processFile = (file) => {
+    if (file && file.size <= 10 * 1024 * 1024) {
       setIsProcessing(true);
       const reader = new FileReader();
       reader.onload = (e) => {
@@ -41,554 +51,642 @@ const ThumbnailEditor = () => {
         setIsProcessing(false);
       };
       reader.readAsDataURL(file);
-    } else {
-      alert('Please select a file under 10MB');
+    } else if (file) {
+      alert("Please select a file under 10MB");
     }
   };
 
+  const handleFileUpload = (e) => {
+    const file = e.target.files?.[0];
+    processFile(file);
+  };
+
+  const handleDragOver = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!isProcessing) setIsDragOver(true);
+  };
+
+  const handleDragLeave = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragOver(false);
+  };
+
+  const handleDrop = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragOver(false);
+    const file = e.dataTransfer.files?.[0];
+    processFile(file);
+  };
+
+  // ---------- Draggable text ----------
+  const handleTextPointerDown = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDraggingText(true);
+    setTextAnchor("custom");
+  };
+
+  const handleCanvasPointerMove = (e) => {
+    if (!isDraggingText || !canvasRef.current) return;
+    const rect = canvasRef.current.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+
+    setTextPosition({
+      x: Math.min(95, Math.max(5, x)),
+      y: Math.min(95, Math.max(5, y)),
+    });
+  };
+
+  const handleCanvasPointerUp = () => {
+    if (isDraggingText) setIsDraggingText(false);
+  };
+
+  // ---------- AI Generate ----------
   const generateThumbnail = async () => {
     if (user && user.credits < 3) {
-      alert('Insufficient credits. Please upgrade your plan or wait for credit refresh.');
+      alert(
+        "Insufficient credits. Please upgrade your plan or wait for credit refresh."
+      );
       return;
     }
 
     setIsGenerating(true);
-    
+
     try {
-      const response = await axios.post('/api/tools/generate-thumbnail', {});
+      const response = await axios.post("/api/tools/generate-thumbnail", {});
       setUploadedImage(response.data.imageUrl);
-      if (user) {
-        updateCredits(user.credits - 3);
-      }
-    } catch (error) {
-      // Fallback to demo images
+      if (user) updateCredits(user.credits - 3);
+    } catch {
+      // fallback demo images
       const demoImages = [
-        'https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-        'https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-        'https://images.pexels.com/photos/1714208/pexels-photo-1714208.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1'
+        "https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg?auto=compress&cs=tinysrgb&w=1280",
+        "https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg?auto=compress&cs=tinysrgb&w=1280",
+        "https://images.pexels.com/photos/1714208/pexels-photo-1714208.jpeg?auto=compress&cs=tinysrgb&w=1280",
       ];
-      const randomImage = demoImages[Math.floor(Math.random() * demoImages.length)];
+      const randomImage =
+        demoImages[Math.floor(Math.random() * demoImages.length)];
       setUploadedImage(randomImage);
-      if (user) {
-        updateCredits(user.credits - 3);
-      }
+      if (user) updateCredits(user.credits - 3);
     }
-    
+
     setIsGenerating(false);
   };
 
+  // ---------- Canvas export (edited thumbnail) ----------
+  const getCanvasSize = () => {
+    switch (selectedRatio) {
+      case "1:1":
+        return { width: 1080, height: 1080 };
+      case "9:16":
+        return { width: 1080, height: 1920 };
+      case "4:3":
+        return { width: 1200, height: 900 };
+      default:
+        return { width: 1280, height: 720 }; // 16:9
+    }
+  };
+
+  const wrapText = (ctx, text, maxWidth, lineHeight) => {
+    const words = text.split(" ");
+    const lines = [];
+    let currentLine = "";
+
+    for (let word of words) {
+      const testLine = currentLine ? currentLine + " " + word : word;
+      const { width } = ctx.measureText(testLine);
+      if (width > maxWidth && currentLine) {
+        lines.push(currentLine);
+        currentLine = word;
+      } else {
+        currentLine = testLine;
+      }
+    }
+    if (currentLine) lines.push(currentLine);
+
+    return { lines, height: lines.length * lineHeight };
+  };
+
+  const createEditedImage = async () => {
+    if (!uploadedImage) return null;
+
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        const { width, height } = getCanvasSize();
+        const canvas = document.createElement("canvas");
+        const ctx = canvas.getContext("2d");
+
+        canvas.width = width;
+        canvas.height = height;
+
+        // draw background image
+        ctx.drawImage(img, 0, 0, width, height);
+
+        if (thumbnailText.trim()) {
+          const baseFontSize = Number(fontSize) || 34;
+          const fontPx = Math.round((baseFontSize / 720) * height * 1.1); // scale with height
+          const lineHeight = fontPx * 1.2;
+
+          ctx.font = `700 ${fontPx}px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+
+          const shadowAlpha = shadowIntensity / 100;
+          ctx.save();
+          ctx.shadowColor = `rgba(0, 0, 0, ${0.6 * shadowAlpha})`;
+          ctx.shadowBlur = 18;
+          ctx.shadowOffsetX = 0;
+          ctx.shadowOffsetY = 8;
+
+          const maxTextWidth = width * 0.8;
+          const { lines, height: blockHeight } = wrapText(
+            ctx,
+            thumbnailText.trim(),
+            maxTextWidth,
+            lineHeight
+          );
+
+          const centerX = (textPosition.x / 100) * width;
+          const centerY = (textPosition.y / 100) * height;
+
+          const blockWidth = Math.min(
+            maxTextWidth,
+            Math.max(
+              ...lines.map((line) => ctx.measureText(line).width + fontPx * 0.4)
+            )
+          );
+
+          const rectX = centerX - blockWidth / 2;
+          const rectY = centerY - blockHeight / 2;
+
+          // background pill
+          const radius = fontPx * 0.4;
+          ctx.fillStyle = `${bgColor}ee`;
+
+          const drawRoundedRect = (x, y, w, h, r) => {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.lineTo(x + w - r, y);
+            ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+            ctx.lineTo(x + w, y + h - r);
+            ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+            ctx.lineTo(x + r, y + h);
+            ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+            ctx.lineTo(x, y + r);
+            ctx.quadraticCurveTo(x, y, x + r, y);
+            ctx.closePath();
+            ctx.fill();
+          };
+
+          drawRoundedRect(
+            rectX - fontPx * 0.5,
+            rectY - fontPx * 0.3,
+            blockWidth + fontPx,
+            blockHeight + fontPx * 0.6,
+            radius
+          );
+
+          // draw text
+          ctx.fillStyle = textColor;
+          lines.forEach((line, idx) => {
+            const lineY =
+              rectY +
+              blockHeight / 2 -
+              (lines.length - 1) * (lineHeight / 2) +
+              idx * lineHeight;
+            ctx.fillText(line, centerX, lineY);
+          });
+
+          ctx.restore();
+        }
+
+        try {
+          const dataURL = canvas.toDataURL("image/png", 0.92);
+          resolve(dataURL);
+        } catch (err) {
+          console.error("Canvas export failed, fallback to original:", err);
+          resolve(null);
+        }
+      };
+
+      img.onerror = () => resolve(null);
+      img.src = uploadedImage;
+    });
+  };
+
   const downloadThumbnail = async () => {
+    if (!uploadedImage) return;
     setIsProcessing(true);
-    // Simulate processing
-    await new Promise(resolve => setTimeout(resolve, 1500));
+    const edited = await createEditedImage();
     setIsProcessing(false);
-    
-    const link = document.createElement('a');
+
+    const link = document.createElement("a");
     link.download = `thumbnail-${Date.now()}.png`;
-    link.href = uploadedImage;
+    link.href = edited || uploadedImage; // fallback to original if export fails
     link.click();
   };
 
-  const templates = [
-    { 
-      id: 1, 
-      name: 'Tech Review', 
-      bg: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-      textColor: '#FFFFFF',
-      category: 'Tech'
-    },
-    { 
-      id: 2, 
-      name: 'Lifestyle Vlog', 
-      bg: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
-      textColor: '#FFFFFF',
-      category: 'Lifestyle'
-    },
-    { 
-      id: 3, 
-      name: 'Gaming Stream', 
-      bg: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
-      textColor: '#FFFFFF',
-      category: 'Gaming'
-    },
-    { 
-      id: 4, 
-      name: 'Business Tips', 
-      bg: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
-      textColor: '#FFFFFF',
-      category: 'Business'
-    },
-    { 
-      id: 5, 
-      name: 'Food Recipe', 
-      bg: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
-      textColor: '#FFFFFF',
-      category: 'Food'
-    },
-    { 
-      id: 6, 
-      name: 'Travel Guide', 
-      bg: 'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)',
-      textColor: '#2D3748',
-      category: 'Travel'
-    },
-    { 
-      id: 7, 
-      name: 'Breaking News', 
-      bg: 'linear-gradient(135deg, #FC466B 0%, #3F5EFB 100%)',
-      textColor: '#FFFFFF',
-      category: 'News'
-    },
-    { 
-      id: 8, 
-      name: 'Tutorial', 
-      bg: 'linear-gradient(135deg, #FDBB2D 0%, #22C1C3 100%)',
-      textColor: '#FFFFFF',
-      category: 'Education'
-    }
-  ];
-
+  // ---------- Config data ----------
   const aspectRatios = [
-    { name: '16:9', label: 'YouTube', ratio: 16/9, active: true },
-    { name: '1:1', label: 'Instagram', ratio: 1, active: false },
-    { name: '9:16', label: 'Stories', ratio: 9/16, active: false },
-    { name: '4:3', label: 'Classic', ratio: 4/3, active: false }
+    { name: "16:9", label: "YouTube" },
+    { name: "1:1", label: "Instagram" },
+    { name: "9:16", label: "Reels / Shorts" },
+    { name: "4:3", label: "Classic" },
   ];
 
-  const textPositions = [
-    { value: 'top', label: 'Top', icon: '⬆️' },
-    { value: 'center', label: 'Center', icon: '⏺️' },
-    { value: 'bottom', label: 'Bottom', icon: '⬇️' }
+  const textPresets = [
+    { value: "top", label: "Top", icon: "⬆️" },
+    { value: "center", label: "Center", icon: "⏺️" },
+    { value: "bottom", label: "Bottom", icon: "⬇️" },
   ];
-
-  const getTextPositionStyle = () => {
-    switch(textPosition) {
-      case 'top': return { alignItems: 'flex-start', paddingTop: screenSize === 'xs' || screenSize === 'sm' ? '16px' : '32px' };
-      case 'bottom': return { alignItems: 'flex-end', paddingBottom: screenSize === 'xs' || screenSize === 'sm' ? '16px' : '32px' };
-      default: return { alignItems: 'center' };
-    }
-  };
 
   const getAspectRatio = () => {
-    const ratio = aspectRatios.find(r => r.name === selectedRatio);
-    return ratio ? ratio.ratio : 16/9;
+    switch (selectedRatio) {
+      case "1:1":
+        return 1;
+      case "9:16":
+        return 9 / 16;
+      case "4:3":
+        return 4 / 3;
+      default:
+        return 16 / 9;
+    }
   };
 
-  // Responsive styles
+  // ---------- Styles (Light UI) ----------
   const styles = {
-    container: {
-      background: 'linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%)',
-      minHeight: '100vh',
-      padding: screenSize === 'xs' ? '8px' : screenSize === 'sm' ? '10px' : screenSize === 'md' ? '16px' : '24px'
+    page: {
+      background:
+        "linear-gradient(135deg, #f9fafb 0%, #eef2ff 60%, #fdf2ff 100%)",
+      minHeight: "100vh",
+      padding: isSmall ? "12px 10px" : "20px 18px",
     },
-    header: {
-      background: 'white',
-      borderRadius: screenSize === 'xs' || screenSize === 'sm' ? '10px' : '16px',
-      padding: screenSize === 'xs' ? '12px' : screenSize === 'sm' ? '14px' : '20px',
-      marginBottom: screenSize === 'xs' || screenSize === 'sm' ? '12px' : '20px',
-      boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
-      border: '1px solid #e2e8f0'
+    headerCard: {
+      background: "#ffffff",
+      borderRadius: 20,
+      padding: isSmall ? 14 : 18,
+      border: "1px solid #e5e7eb",
+      boxShadow: "0 14px 35px rgba(148,163,184,0.35)",
+      marginBottom: isSmall ? 14 : 22,
+      display: "flex",
+      flexDirection: isSmall ? "column" : "row",
+      alignItems: isSmall ? "flex-start" : "center",
+      gap: isSmall ? 10 : 18,
     },
-    headerContent: {
-      display: 'flex',
-      flexDirection: screenSize === 'xs' || screenSize === 'sm' ? 'column' : 'row',
-      alignItems: screenSize === 'xs' || screenSize === 'sm' ? 'center' : 'flex-start',
-      gap: screenSize === 'xs' || screenSize === 'sm' ? '12px' : '16px',
-      textAlign: screenSize === 'xs' || screenSize === 'sm' ? 'center' : 'left'
+    headerIconWrap: {
+      width: isSmall ? 46 : 52,
+      height: isSmall ? 46 : 52,
+      borderRadius: 16,
+      background:
+        "conic-gradient(from 160deg, #4f46e5, #6366f1, #22c55e, #ec4899, #4f46e5)",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      fontSize: isSmall ? 22 : 24,
+      color: "#ffffff",
+      boxShadow: "0 16px 40px rgba(79,70,229,0.45)",
+      flexShrink: 0,
     },
-    headerIcon: {
-      background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-      width: screenSize === 'xs' ? '48px' : screenSize === 'sm' ? '52px' : '64px',
-      height: screenSize === 'xs' ? '48px' : screenSize === 'sm' ? '52px' : '64px',
-      borderRadius: '12px',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      fontSize: screenSize === 'xs' ? '20px' : screenSize === 'sm' ? '22px' : '28px'
-    },
-    title: {
-      fontSize: screenSize === 'xs' ? '18px' : screenSize === 'sm' ? '20px' : '28px',
-      fontWeight: '700',
-      margin: '0 0 6px 0',
-      color: '#1a202c',
-      lineHeight: 1.2
-    },
-    subtitle: {
-      color: '#718096',
+    headerText: { flex: 1 },
+    headerTitle: {
       margin: 0,
-      fontSize: screenSize === 'xs' ? '12px' : screenSize === 'sm' ? '13px' : '16px',
-      lineHeight: 1.4
+      fontSize: isSmall ? 18 : 22,
+      fontWeight: 700,
+      letterSpacing: "-0.03em",
+      color: "#0f172a",
     },
-    statsBar: {
-      display: 'flex',
-      gap: screenSize === 'xs' ? '8px' : screenSize === 'sm' ? '12px' : '20px',
-      marginTop: screenSize === 'xs' || screenSize === 'sm' ? '15px' : '20px',
-      padding: screenSize === 'xs' ? '10px' : screenSize === 'sm' ? '12px' : '16px',
-      background: '#f7fafc',
-      borderRadius: '10px',
-      flexWrap: 'wrap',
-      justifyContent: screenSize === 'xs' || screenSize === 'sm' ? 'space-around' : 'flex-start'
+    headerSubtitle: {
+      marginTop: 4,
+      fontSize: isSmall ? 12 : 13,
+      color: "#64748b",
+      maxWidth: 520,
     },
-    statItem: {
-      textAlign: 'center',
-      flex: screenSize === 'xs' ? '1 1 30%' : screenSize === 'sm' ? '1 1 25%' : 'none',
-      minWidth: screenSize === 'xs' ? '60px' : '80px'
+    headerStats: {
+      display: "flex",
+      gap: 10,
+      marginTop: isSmall ? 12 : 0,
+      flexWrap: "wrap",
     },
-    statValue: {
-      fontSize: screenSize === 'xs' ? '16px' : screenSize === 'sm' ? '18px' : '20px',
-      fontWeight: '700'
+    statChip: {
+      minWidth: 90,
+      borderRadius: 999,
+      background: "#f9fafb",
+      border: "1px solid #e5e7eb",
+      padding: "6px 10px",
+      fontSize: 11,
+      display: "flex",
+      flexDirection: "column",
+      lineHeight: 1.3,
     },
-    statLabel: {
-      fontSize: screenSize === 'xs' ? '9px' : screenSize === 'sm' ? '10px' : '12px',
-      color: '#718096'
-    },
-    mainGrid: {
-      display: 'grid',
-      gridTemplateColumns: screenSize === 'xs' || screenSize === 'sm' || screenSize === 'md' ? '1fr' : '380px 1fr',
-      gap: screenSize === 'xs' ? '12px' : screenSize === 'sm' ? '14px' : '20px'
-    },
-    leftPanel: {
-      display: 'flex',
-      flexDirection: 'column',
-      gap: screenSize === 'xs' ? '12px' : screenSize === 'sm' ? '14px' : '18px',
-      order: screenSize === 'xs' || screenSize === 'sm' || screenSize === 'md' ? 2 : 1
+    statLabel: { color: "#6b7280" },
+    statValue: { fontSize: 14, fontWeight: 600 },
+    layout: {
+      display: "grid",
+      gridTemplateColumns: isSmall || screenSize === "md" ? "1fr" : "360px 1.4fr",
+      gap: isSmall ? 12 : 18,
+      alignItems: "flex-start",
     },
     card: {
-      background: 'white',
-      borderRadius: screenSize === 'xs' || screenSize === 'sm' ? '10px' : '16px',
-      padding: screenSize === 'xs' ? '12px' : screenSize === 'sm' ? '14px' : '20px',
-      boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
-      border: '1px solid #e2e8f0'
+      background: "#ffffff",
+      borderRadius: 18,
+      padding: isSmall ? 12 : 16,
+      boxShadow: "0 12px 30px rgba(148,163,184,0.28)",
+      border: "1px solid #e5e7eb",
     },
     cardTitle: {
-      fontSize: screenSize === 'xs' ? '14px' : screenSize === 'sm' ? '15px' : '18px',
-      fontWeight: '600',
-      marginBottom: screenSize === 'xs' ? '12px' : '16px',
-      color: '#2d3748'
-    },
-    uploadButton: {
-      width: '100%',
-      border: '2px dashed #cbd5e0',
-      padding: screenSize === 'xs' ? '16px 12px' : screenSize === 'sm' ? '20px 14px' : '28px',
-      background: 'linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%)',
-      borderRadius: '10px',
-      cursor: isProcessing ? 'not-allowed' : 'pointer',
-      transition: 'all 0.3s ease',
-      marginBottom: '14px',
-      minHeight: screenSize === 'xs' ? '100px' : screenSize === 'sm' ? '110px' : '130px'
-    },
-    uploadIcon: {
-      fontSize: screenSize === 'xs' ? '20px' : screenSize === 'sm' ? '24px' : '32px',
-      marginBottom: '6px'
-    },
-    uploadText: {
-      margin: '0 0 4px 0',
-      fontWeight: '600',
-      fontSize: screenSize === 'xs' ? '12px' : screenSize === 'sm' ? '13px' : '16px'
-    },
-    uploadSubtext: {
-      fontSize: screenSize === 'xs' ? '9px' : screenSize === 'sm' ? '10px' : '12px',
-      color: '#718096',
-      margin: 0
-    },
-    generateButton: {
-      width: '100%',
-      background: (isGenerating || (user && user.credits < 3)) 
-        ? '#a0aec0' 
-        : 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-      color: 'white',
-      border: 'none',
-      padding: screenSize === 'xs' ? '12px' : screenSize === 'sm' ? '14px' : '16px',
-      borderRadius: '10px',
-      fontSize: screenSize === 'xs' ? '12px' : screenSize === 'sm' ? '13px' : '16px',
-      fontWeight: '600',
-      cursor: (isGenerating || (user && user.credits < 3)) ? 'not-allowed' : 'pointer',
-      transition: 'all 0.3s ease'
-    },
-    input: {
-      width: '100%',
-      padding: screenSize === 'xs' ? '8px' : screenSize === 'sm' ? '10px' : '12px',
-      border: '2px solid #e2e8f0',
-      borderRadius: '8px',
-      fontSize: screenSize === 'xs' ? '12px' : screenSize === 'sm' ? '13px' : '14px',
-      transition: 'border-color 0.3s ease',
-      boxSizing: 'border-box'
-    },
-    colorInput: {
-      width: '100%',
-      height: screenSize === 'xs' ? '36px' : screenSize === 'sm' ? '38px' : '44px',
-      border: '2px solid #e2e8f0',
-      borderRadius: '8px',
-      cursor: 'pointer',
-      boxSizing: 'border-box'
+      margin: 0,
+      marginBottom: 12,
+      fontSize: isSmall ? 14 : 16,
+      fontWeight: 600,
+      color: "#0f172a",
     },
     label: {
-      display: 'block',
-      fontSize: screenSize === 'xs' ? '11px' : screenSize === 'sm' ? '12px' : '14px',
-      fontWeight: '600',
-      color: '#4a5568',
-      marginBottom: '6px'
+      display: "block",
+      fontSize: 12,
+      fontWeight: 600,
+      color: "#4b5563",
+      marginBottom: 6,
     },
-    positionGrid: {
-      display: 'flex',
-      gap: screenSize === 'xs' ? '4px' : screenSize === 'sm' ? '6px' : '8px'
+    textInput: {
+      width: "100%",
+      padding: 10,
+      borderRadius: 12,
+      border: "1px solid #e5e7eb",
+      fontSize: 13,
+      outline: "none",
+      transition: "border-color 0.2s ease, box-shadow 0.2s ease",
     },
-    positionButton: {
+    row: { display: "flex", gap: 10, flexWrap: "wrap" },
+    colorInput: {
+      width: "100%",
+      height: 42,
+      borderRadius: 12,
+      border: "1px solid #e5e7eb",
+      cursor: "pointer",
+      padding: 2,
+      boxSizing: "border-box",
+    },
+    slider: { width: "100%" },
+    presetBtn: {
       flex: 1,
-      padding: screenSize === 'xs' ? '8px 4px' : screenSize === 'sm' ? '10px 6px' : '12px 8px',
-      borderRadius: '8px',
-      fontSize: screenSize === 'xs' ? '9px' : screenSize === 'sm' ? '10px' : '12px',
-      cursor: 'pointer',
-      transition: 'all 0.3s ease',
-      minHeight: screenSize === 'xs' ? '50px' : screenSize === 'sm' ? '55px' : '60px',
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      justifyContent: 'center',
-      gap: '2px'
+      padding: 8,
+      borderRadius: 12,
+      border: "1px solid #e5e7eb",
+      fontSize: 11,
+      background: "#f9fafb",
+      cursor: "pointer",
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      gap: 2,
+      transition: "all 0.2s ease",
+      minHeight: 54,
     },
-    templateGrid: {
-      display: 'grid',
-      gridTemplateColumns: screenSize === 'xs' ? '1fr' : '1fr 1fr',
-      gap: screenSize === 'xs' ? '6px' : screenSize === 'sm' ? '8px' : '12px'
+    uploadBox: {
+      width: "100%",
+      borderRadius: 14,
+      border: isDragOver ? "2px solid #6366f1" : "2px dashed #cbd5e1",
+      background: isDragOver
+        ? "linear-gradient(135deg, #eef2ff, #e0f2fe)"
+        : "#f9fafb",
+      padding: isSmall ? 16 : 18,
+      textAlign: "center",
+      cursor: isProcessing ? "not-allowed" : "pointer",
+      transition: "all 0.2s ease",
     },
-    templateButton: {
-      height: screenSize === 'xs' ? '60px' : screenSize === 'sm' ? '65px' : '80px',
-      borderRadius: '10px',
-      fontSize: screenSize === 'xs' ? '10px' : screenSize === 'sm' ? '11px' : '13px',
-      fontWeight: '700',
-      border: 'none',
-      cursor: 'pointer',
-      transition: 'all 0.3s ease',
-      display: 'flex',
-      flexDirection: 'column',
-      justifyContent: 'center',
-      alignItems: 'center',
-      textAlign: 'center'
+    uploadTitle: {
+      marginTop: 4,
+      marginBottom: 2,
+      fontWeight: 600,
+      fontSize: 13,
+      color: "#0f172a",
     },
-    rightPanel: {
-      background: 'white',
-      borderRadius: screenSize === 'xs' || screenSize === 'sm' ? '10px' : '16px',
-      padding: screenSize === 'xs' ? '12px' : screenSize === 'sm' ? '14px' : '20px',
-      boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
-      border: '1px solid #e2e8f0',
-      height: 'fit-content',
-      order: screenSize === 'xs' || screenSize === 'sm' || screenSize === 'md' ? 1 : 2
+    uploadSub: { fontSize: 11, color: "#6b7280" },
+    aiButton: {
+      width: "100%",
+      marginTop: 10,
+      borderRadius: 999,
+      padding: 10,
+      border: "none",
+      fontWeight: 600,
+      fontSize: 13,
+      cursor:
+        isGenerating || (user && user.credits < 3) ? "not-allowed" : "pointer",
+      color: "#ffffff",
+      background:
+        isGenerating || (user && user.credits < 3)
+          ? "#94a3b8"
+          : "linear-gradient(135deg, #6366f1, #ec4899)",
+      boxShadow: "0 12px 30px rgba(79,70,229,0.4)",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: 6,
+    },
+    previewCard: {
+      background: "#ffffff",
+      borderRadius: 18,
+      padding: isSmall ? 12 : 16,
+      boxShadow: "0 16px 40px rgba(148,163,184,0.45)",
+      border: "1px solid #e5e7eb",
     },
     previewHeader: {
-      display: 'flex',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-      marginBottom: '16px',
-      flexDirection: screenSize === 'xs' ? 'column' : 'row',
-      gap: screenSize === 'xs' ? '10px' : '0'
+      display: "flex",
+      justifyContent: "space-between",
+      alignItems: "center",
+      marginBottom: 10,
+      gap: 10,
+      flexWrap: "wrap",
     },
-    downloadButton: {
-      background: 'linear-gradient(135deg, #38a169 0%, #48bb78 100%)',
-      color: 'white',
-      border: 'none',
-      padding: screenSize === 'xs' ? '8px 12px' : screenSize === 'sm' ? '10px 14px' : '12px 20px',
-      borderRadius: '8px',
-      fontSize: screenSize === 'xs' ? '11px' : screenSize === 'sm' ? '12px' : '14px',
-      fontWeight: '600',
-      cursor: isProcessing ? 'not-allowed' : 'pointer',
-      transition: 'all 0.3s ease',
+    downloadBtn: {
+      borderRadius: 999,
+      padding: "7px 14px",
+      border: "none",
+      fontSize: 12,
+      fontWeight: 600,
+      background: "linear-gradient(135deg, #22c55e, #4ade80)",
+      color: "#065f46",
+      cursor: isProcessing ? "not-allowed" : "pointer",
       opacity: isProcessing ? 0.6 : 1,
-      width: screenSize === 'xs' ? '100%' : 'auto'
+      boxShadow: "0 10px 24px rgba(22,163,74,0.4)",
+    },
+    canvasWrap: {
+      marginTop: 6,
+      borderRadius: 16,
+      background: "#f1f5f9",
+      border: "1px solid #e5e7eb",
+      padding: 6,
     },
     canvas: {
       aspectRatio: getAspectRatio(),
-      background: 'linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%)',
-      borderRadius: '10px',
-      overflow: 'hidden',
-      position: 'relative',
-      border: '2px solid #e2e8f0',
-      minHeight: screenSize === 'xs' ? '150px' : screenSize === 'sm' ? '180px' : '250px',
-      width: '100%'
-    },
-    textOverlay: {
-      position: 'absolute',
-      inset: 0,
-      display: 'flex',
-      justifyContent: 'center',
-      padding: screenSize === 'xs' ? '8px' : screenSize === 'sm' ? '10px' : '16px',
-      ...getTextPositionStyle()
+      borderRadius: 12,
+      overflow: "hidden",
+      position: "relative",
+      background: "#e5e7eb",
+      width: "100%",
+      minHeight: isSmall ? 160 : 220,
+      touchAction: "none",
     },
     overlayText: {
-      fontSize: screenSize === 'xs' ? `${Math.max(fontSize * 0.5, 12)}px` : screenSize === 'sm' ? `${Math.max(fontSize * 0.7, 14)}px` : `${fontSize}px`,
-      textAlign: 'center',
-      padding: screenSize === 'xs' ? '6px 12px' : screenSize === 'sm' ? '8px 16px' : '12px 24px',
-      borderRadius: '8px',
+      position: "absolute",
+      left: `${textPosition.x}%`,
+      top: `${textPosition.y}%`,
+      transform: "translate(-50%, -50%)",
+      cursor: isDraggingText ? "grabbing" : "grab",
+      fontSize: isSmall
+        ? `${Math.max(fontSize * 0.6, 14)}px`
+        : `${fontSize}px`,
+      textAlign: "center",
+      padding: isSmall ? "6px 14px" : "10px 20px",
+      borderRadius: 14,
       color: textColor,
-      backgroundColor: `${bgColor}aa`,
-      textShadow: `1px 1px 4px rgba(0,0,0,${shadowIntensity/100})`,
+      backgroundColor: `${bgColor}f5`,
+      textShadow: `0 2px 6px rgba(15,23,42,${shadowIntensity / 100})`,
       margin: 0,
-      maxWidth: '90%',
+      maxWidth: "90%",
       lineHeight: 1.2,
-      backdropFilter: 'blur(2px)',
-      wordBreak: 'break-word',
-      hyphens: 'auto'
+      boxShadow: "0 10px 30px rgba(15,23,42,0.35)",
+      wordBreak: "break-word",
+      hyphens: "auto",
     },
-    ratioGrid: {
-      display: 'flex',
-      gap: screenSize === 'xs' ? '4px' : screenSize === 'sm' ? '6px' : '8px',
-      flexWrap: 'wrap'
+    aspectRow: {
+      display: "flex",
+      flexWrap: "wrap",
+      gap: 8,
+      marginTop: 10,
     },
-    ratioButton: {
-      flex: screenSize === 'xs' ? '1 1 45%' : screenSize === 'sm' ? '1 1 40%' : 'none',
-      fontSize: screenSize === 'xs' ? '9px' : screenSize === 'sm' ? '10px' : '12px',
-      padding: screenSize === 'xs' ? '6px 8px' : screenSize === 'sm' ? '8px 10px' : '8px 16px',
-      borderRadius: '8px',
-      cursor: 'pointer',
-      fontWeight: '600',
-      transition: 'all 0.3s ease',
-      minWidth: screenSize === 'xs' ? '65px' : '80px',
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      gap: '2px',
-      border: '2px solid #e2e8f0'
-    }
+    aspectBtn: {
+      flex: isSmall ? "1 1 45%" : "0 0 auto",
+      padding: "6px 10px",
+      borderRadius: 999,
+      border: "1px solid #e5e7eb",
+      background: "#f9fafb",
+      fontSize: 11,
+      cursor: "pointer",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "space-between",
+      gap: 4,
+      color: "#111827",
+    },
   };
 
+  // ---------- Render ----------
   return (
     <DashboardLayout>
-      <div className="main-content" style={styles.container}>
+      <div style={styles.page}>
         {/* Header */}
-        <div style={styles.header}>
-          <div style={styles.headerContent}>
-            <div style={styles.headerIcon}>
-              🎨
-            </div>
-            <div>
-              <h1 style={styles.title}>
-                {screenSize === 'xs' ? 'Thumbnail Editor' : 'Professional Thumbnail Editor'}
-              </h1>
-              <p style={styles.subtitle}>
-                {screenSize === 'xs' 
-                  ? 'Create stunning thumbnails with AI' 
-                  : screenSize === 'sm' 
-                    ? 'Create stunning thumbnails with AI assistance'
-                    : 'Create stunning, high-converting thumbnails with AI assistance and professional templates'
-                }
-              </p>
-            </div>
+        <section style={styles.headerCard}>
+          <div style={styles.headerIconWrap}>🎨</div>
+          <div style={styles.headerText}>
+            <h1 style={styles.headerTitle}>Thumbnail Editor</h1>
+            <p style={styles.headerSubtitle}>
+              Upload an image, add bold text, drag it into place, and export a
+              polished thumbnail ready for YouTube, Instagram, or Reels.
+            </p>
           </div>
-          
-          {/* Stats Bar */}
-          <div style={styles.statsBar}>
-            <div style={styles.statItem}>
-              <div style={{ ...styles.statValue, color: '#667eea' }}>
+          <div style={styles.headerStats}>
+            <div style={styles.statChip}>
+              <span style={styles.statLabel}>Credits</span>
+              <span style={{ ...styles.statValue, color: "#6366f1" }}>
                 {user ? user.credits : 0}
-              </div>
-              <div style={styles.statLabel}>Credits</div>
+              </span>
             </div>
-            <div style={styles.statItem}>
-              <div style={{ ...styles.statValue, color: '#38a169' }}>4K</div>
-              <div style={styles.statLabel}>Resolution</div>
+            <div style={styles.statChip}>
+              <span style={styles.statLabel}>Max export</span>
+              <span style={{ ...styles.statValue, color: "#16a34a" }}>4K</span>
             </div>
-            <div style={styles.statItem}>
-              <div style={{ ...styles.statValue, color: '#ed8936' }}>8</div>
-              <div style={styles.statLabel}>Templates</div>
+            <div style={styles.statChip}>
+              <span style={styles.statLabel}>Formats</span>
+              <span style={{ ...styles.statValue, color: "#f97316" }}>4</span>
             </div>
           </div>
-        </div>
+        </section>
 
-        <div style={styles.mainGrid}>
-          {/* Left Panel - Controls */}
-          <div style={styles.leftPanel}>
-            {/* Upload/Generate Card */}
+        {/* Layout */}
+        <section style={styles.layout}>
+          {/* LEFT COLUMN */}
+          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+            {/* Image source */}
             <div style={styles.card}>
-              <h2 style={styles.cardTitle}>
-                🚀 Get Started
-              </h2>
-              
+              <h2 style={styles.cardTitle}>1. Choose your image</h2>
+
               <button
-                onClick={() => fileInputRef.current?.click()}
+                type="button"
                 disabled={isProcessing}
-                style={styles.uploadButton}
-                onMouseOver={(e) => !isProcessing && (e.target.style.borderColor = '#667eea')}
-                onMouseOut={(e) => !isProcessing && (e.target.style.borderColor = '#cbd5e0')}
+                onClick={() => !isProcessing && fileInputRef.current?.click()}
+                style={styles.uploadBox}
+                onDragOver={handleDragOver}
+                onDragEnter={handleDragOver}
+                onDragLeave={handleDragLeave}
+                onDrop={handleDrop}
               >
-                <div style={{ textAlign: 'center' }}>
-                  <div style={styles.uploadIcon}>
-                    {isProcessing ? '⏳' : '📤'}
+                <div style={{ pointerEvents: "none" }}>
+                  <div style={{ fontSize: 26, opacity: 0.8 }}>
+                    {isProcessing ? "⏳" : isDragOver ? "📩" : "📤"}
                   </div>
-                  <p style={styles.uploadText}>
-                    {isProcessing ? 'Processing...' : 'Upload Image'}
-                  </p>
-                  <p style={styles.uploadSubtext}>
-                    {screenSize === 'xs' ? 'PNG, JPG up to 10MB' : 'PNG, JPG up to 10MB • Drag & drop'}
-                  </p>
+                  <div style={styles.uploadTitle}>
+                    {isProcessing
+                      ? "Processing image..."
+                      : isDragOver
+                      ? "Drop image here"
+                      : "Click to upload or drop an image"}
+                  </div>
+                  <div style={styles.uploadSub}>
+                    PNG / JPG • up to 10MB • best at 1280×720+
+                  </div>
                 </div>
               </button>
-              
-              <div style={{ 
-                textAlign: 'center', 
-                margin: '12px 0', 
-                color: '#a0aec0',
-                position: 'relative'
-              }}>
-                <span style={{ 
-                  background: 'white', 
-                  padding: '0 8px', 
-                  fontSize: screenSize === 'xs' ? '10px' : '12px'
-                }}>OR</span>
-                <div style={{ 
-                  position: 'absolute', 
-                  top: '50%', 
-                  left: 0, 
-                  right: 0, 
-                  height: '1px', 
-                  background: '#e2e8f0', 
-                  zIndex: -1 
-                }}></div>
-              </div>
-              
+
               <button
+                type="button"
                 onClick={generateThumbnail}
                 disabled={isGenerating || (user && user.credits < 3)}
-                style={styles.generateButton}
+                style={styles.aiButton}
               >
                 {isGenerating ? (
-                  <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
-                    <div style={{
-                      width: '14px',
-                      height: '14px',
-                      border: '2px solid rgba(255,255,255,0.3)',
-                      borderTop: '2px solid white',
-                      borderRadius: '50%',
-                      animation: 'spin 1s linear infinite'
-                    }}></div>
-                    {screenSize === 'xs' ? 'Generating...' : 'Generating Magic...'}
-                  </span>
+                  <>
+                    <span
+                      style={{
+                        width: 14,
+                        height: 14,
+                        borderRadius: 999,
+                        border: "2px solid rgba(255,255,255,0.4)",
+                        borderTop: "2px solid #fff",
+                        animation: "spin 1s linear infinite",
+                      }}
+                    />
+                    Generating…
+                  </>
                 ) : (
-                  <>✨ {screenSize === 'xs' ? 'AI Generate (3 credits)' : 'AI Generate Thumbnail (3 credits)'}</>
+                  <>
+                    ✨ AI Generate
+                    {!isSmall && " (3 credits)"}
+                  </>
                 )}
               </button>
 
               {user && user.credits < 3 && (
-                <div style={{ 
-                  marginTop: '10px', 
-                  padding: '10px', 
-                  background: '#fed7d7', 
-                  borderRadius: '8px',
-                  textAlign: 'center'
-                }}>
-                  <p style={{ 
-                    fontSize: screenSize === 'xs' ? '10px' : '12px', 
-                    color: '#e53e3e', 
-                    margin: '0 0 4px 0', 
-                    fontWeight: '600' 
-                  }}>
-                    ⚠️ Insufficient Credits
-                  </p>
-                  <a href="/pricing" style={{ 
-                    fontSize: screenSize === 'xs' ? '9px' : '11px', 
-                    color: '#3182ce', 
-                    textDecoration: 'underline',
-                    fontWeight: '500'
-                  }}>
+                <div
+                  style={{
+                    marginTop: 10,
+                    borderRadius: 12,
+                    padding: 8,
+                    background: "#fef2f2",
+                    fontSize: 11,
+                    color: "#b91c1c",
+                  }}
+                >
+                  Not enough credits.{" "}
+                  <a
+                    href="/pricing"
+                    style={{ color: "#2563eb", textDecoration: "underline" }}
+                  >
                     Upgrade your plan
                   </a>
                 </div>
@@ -599,41 +697,37 @@ const ThumbnailEditor = () => {
                 type="file"
                 accept="image/*"
                 onChange={handleFileUpload}
-                style={{ display: 'none' }}
+                style={{ display: "none" }}
               />
             </div>
 
-            {/* Text Customization Card */}
+            {/* Text & style */}
             <div style={styles.card}>
-              <h2 style={styles.cardTitle}>
-                ✏️ Text Customization
-              </h2>
-              
-              <div style={{ marginBottom: '16px' }}>
-                <label style={styles.label}>
-                  Thumbnail Text
-                </label>
+              <h2 style={styles.cardTitle}>2. Add your text</h2>
+
+              <div style={{ marginBottom: 12 }}>
+                <label style={styles.label}>Headline text</label>
                 <input
                   type="text"
                   value={thumbnailText}
                   onChange={(e) => setThumbnailText(e.target.value)}
-                  placeholder="Enter catchy text..."
-                  style={styles.input}
-                  onFocus={(e) => e.target.style.borderColor = '#667eea'}
-                  onBlur={(e) => e.target.style.borderColor = '#e2e8f0'}
+                  placeholder="Write a bold, clickable title…"
+                  style={styles.textInput}
+                  onFocus={(e) => {
+                    e.target.style.borderColor = "#6366f1";
+                    e.target.style.boxShadow =
+                      "0 0 0 1px rgba(99,102,241,0.7)";
+                  }}
+                  onBlur={(e) => {
+                    e.target.style.borderColor = "#e5e7eb";
+                    e.target.style.boxShadow = "none";
+                  }}
                 />
               </div>
 
-              <div style={{ 
-                display: 'grid', 
-                gridTemplateColumns: '1fr 1fr', 
-                gap: screenSize === 'xs' ? '8px' : '12px', 
-                marginBottom: '16px' 
-              }}>
-                <div>
-                  <label style={styles.label}>
-                    Text Color
-                  </label>
+              <div style={{ ...styles.row, marginBottom: 12 }}>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <label style={styles.label}>Text color</label>
                   <input
                     type="color"
                     value={textColor}
@@ -641,11 +735,8 @@ const ThumbnailEditor = () => {
                     style={styles.colorInput}
                   />
                 </div>
-                
-                <div>
-                  <label style={styles.label}>
-                    Background
-                  </label>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <label style={styles.label}>Background pill</label>
                   <input
                     type="color"
                     value={bgColor}
@@ -655,217 +746,200 @@ const ThumbnailEditor = () => {
                 </div>
               </div>
 
-              <div style={{ marginBottom: '16px' }}>
-                <label style={styles.label}>
-                  Font Size: {fontSize}px
-                </label>
+              <div style={{ marginBottom: 12 }}>
+                <label style={styles.label}>Font size: {fontSize}px</label>
                 <input
                   type="range"
-                  min="16"
+                  min="18"
                   max="72"
                   value={fontSize}
                   onChange={(e) => setFontSize(e.target.value)}
-                  style={{ 
-                    width: '100%',
-                    height: screenSize === 'xs' ? '4px' : '6px'
-                  }}
+                  style={styles.slider}
                 />
               </div>
 
-              <div style={{ marginBottom: '16px' }}>
-                <label style={styles.label}>
-                  Text Position
-                </label>
-                <div style={styles.positionGrid}>
-                  {textPositions.map((pos) => (
-                    <button
-                      key={pos.value}
-                      onClick={() => setTextPosition(pos.value)}
-                      style={{
-                        ...styles.positionButton,
-                        border: textPosition === pos.value ? '2px solid #667eea' : '2px solid #e2e8f0',
-                        background: textPosition === pos.value ? '#667eea' : 'white',
-                        color: textPosition === pos.value ? 'white' : '#4a5568'
-                      }}
-                    >
-                      <div style={{ fontSize: screenSize === 'xs' ? '12px' : '14px' }}>
-                        {pos.icon}
-                      </div>
-                      <div>{pos.label}</div>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <label style={styles.label}>
-                  Shadow: {shadowIntensity}%
-                </label>
+              <div style={{ marginBottom: 12 }}>
+                <label style={styles.label}>Shadow: {shadowIntensity}%</label>
                 <input
                   type="range"
                   min="0"
                   max="100"
                   value={shadowIntensity}
                   onChange={(e) => setShadowIntensity(e.target.value)}
-                  style={{ 
-                    width: '100%',
-                    height: screenSize === 'xs' ? '4px' : '6px'
-                  }}
+                  style={styles.slider}
                 />
               </div>
-            </div>
 
-            {/* Templates Card */}
-            <div style={styles.card}>
-              <h2 style={styles.cardTitle}>
-                🎨 Templates
-              </h2>
-              
-              <div style={styles.templateGrid}>
-                {templates.map((template) => (
-                  <button
-                    key={template.id}
-                    style={{
-                      ...styles.templateButton,
-                      background: template.bg,
-                      color: template.textColor
-                    }}
-                    onClick={() => {
-                      setThumbnailText(template.name);
-                      setTextColor(template.textColor);
-                      setBgColor(template.bg.includes('gradient') ? '#667eea' : template.bg);
-                    }}
-                    onMouseOver={(e) => e.target.style.transform = 'scale(1.02)'}
-                    onMouseOut={(e) => e.target.style.transform = 'scale(1)'}
-                  >
-                    <div style={{ 
-                      fontSize: screenSize === 'xs' ? '8px' : '9px', 
-                      opacity: 0.8, 
-                      marginBottom: '2px' 
-                    }}>
-                      {template.category}
-                    </div>
-                    <div>{template.name}</div>
-                  </button>
-                ))}
+              <div>
+                <label style={styles.label}>
+                  Quick position (drag to fine‑tune)
+                </label>
+                <div style={styles.row}>
+                  {textPresets.map((p) => (
+                    <button
+                      key={p.value}
+                      type="button"
+                      onClick={() => {
+                        setTextAnchor(p.value);
+                        if (p.value === "top") setTextPosition({ x: 50, y: 20 });
+                        else if (p.value === "center")
+                          setTextPosition({ x: 50, y: 50 });
+                        else setTextPosition({ x: 50, y: 80 });
+                      }}
+                      style={{
+                        ...styles.presetBtn,
+                        borderColor:
+                          textAnchor === p.value ? "#6366f1" : "#e5e7eb",
+                        background:
+                          textAnchor === p.value ? "#eef2ff" : "#f9fafb",
+                        color:
+                          textAnchor === p.value ? "#111827" : "#374151",
+                      }}
+                    >
+                      <span>{p.icon}</span>
+                      <span>{p.label}</span>
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Right Panel - Canvas */}
-          <div style={styles.rightPanel}>
+          {/* RIGHT COLUMN – PREVIEW */}
+          <div style={styles.previewCard}>
             <div style={styles.previewHeader}>
-              <h2 style={styles.cardTitle}>
-                🖼️ {screenSize === 'xs' ? 'Preview' : 'Live Preview'}
-              </h2>
+              <div>
+                <h2
+                  style={{
+                    margin: 0,
+                    fontSize: 14,
+                    fontWeight: 600,
+                    color: "#0f172a",
+                  }}
+                >
+                  3. Preview & export
+                </h2>
+                <p
+                  style={{
+                    margin: 0,
+                    marginTop: 4,
+                    fontSize: 11,
+                    color: "#6b7280",
+                  }}
+                >
+                  Drag the text to position it exactly where you want it.
+                </p>
+              </div>
               {uploadedImage && (
-                <button 
+                <button
+                  type="button"
                   onClick={downloadThumbnail}
                   disabled={isProcessing}
-                  style={styles.downloadButton}
+                  style={styles.downloadBtn}
                 >
-                  {isProcessing ? '⏳ Processing...' : screenSize === 'xs' ? '💾 Download' : '💾 Download HD'}
+                  {isProcessing ? "Processing…" : "Download HD"}
                 </button>
               )}
             </div>
 
-            {/* Canvas */}
-            <div style={styles.canvas}>
-              {uploadedImage ? (
-                <>
-                  <img
-                    src={uploadedImage}
-                    alt="Thumbnail preview"
-                    style={{ 
-                      width: '100%', 
-                      height: '100%', 
-                      objectFit: 'cover' 
-                    }}
-                  />
-                  {thumbnailText && (
-                    <div style={styles.textOverlay}>
-                      <h3 style={styles.overlayText}>
+            <div style={styles.canvasWrap}>
+              <div
+                ref={canvasRef}
+                style={styles.canvas}
+                onPointerMove={handleCanvasPointerMove}
+                onPointerUp={handleCanvasPointerUp}
+                onPointerLeave={handleCanvasPointerUp}
+              >
+                {uploadedImage ? (
+                  <>
+                    <img
+                      src={uploadedImage}
+                      alt="Thumbnail preview"
+                      style={{
+                        width: "100%",
+                        height: "100%",
+                        objectFit: "cover",
+                      }}
+                    />
+                    {thumbnailText.trim() && (
+                      <h3
+                        style={styles.overlayText}
+                        onPointerDown={handleTextPointerDown}
+                      >
                         {thumbnailText}
                       </h3>
-                    </div>
-                  )}
-                </>
-              ) : (
-                <div style={{ 
-                  width: '100%', 
-                  height: '100%', 
-                  display: 'flex', 
-                  alignItems: 'center', 
-                  justifyContent: 'center',
-                  padding: screenSize === 'xs' ? '12px' : '20px'
-                }}>
-                  <div style={{ textAlign: 'center' }}>
-                    <div style={{ 
-                      fontSize: screenSize === 'xs' ? '32px' : screenSize === 'sm' ? '40px' : '64px', 
-                      marginBottom: '12px', 
-                      opacity: 0.5 
-                    }}>🎨</div>
-                    <p style={{ 
-                      fontSize: screenSize === 'xs' ? '12px' : screenSize === 'sm' ? '14px' : '18px', 
-                      color: '#718096', 
-                      fontWeight: '600',
-                      marginBottom: '6px'
-                    }}>
-                      {screenSize === 'xs' ? 'Start Here' : 'Your masterpiece starts here'}
-                    </p>
-                    <p style={{ 
-                      fontSize: screenSize === 'xs' ? '10px' : screenSize === 'sm' ? '11px' : '14px', 
-                      color: '#a0aec0', 
-                      margin: 0,
-                      lineHeight: 1.4
-                    }}>
-                      {screenSize === 'xs' 
-                        ? 'Upload or generate with AI'
-                        : 'Upload an image or generate with AI'
-                      }
-                    </p>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* Aspect Ratio Controls */}
-            <div style={{ marginTop: '16px' }}>
-              <label style={styles.label}>
-                📐 Aspect Ratio
-              </label>
-              <div style={styles.ratioGrid}>
-                {aspectRatios.map((ratio) => (
-                  <button 
-                    key={ratio.name}
-                    onClick={() => setSelectedRatio(ratio.name)}
+                    )}
+                  </>
+                ) : (
+                  <div
                     style={{
-                      ...styles.ratioButton,
-                      background: selectedRatio === ratio.name 
-                        ? 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' 
-                        : '#f7fafc',
-                      color: selectedRatio === ratio.name ? 'white' : '#4a5568',
-                      borderColor: selectedRatio === ratio.name ? '#667eea' : '#e2e8f0'
+                      width: "100%",
+                      height: "100%",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      flexDirection: "column",
+                      gap: 6,
+                      color: "#6b7280",
                     }}
                   >
-                    <div>{ratio.name}</div>
-                    <div style={{ 
-                      fontSize: screenSize === 'xs' ? '7px' : screenSize === 'sm' ? '8px' : '10px', 
-                      opacity: 0.8 
-                    }}>{ratio.label}</div>
+                    <div style={{ fontSize: 34, opacity: 0.4 }}>🖼️</div>
+                    <div style={{ fontSize: 13, fontWeight: 600 }}>
+                      Your preview will appear here
+                    </div>
+                    <div style={{ fontSize: 11 }}>
+                      Upload an image or use AI to get started
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Aspect Ratios */}
+            <div>
+              <label style={{ ...styles.label, marginTop: 10 }}>
+                Aspect ratio
+              </label>
+              <div style={styles.aspectRow}>
+                {aspectRatios.map((r) => (
+                  <button
+                    key={r.name}
+                    type="button"
+                    onClick={() => setSelectedRatio(r.name)}
+                    style={{
+                      ...styles.aspectBtn,
+                      borderColor:
+                        selectedRatio === r.name ? "#6366f1" : "#e5e7eb",
+                      background:
+                        selectedRatio === r.name ? "#eef2ff" : "#f9fafb",
+                    }}
+                  >
+                    <span>{r.name}</span>
+                    <span
+                      style={{
+                        fontSize: 10,
+                        color: "#6b7280",
+                      }}
+                    >
+                      {r.label}
+                    </span>
                   </button>
                 ))}
               </div>
             </div>
           </div>
-        </div>
+        </section>
       </div>
 
-      {/* CSS Animation */}
+      {/* Small CSS for loader spin */}
       <style jsx>{`
         @keyframes spin {
-          0% { transform: rotate(0deg); }
-          100% { transform: rotate(360deg); }
+          0% {
+            transform: rotate(0deg);
+          }
+          100% {
+            transform: rotate(360deg);
+          }
         }
       `}</style>
     </DashboardLayout>
