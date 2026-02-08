@@ -27,7 +27,7 @@ const AuthPage = () => {
   });
 
   const [errors, setErrors] = useState({});
-  const [submitted, setSubmitted] = useState(false); // informational only now
+  // const [submitted, setSubmitted] = useState(false); // informational only now
 
   const initialPasswordRules = {
     length: false,
@@ -221,7 +221,7 @@ const AuthPage = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
+    // setSubmitted(true);
     if (!validate()) return;
 
     try {
@@ -247,7 +247,7 @@ const AuthPage = () => {
         setPasswordRules(initialPasswordRules);
         setAcceptedTerms(false);
 
-        setSubmitted(false);
+        // setSubmitted(false);
         setIsLogin(true);
 
         setTimeout(() => {
@@ -504,7 +504,7 @@ const AuthPage = () => {
                     />
                     <label htmlFor="terms">
                       I agree to the{" "}
-                      <a href="#" target="_blank" rel="noreferrer">
+                      <a href="/" target="_blank" rel="noreferrer">
                         Terms & Conditions
                       </a>
                     </label>
