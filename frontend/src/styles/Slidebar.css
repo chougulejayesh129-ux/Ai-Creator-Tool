@@ -638,3 +638,15 @@ body.sidebar-open {
   padding-top: 8px !important;  /* Less padding since theme toggle has margin */
   margin-top: 0 !important;
 }
+/* only sidebar text */
+.nav-link span {
+  color: #ffffff;
+  opacity: 0.7;
+}
+
+/* hover aur active me bhi white hi rahe */
+.nav-link:hover span,
+.nav-link.active span {
+  color: #ffffff;
+  opacity: 0.7;
+}

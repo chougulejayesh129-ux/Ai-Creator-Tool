@@ -4,6 +4,15 @@ import { useTheme } from "../context/ThemeContext";
 import ThemeToggle from "./ThemeToggle";
 import "../styles/Slidebar.css";
 
+import {
+  Home,
+  Sparkles,
+  IndianRupee,
+  LifeBuoy,
+  LayoutDashboard,
+  Rocket
+} from "lucide-react";
+
 const Slidebar = () => {
 
   const [isOpen, setIsOpen] = useState(false);
@@ -11,25 +20,19 @@ const Slidebar = () => {
   const location = useLocation();
   const { isDark, toggleTheme } = useTheme();
 
-
-  // toggle sidebar
   const toggleSidebar = () => {
     setIsOpen(!isOpen);
   };
 
-  // close sidebar
   const closeSidebar = () => {
     setIsOpen(false);
   };
 
-  // theme toggle + close sidebar
   const handleThemeToggle = () => {
     toggleTheme();
     closeSidebar();
   };
 
-
-  // close sidebar when ESC key is pressed
   useEffect(() => {
 
     const handleEscape = (event) => {
@@ -46,29 +49,23 @@ const Slidebar = () => {
 
   }, []);
 
-
-  // prevent page scroll when sidebar is open
   useEffect(() => {
 
     if (isOpen) {
       document.body.style.overflow = "hidden";
       document.body.classList.add("sidebar-open");
-    }
-    else {
+    } else {
       document.body.style.overflow = "";
       document.body.classList.remove("sidebar-open");
     }
 
   }, [isOpen]);
 
-
-  // only show sidebar on some pages
   const allowedRoutes = ["/", "/features", "/pricing", "/support"];
 
   if (!allowedRoutes.includes(location.pathname.toLowerCase())) {
     return null;
   }
-
 
   return (
     <>
@@ -82,7 +79,6 @@ const Slidebar = () => {
         <span></span>
       </button>
 
-
       {/* overlay */}
       {isOpen && (
         <div
@@ -91,14 +87,12 @@ const Slidebar = () => {
         />
       )}
 
-
       {/* sidebar */}
       <aside className={`sidebar ${isOpen ? "open" : ""}`}>
 
         <div className="sidebar-header">
           <h2>Creator Tool</h2>
         </div>
-
 
         <nav className="sidebar-nav">
 
@@ -109,9 +103,8 @@ const Slidebar = () => {
             }
             onClick={closeSidebar}
           >
-            🏠 <span>Home</span>
+            <Home size={18} /> <span>Home</span>
           </NavLink>
-
 
           <NavLink
             to="/features"
@@ -120,9 +113,8 @@ const Slidebar = () => {
             }
             onClick={closeSidebar}
           >
-            ✨ <span>Features</span>
+            <Sparkles size={18} /> <span>Features</span>
           </NavLink>
-
 
           <NavLink
             to="/pricing"
@@ -131,9 +123,8 @@ const Slidebar = () => {
             }
             onClick={closeSidebar}
           >
-            💰 <span>Pricing</span>
+            <IndianRupee size={18} /> <span>Pricing</span>
           </NavLink>
-
 
           <NavLink
             to="/support"
@@ -142,9 +133,8 @@ const Slidebar = () => {
             }
             onClick={closeSidebar}
           >
-            🛟 <span>Support</span>
+            <LifeBuoy size={18} /> <span>Support</span>
           </NavLink>
-
 
           <NavLink
             to="/dashboard"
@@ -153,9 +143,8 @@ const Slidebar = () => {
             }
             onClick={closeSidebar}
           >
-            📊 <span>Dashboard</span>
+            <LayoutDashboard size={18} /> <span>Dashboard</span>
           </NavLink>
-
 
           {/* theme toggle */}
           <div className="theme-toggle-static">
@@ -194,10 +183,10 @@ const Slidebar = () => {
 
         </nav>
 
-
         <div className="sidebar-footer">
           <button className="logout-btn" onClick={closeSidebar}>
-            🚀 Get Started
+            <Rocket size={18} style={{ marginRight: "6px" }} />
+            Get Started
           </button>
         </div>
 
