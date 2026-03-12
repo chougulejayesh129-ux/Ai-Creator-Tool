@@ -1,3 +1,27 @@
+/* =======================
+   Global Theme Variables
+   (body.light / body.dark)
+======================= */
+
+/* Light theme */
+body.light {
+  --app-bg: #f7fafc;           /* outer background */
+  --surface-bg: #ffffff;       /* cards, header, sidebar blocks */
+  --sidebar-bg: #ffffff;       /* sidebar main area */
+  --border-color: #e2e8f0;
+  --text-main: #0f172a;
+  --text-muted: #6b7280;
+}
+
+/* Dark theme */
+body.dark {
+  --app-bg: #020617;
+  --surface-bg: #020617;
+  --sidebar-bg: #0f172a;
+  --border-color: rgba(148, 163, 184, 0.6);
+  --text-main: #e5e7eb;
+  --text-muted: #9ca3af;
+}
 .App {
   text-align: center;
 }

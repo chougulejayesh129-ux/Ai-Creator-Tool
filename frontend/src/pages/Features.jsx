@@ -1,16 +1,47 @@
 import React, { useEffect } from "react";
+import { FileText, Flame, Palette, TrendingUp, Lightbulb, Rocket } from "lucide-react";
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import '../styles/Features.css'
 import { useNavigate } from "react-router-dom";
 
 const features = [
-  { title: "AI Script Generator", desc: "Generate high-converting scripts for Reels, YouTube, or Shorts instantly using AI.", icon: "📝", premium: false },
-  { title: "Caption & Hashtag Wizard", desc: "Craft perfect captions and trending hashtags that boost engagement effortlessly.", icon: "🔥", premium: false },
-  { title: "Thumbnail Editor", desc: "Design professional thumbnails with smart AI layouts and color optimization.", icon: "🎨", premium: true },
-  { title: "Trend Analyzer", desc: "Stay ahead of the curve by tracking what’s trending across social media platforms.", icon: "📈", premium: true },
-  { title: "Content Insights", desc: "Get real-time analytics and actionable tips to maximize reach and growth.", icon: "💡", premium: true },
-  { title: "Creator Growth Tools", desc: "Access all-in-one utilities built to simplify the creator journey and amplify success.", icon: "🚀", premium: false },
+  {
+    title: "AI Script Generator",
+    desc: "Generate high-converting scripts for Reels, YouTube, or Shorts instantly using AI.",
+    icon: <FileText size={28} />,
+    premium: false
+  },
+  {
+    title: "Caption & Hashtag Wizard",
+    desc: "Craft perfect captions and trending hashtags that boost engagement effortlessly.",
+    icon: <Flame size={28} />,
+    premium: false
+  },
+  {
+    title: "Thumbnail Editor",
+    desc: "Design professional thumbnails with smart AI layouts and color optimization.",
+    icon: <Palette size={28} />,
+    premium: true
+  },
+  {
+    title: "Trend Analyzer",
+    desc: "Stay ahead of the curve by tracking what’s trending across social media platforms.",
+    icon: <TrendingUp size={28} />,
+    premium: true
+  },
+  {
+    title: "Content Insights",
+    desc: "Get real-time analytics and actionable tips to maximize reach and growth.",
+    icon: <Lightbulb size={28} />,
+    premium: true
+  },
+  {
+    title: "Creator Growth Tools",
+    desc: "Access all-in-one utilities built to simplify the creator journey and amplify success.",
+    icon: <Rocket size={28} />,
+    premium: false
+  }
 ];
 
 const Features = () => {
@@ -59,7 +90,7 @@ const Features = () => {
             <div className="ai-ft-icon">{f.icon}</div>
             <h3>{f.title}</h3>
             <p>{f.desc}</p>
-            {f.premium && <button className="ai-ft-btn-small">Unlock Now</button>}
+            {f.premium && <button className="ai-ft-btn-small" onClick={() => navigate("/pricing")}>Unlock Now</button>}
           </div>
         ))}
       </div>

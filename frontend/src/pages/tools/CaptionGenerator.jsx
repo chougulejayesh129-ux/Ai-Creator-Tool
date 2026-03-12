@@ -3,6 +3,26 @@ import DashboardLayout from '../../components/DashboardLayout';
 import { useAuth } from '../../context/AuthContext';
 import axios from 'axios';
 import '../../styles/CaptionGenerator.css';
+import { Instagram, Facebook, Linkedin, Twitter, Music } from "lucide-react";
+import {
+  Target,
+  Briefcase,
+  Smile,
+  Sparkles,
+  Laugh,
+  GraduationCap,
+  MessageCircle,
+  Hash, Save,
+  Copy,Bookmark,BookmarkCheck,NotebookPen,
+} from "lucide-react";
+import {
+  FileText,
+  Rocket,
+  Clapperboard,
+  Star,
+  Lightbulb,
+  Megaphone
+} from "lucide-react";
 
 const CaptionGenerator = () => {
   const { user, updateCredits } = useAuth();
@@ -22,30 +42,29 @@ const CaptionGenerator = () => {
   const [savedCaptions, setSavedCaptions] = useState([]);
 
   const platforms = [
-    { id: 'instagram', name: 'Instagram', icon: '📸', color: '#E4405F', maxLength: 2200 },
-    { id: 'facebook', name: 'Facebook', icon: '👥', color: '#1877F2', maxLength: 63206 },
-    { id: 'linkedin', name: 'LinkedIn', icon: '💼', color: '#0A66C2', maxLength: 3000 },
-    { id: 'twitter', name: 'Twitter', icon: '🐦', color: '#1DA1F2', maxLength: 280 },
-    { id: 'tiktok', name: 'TikTok', icon: '🎵', color: '#FF0050', maxLength: 300 }
-  ];
+  { id: 'instagram', name: 'Instagram', icon: Instagram, color: '#E4405F', maxLength: 2200 },
+  { id: 'facebook', name: 'Facebook', icon: Facebook, color: '#1877F2', maxLength: 63206 },
+  { id: 'linkedin', name: 'LinkedIn', icon: Linkedin, color: '#0A66C2', maxLength: 3000 },
+  { id: 'twitter', name: 'Twitter', icon: Twitter, color: '#1DA1F2', maxLength: 280 },
+  { id: 'tiktok', name: 'TikTok', icon: Music, color: '#FF0050', maxLength: 300 }
+];
 
-  const tones = [
-    { value: 'engaging', label: 'Engaging', icon: '🎯', desc: 'Hook your audience' },
-    { value: 'professional', label: 'Professional', icon: '💼', desc: 'Business-focused' },
-    { value: 'casual', label: 'Casual', icon: '😊', desc: 'Friendly & relaxed' },
-    { value: 'inspirational', label: 'Inspirational', icon: '✨', desc: 'Motivate & inspire' },
-    { value: 'funny', label: 'Funny', icon: '😂', desc: 'Humor & entertainment' },
-    { value: 'educational', label: 'Educational', icon: '🎓', desc: 'Teach & inform' }
-  ];
-
-  const contentTypes = [
-    { value: 'general', label: 'General Post', icon: '📝' },
-    { value: 'product', label: 'Product Launch', icon: '🚀' },
-    { value: 'behind-scenes', label: 'Behind Scenes', icon: '🎬' },
-    { value: 'testimonial', label: 'Testimonial', icon: '⭐' },
-    { value: 'tips', label: 'Tips & Tricks', icon: '💡' },
-    { value: 'announcement', label: 'Announcement', icon: '📢' }
-  ];
+const tones = [
+  { value: 'engaging', label: 'Engaging', icon: Target, desc: 'Hook your audience' },
+  { value: 'professional', label: 'Professional', icon: Briefcase, desc: 'Business-focused' },
+  { value: 'casual', label: 'Casual', icon: Smile, desc: 'Friendly & relaxed' },
+  { value: 'inspirational', label: 'Inspirational', icon: Sparkles, desc: 'Motivate & inspire' },
+  { value: 'funny', label: 'Funny', icon: Laugh, desc: 'Humor & entertainment' },
+  { value: 'educational', label: 'Educational', icon: GraduationCap, desc: 'Teach & inform' }
+];
+ const contentTypes = [
+  { value: 'general', label: 'General Post', icon: FileText },
+  { value: 'product', label: 'Product Launch', icon: Rocket },
+  { value: 'behind-scenes', label: 'Behind Scenes', icon: Clapperboard },
+  { value: 'testimonial', label: 'Testimonial', icon: Star },
+  { value: 'tips', label: 'Tips & Tricks', icon: Lightbulb },
+  { value: 'announcement', label: 'Announcement', icon: Megaphone }
+];
 
   const handleGenerate = async () => {
     if (user && user.credits < 1) {
@@ -102,7 +121,7 @@ const CaptionGenerator = () => {
         updateCredits(user.credits - 1);
       }
 
-      showToast('Captions generated successfully! ✨', 'success');
+      showToast('Captions generated successfully! ', 'success');
     } catch (error) {
       // fallback mock data on error
       const mockCaptions = generateMockCaptions();
@@ -227,16 +246,32 @@ const CaptionGenerator = () => {
     handleCopy(generatedHashtags.join(' '));
   };
 
-  const saveCaption = (caption) => {
-    const saved = {
-      id: Date.now() + Math.floor(Math.random() * 10000),
-      text: caption.text,
-      platform: formData.platform,
-      tone: formData.tone,
-      savedAt: new Date().toLocaleDateString()
-    };
-    setSavedCaptions(prev => [saved, ...prev]);
-    showToast('Caption saved! 💾', 'success');
+  const toggleSaveCaption = (caption) => {
+    const exists = savedCaptions.find(c => c.text === caption.text);
+
+    if (exists) {
+      // Unsave
+      setSavedCaptions(prev =>
+        prev.filter(c => c.text !== caption.text)
+      );
+      showToast("Caption removed ❌", "info");
+    } else {
+      // Save
+      const saved = {
+        id: Date.now() + Math.floor(Math.random() * 10000),
+        text: caption.text,
+        platform: formData.platform,
+        tone: formData.tone,
+        savedAt: new Date().toLocaleDateString()
+      };
+
+      setSavedCaptions(prev => [saved, ...prev]);
+      showToast("Caption saved 💾", "success");
+    }
+  };
+
+  const isSaved = (caption) => {
+    return savedCaptions.some(c => c.text === caption.text);
   };
 
   // simple toast (adds a DOM element with CSS classes in your CSS file)
@@ -263,7 +298,7 @@ const CaptionGenerator = () => {
         <div className="cg-header">
           <div className="cg-header-content">
             <div className="cg-icon-container">
-              <div className="cg-icon">💬</div>
+              <div className="cg-icon"><MessageCircle size={40}/></div>
             </div>
             <div className="cg-header-text">
               <h1 className="cg-title">AI Caption Generator</h1>
@@ -299,7 +334,7 @@ const CaptionGenerator = () => {
           <div className="cg-controls">
             {/* Platform Selection */}
             <div className="cg-card">
-              <h3 className="cg-card-title">🚀 Choose Platform</h3>
+              <h3 className="cg-card-title"><Rocket size={20}/> Choose Platform</h3>
               <div className="cg-platform-grid">
                 {platforms.map((platform) => (
                   <button
@@ -311,10 +346,12 @@ const CaptionGenerator = () => {
                       '--platform-color-light': platform.color + '20'
                     }}
                   >
-                    <div className="cg-platform-icon">{platform.icon}</div>
+                    <div className="cg-platform-icon">
+  <platform.icon size={20} color={platform.color} />
+</div>
                     <div className="cg-platform-name">{platform.name}</div>
                     <div className="cg-platform-limit">
-                      {platform.maxLength > 1000 ? `${Math.floor(platform.maxLength/1000)}k` : platform.maxLength} chars
+                      {platform.maxLength > 1000 ? `${Math.floor(platform.maxLength / 1000)}k` : platform.maxLength} chars
                     </div>
                   </button>
                 ))}
@@ -331,7 +368,7 @@ const CaptionGenerator = () => {
 
             {/* Content Input */}
             <div className="cg-card">
-              <h3 className="cg-card-title">📝 Content Details</h3>
+              <h3 className="cg-card-title"> <NotebookPen size={20}/> Content Details</h3>
 
               <div className="cg-form-group">
                 <label className="cg-label">What's your content about? *</label>
@@ -354,7 +391,9 @@ const CaptionGenerator = () => {
                       onClick={() => setFormData({ ...formData, contentType: type.value })}
                       className={`cg-content-type-btn ${formData.contentType === type.value ? 'active' : ''}`}
                     >
-                      <div className="cg-content-type-icon">{type.icon}</div>
+                      <div className="cg-content-type-icon">
+  <type.icon size={18} strokeWidth={2} />
+</div>
                       <div className="cg-content-type-label">{type.label}</div>
                     </button>
                   ))}
@@ -373,7 +412,9 @@ const CaptionGenerator = () => {
                     onClick={() => setFormData({ ...formData, tone: tone.value })}
                     className={`cg-tone-btn ${formData.tone === tone.value ? 'active' : ''}`}
                   >
-                    <div className="cg-tone-icon">{tone.icon}</div>
+                    <div className="cg-tone-icon">
+  <tone.icon size={18} strokeWidth={2} />
+</div>
                     <div className="cg-tone-content">
                       <div className="cg-tone-label">{tone.label}</div>
                       <div className="cg-tone-desc">{tone.desc}</div>
@@ -413,7 +454,7 @@ const CaptionGenerator = () => {
                       checked={formData.cta === 'true'}
                       onChange={(e) => setFormData({ ...formData, cta: e.target.value })}
                     />
-                    <span className="cg-cta-icon">📢</span>
+                    <span className="cg-cta-icon"></span>
                     <span className="cg-cta-text">Include CTA</span>
                   </label>
                   <label className={`cg-cta-option ${formData.cta === 'false' ? 'active' : ''}`}>
@@ -424,7 +465,7 @@ const CaptionGenerator = () => {
                       checked={formData.cta === 'false'}
                       onChange={(e) => setFormData({ ...formData, cta: e.target.value })}
                     />
-                    <span className="cg-cta-icon">✏️</span>
+                    <span className="cg-cta-icon"></span>
                     <span className="cg-cta-text">No CTA</span>
                   </label>
                 </div>
@@ -443,7 +484,7 @@ const CaptionGenerator = () => {
                   Generating Magic...
                 </>
               ) : (
-                <>✨ Generate Viral Captions (1 credit)</>
+                <>Generate Viral Captions (1 credit)</>
               )}
             </button>
 
@@ -460,9 +501,9 @@ const CaptionGenerator = () => {
             {/* Tab Navigation */}
             <div className="cg-tabs">
               {[
-                { id: 'captions', label: 'Generated Captions', icon: '💬' },
-                { id: 'hashtags', label: 'Hashtags', icon: '#️⃣' },
-                { id: 'saved', label: 'Saved', icon: '💾' }
+                { id: 'captions', label: 'Generated Captions', icon: <MessageCircle size={20} /> },
+  { id: 'hashtags', label: 'Hashtags', icon: <Hash size={20} /> },
+  { id: 'saved', label: 'Saved', icon: <Save size={20} /> }
               ].map((tab) => (
                 <button
                   key={tab.id}
@@ -499,16 +540,17 @@ const CaptionGenerator = () => {
                             </div>
                             <div className="cg-caption-actions">
                               <button
-                                onClick={() => saveCaption(caption)}
-                                className="cg-action-btn save"
+                                onClick={() => toggleSaveCaption(caption)}
+                                className={`cg-action-btn save ${isSaved(caption) ? "saved" : ""}`}
                               >
-                                💾 Save
+                                {isSaved(caption) ? <BookmarkCheck size={20}/> : <Bookmark size={20}/> }
                               </button>
+
                               <button
                                 onClick={() => handleCopy(caption.text)}
                                 className="cg-action-btn copy"
                               >
-                                📋 Copy
+                                <Copy size={20}/>
                               </button>
                             </div>
                           </div>
@@ -527,7 +569,7 @@ const CaptionGenerator = () => {
                     </div>
                   ) : (
                     <div className="cg-empty-state">
-                      <div className="cg-empty-icon">💬</div>
+                      <div className="cg-empty-icon"><MessageCircle size={20}/></div>
                       <h3 className="cg-empty-title">Ready to Create Viral Content?</h3>
                       <p className="cg-empty-text">Your AI-generated captions will appear here</p>
                       <p className="cg-empty-subtext">Fill in your content details and click generate</p>
@@ -574,7 +616,7 @@ const CaptionGenerator = () => {
                     </div>
                   ) : (
                     <div className="cg-empty-state">
-                      <div className="cg-empty-icon">#️⃣</div>
+                      <div className="cg-empty-icon"></div>
                       <h3 className="cg-empty-title">Hashtag Collection Coming Up!</h3>
                       <p className="cg-empty-text">Generate captions first to get trending hashtags</p>
                     </div>
@@ -612,7 +654,7 @@ const CaptionGenerator = () => {
                     </div>
                   ) : (
                     <div className="cg-empty-state">
-                      <div className="cg-empty-icon">💾</div>
+                      <div className="cg-empty-icon"></div>
                       <h3 className="cg-empty-title">No Saved Captions Yet</h3>
                       <p className="cg-empty-text">Save your favorite generated captions here</p>
                     </div>

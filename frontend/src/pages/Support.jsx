@@ -26,7 +26,7 @@ const categories = [
   },
   {
     title: "Reset Account",
-    answer: "If you want to Reset your acoount ",
+    answer: "Enter your registered email address and we’ll send you instructions to reset your account.",
   },
   {
     title: "Payment not going through",
@@ -74,7 +74,7 @@ const categories = [
       "You can permanently delete your account from the Privacy & Security section in settings.",
   },
   {
-    title: "My account was suspended — what should I do?",
+    title: "My account was suspended what should I do?",
     answer:
       "Contact our support team to understand the reason and request a review.",
   },
@@ -155,6 +155,7 @@ const categories = [
 ];
 
 const Support = () => {
+  /* ---------- Form state ---------- */
   const [search, setSearch] = useState("");
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
@@ -164,52 +165,188 @@ const Support = () => {
     email: "",
     category: "",
     message: "",
-    file: null,
+    // file: null,
+  });
+
+  /* ---------- Validation state ---------- */
+  const [errors, setErrors] = useState({
+    name: "",
+    email: "",
+    category: "",
+    message: "",
   });
 
   const [showModal, setShowModal] = useState(false);
+  const [emailError, setEmailError] = useState(""); // kept for the inline email error you already had
 
+  /* ---------- Click‑outside to close dropdown ---------- */
   useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+    const handleClickOutside = (e) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
         setDropdownOpen(false);
       }
     };
-
     document.addEventListener("mousedown", handleClickOutside);
-
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  /* ---------- Filtered FAQ list ---------- */
   const filteredCategories = categories.filter(
     (cat) =>
       cat.title.toLowerCase().includes(search.toLowerCase()) ||
       cat.answer.toLowerCase().includes(search.toLowerCase())
   );
 
+  /* ---------- Helper validation functions ---------- */
+  const validateName = (value) => {
+    let err = "";
+    if (/\d/.test(value)) err = "Name cannot contain numbers";
+    else if (value.length > 35) err = "Name must be 35 characters or less";
+    else if (value.trim() === "") err = "Name is required";
+    return err;
+  };
+
+  const validateEmail = (value) => {
+    const strictEmailRegex = /^[a-zA-Z0-9._%+-]{1,50}@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+    if (!strictEmailRegex.test(value)) return "Invalid email format";
+    return "";
+  };
+
+  const validateCategory = (value) => {
+    if (!value) return "Please select a category";
+    return "";
+  };
+
+  const validateMessage = (value) => {
+    if (!value || value.trim() === "") return "Please describe your issue";
+    return "";
+  };
+
+  /* ---------- Input change handlers ---------- */
   const handleChange = (e) => {
     const { name, value, files } = e.target;
-    if (name === "file") {
+
+    if (name === "email") {
+      setFormData({ ...formData, email: value });
+      const emailErr = validateEmail(value);
+      setEmailError(emailErr); // keep the inline email error you already used
+      setErrors((prev) => ({ ...prev, email: emailErr }));
+    } else if (name === "file") {
       setFormData({ ...formData, file: files[0] || null });
+    } else if (name === "name") {
+      setFormData({ ...formData, name: value });
+      const nameErr = validateName(value);
+      setErrors((prev) => ({ ...prev, name: nameErr }));
+    } else if (name === "message") {
+      setFormData({ ...formData, message: value });
+      const msgErr = validateMessage(value);
+      setErrors((prev) => ({ ...prev, message: msgErr }));
     } else {
+      // fallback for any other fields (not used here)
       setFormData({ ...formData, [name]: value });
     }
   };
 
   const handleDeleteFile = () => {
     setFormData({ ...formData, file: null });
+    const fileInput = document.getElementById("file-upload");
+    if (fileInput) fileInput.value = "";
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  /* ---------- Blur handlers (to show errors when user leaves a field empty) ---------- */
+  const handleNameBlur = () => {
+    const err = validateName(formData.name);
+    setErrors((prev) => ({ ...prev, name: err }));
+  };
 
-    const existingData =
-      JSON.parse(localStorage.getItem("supportFormSubmissions")) || [];
+  const handleEmailBlur = () => {
+    const err = validateEmail(formData.email);
+    setEmailError(err);
+    setErrors((prev) => ({ ...prev, email: err }));
+  };
 
+  const handleCategoryBlur = () => {
+    const err = validateCategory(formData.category);
+    setErrors((prev) => ({ ...prev, category: err }));
+  };
+
+  const handleMessageBlur = () => {
+    const err = validateMessage(formData.message);
+    setErrors((prev) => ({ ...prev, message: err }));
+  };
+
+  /* ---------- Form submit ---------- */
+const handleSubmit = (e) => {
+  e.preventDefault();
+
+  // Run all validations
+  const nameErr = validateName(formData.name);
+  const emailErr = validateEmail(formData.email);
+  const catErr = validateCategory(formData.category);
+  const msgErr = validateMessage(formData.message);
+
+  setErrors({
+    name: nameErr,
+    email: emailErr,
+    category: catErr,
+    message: msgErr,
+  });
+
+  // If any error exists, stop submission
+  if (nameErr || emailErr || catErr || msgErr) return;
+
+  // ----- All good → submit -----
+  const existingData =
+    JSON.parse(localStorage.getItem("supportFormSubmissions")) || [];
+
+  // ✅ If file exists, convert to Base64 first
+  if (formData.file) {
+    const reader = new FileReader();
+    
+    reader.onload = (event) => {
+      const newEntry = {
+        name: formData.name,
+        email: formData.email,
+        category: formData.category,
+        message: formData.message,
+        filePath: formData.file.name,        // "screenshot.png"
+        fileDataURL: event.target.result,    // "data:image/png;base64,iVBORw0KG..." ✅
+        submittedAt: new Date().toISOString(),
+      };
+
+      localStorage.setItem(
+        "supportFormSubmissions",
+        JSON.stringify([...existingData, newEntry])
+      );
+
+      setShowModal(true);
+      
+      // reset form
+      setFormData({
+        name: "",
+        email: "",
+        category: "",
+        message: "",
+        file: null,
+      });
+      
+      // clear validation messages
+      setErrors({ name: "", email: "", category: "", message: "" });
+      setEmailError("");
+
+      setTimeout(() => setShowModal(false), 2000);
+    };
+    
+    reader.readAsDataURL(formData.file); // Convert to Base64
+  } else {
+    // No file - submit normally
     const newEntry = {
-      ...formData,
+      name: formData.name,
+      email: formData.email,
+      category: formData.category,
+      message: formData.message,
+      filePath: null,
+      fileDataURL: null,
       submittedAt: new Date().toISOString(),
     };
 
@@ -219,7 +356,8 @@ const Support = () => {
     );
 
     setShowModal(true);
-
+    
+    // reset form
     setFormData({
       name: "",
       email: "",
@@ -227,12 +365,15 @@ const Support = () => {
       message: "",
       file: null,
     });
+    
+    // clear validation messages
+    setErrors({ name: "", email: "", category: "", message: "" });
+    setEmailError("");
 
-    setTimeout(() => {
-      setShowModal(false);
-    }, 2000);
-  };
-
+    setTimeout(() => setShowModal(false), 2000);
+  }
+};
+  /* ---------- Issue categories for the dropdown ---------- */
   const issueCategories = [
     "Using AI Tools",
     "Technical Support",
@@ -323,29 +464,50 @@ const Support = () => {
         <p>Our team is here to help. Fill out the form or start a live chat.</p>
 
         <form className="support-form" onSubmit={handleSubmit}>
+          {/* Name */}
           <input
             type="text"
             name="name"
             placeholder="Your Name"
             value={formData.name}
             onChange={handleChange}
-            required
+            onBlur={handleNameBlur}
           />
+          {errors.name && (
+            <p style={{ color: "red", marginTop: "-4px", fontSize: "14px" }}>
+              {errors.name}
+            </p>
+          )}
 
+          {/* Email */}
           <input
             type="email"
             name="email"
             placeholder="Email Address"
             value={formData.email}
             onChange={handleChange}
-            required
+            onBlur={handleEmailBlur}
+            style={{
+              borderColor: emailError ? "red" : "#ccc",
+            }}
           />
+          {emailError && (
+            <p style={{ color: "red", marginTop: "-8px", fontSize: "14px" }}>
+              {emailError}
+            </p>
+          )}
+          {errors.email && !emailError && (
+            <p style={{ color: "red", marginTop: "-8px", fontSize: "14px" }}>
+              {errors.email}
+            </p>
+          )}
 
-          {/* ===== Modern Custom Dropdown ===== */}
+          {/* Category Dropdown */}
           <div className="custom-dropdown" ref={dropdownRef}>
             <div
               className="dropdown-selected"
               onClick={() => setDropdownOpen(!dropdownOpen)}
+              onBlur={handleCategoryBlur}
             >
               {formData.category || "Select Issue Category"}
               <span className="arrow">▼</span>
@@ -358,6 +520,8 @@ const Support = () => {
                     onClick={() => {
                       setFormData({ ...formData, category: cat });
                       setDropdownOpen(false);
+                      // clear error as soon as a choice is made
+                      setErrors((prev) => ({ ...prev, category: "" }));
                     }}
                   >
                     {cat}
@@ -366,25 +530,36 @@ const Support = () => {
               </ul>
             )}
           </div>
+          {errors.category && (
+            <p style={{ color: "red", marginTop: "-8px", fontSize: "14px" }}>
+              {errors.category}
+            </p>
+          )}
 
+          {/* Message */}
           <textarea
             name="message"
             placeholder="Describe your issue..."
             rows="5"
             value={formData.message}
             onChange={handleChange}
-            required
+            onBlur={handleMessageBlur}
           ></textarea>
+          {errors.message && (
+            <p style={{ color: "red", marginTop: "-8px", fontSize: "14px" }}>
+              {errors.message}
+            </p>
+          )}
 
-          {/* Custom File Upload */}
+          {/* File Upload */}
           <div className="custom-file-input">
+            <h4 className="FileName">You Want to Attach a file?</h4>
             <label
               htmlFor={!formData.file ? "file-upload" : undefined}
               className={formData.file ? "file-selected" : ""}
             >
               {formData.file ? formData.file.name : "Choose File"}
             </label>
-
             <input
               type="file"
               id="file-upload"

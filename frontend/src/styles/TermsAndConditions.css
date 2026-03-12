@@ -1,0 +1,165 @@
+/* ============================================
+   Terms & Conditions – Light, Modern, Responsive
+============================================ */
+
+.terms-page {
+  min-height: 100vh;
+  padding: 24px 16px;
+  background:
+    radial-gradient(circle at top left, rgba(129, 140, 248, 0.15), transparent 55%),
+    radial-gradient(circle at bottom right, rgba(236, 72, 153, 0.12), transparent 55%),
+    #f9fafb;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  box-sizing: border-box;
+}
+
+.terms-card {
+  width: 100%;
+  max-width: 900px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 22px 22px 26px;
+  box-shadow: 0 18px 50px rgba(148, 163, 184, 0.35);
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  color: #0f172a;
+  box-sizing: border-box;
+}
+
+/* Header */
+.terms-header {
+  margin-bottom: 18px;
+}
+
+.terms-header h1 {
+  font-size: 26px;
+  margin: 0 0 8px 0;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #4f46e5; /* solid blue text */
+}
+
+
+.terms-subtitle {
+  margin: 0;
+  font-size: 14px;
+  color: #4b5563;
+}
+
+.terms-meta {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* Sections */
+.terms-section {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.terms-section:first-of-type {
+  border-top: none;
+  padding-top: 4px;
+}
+
+.terms-section h2 {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.terms-section p {
+  margin: 0 0 8px 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #4b5563;
+}
+
+.terms-section ul {
+  margin: 4px 0 10px 20px;
+  padding: 0;
+  font-size: 14px;
+  color: #4b5563;
+}
+
+.terms-section li {
+  margin-bottom: 4px;
+}
+
+/* Links */
+.terms-section a {
+  color: #4f46e5;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.terms-section a:hover {
+  text-decoration: underline;
+}
+
+/* Note at the end */
+.terms-note {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+/* ============================================
+   RESPONSIVE
+============================================ */
+
+@media (max-width: 768px) {
+  .terms-page {
+    padding: 18px 10px;
+  }
+
+  .terms-card {
+    padding: 18px 14px 20px;
+    border-radius: 16px;
+  }
+
+  .terms-header h1 {
+    font-size: 22px;
+  }
+
+  .terms-section h2 {
+    font-size: 16px;
+  }
+
+  .terms-section p,
+  .terms-section ul {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .terms-page {
+    padding: 14px 8px;
+  }
+
+  .terms-card {
+    padding: 16px 12px 18px;
+    border-radius: 14px;
+  }
+
+  .terms-header h1 {
+    font-size: 20px;
+  }
+
+  .terms-subtitle {
+    font-size: 13px;
+  }
+
+  .terms-section h2 {
+    font-size: 15px;
+  }
+
+  .terms-section p,
+  .terms-section ul {
+    font-size: 12.5px;
+  }
+}

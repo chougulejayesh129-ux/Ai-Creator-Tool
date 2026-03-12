@@ -291,3 +291,49 @@
     padding-inline: 32px;
   }
 }
+/* Social Icons */
+.footer-social {
+  display: flex;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.social-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(102, 126, 234, 0.1);
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  color: #667eea;
+}
+
+.social-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.social-icon:hover {
+  background: #667eea;
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+/* Individual Brand Colors on Hover */
+.social-icon[href*="twitter.com"]:hover {
+  background: #1DA1F2;
+  box-shadow: 0 8px 20px rgba(29, 161, 242, 0.4);
+}
+
+.social-icon[href*="instagram.com"]:hover {
+  background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  box-shadow: 0 8px 20px rgba(220, 39, 67, 0.4);
+}
+
+.social-icon[href*="youtube.com"]:hover {
+  background: #FF0000;
+  box-shadow: 0 8px 20px rgba(255, 0, 0, 0.4);
+}

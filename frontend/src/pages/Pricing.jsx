@@ -142,7 +142,7 @@ const Pricing = () => {
       {/* Trial Highlight */}
       <section className="trial-highlight reveal">
         <div className="trial-card">
-          <h3>⚡ 14-Day Free Trial</h3>
+          <h3> 14-Day Free Trial</h3>
           <p>Try Pro features risk-free. No credit card required. Cancel anytime.</p>
           <Link to="/auth" className="btn btn-light">
             Start Free Trial

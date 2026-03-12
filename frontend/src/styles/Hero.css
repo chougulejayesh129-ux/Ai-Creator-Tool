@@ -1,0 +1,446 @@
+/* ============================================
+   HERO SECTION – SCOPED
+   WITH DARK & LIGHT MODE SUPPORT
+============================================ */
+
+/* =========================
+   CSS VARIABLES
+========================= */
+:root {
+  /* Hero - Light Mode (Default) */
+  --hero-bg: #5c4f87;
+  --hero-bg-gradient: linear-gradient(135deg, #5c4f87 0%, #7c6fa7 50%, #5c4f87 100%);
+  --hero-text: #ffffff;
+  --hero-text-muted: rgba(255, 255, 255, 0.92);
+  --hero-heading: #ffffff;
+  --hero-shadow: rgba(0, 0, 0, 0.4);
+  
+  /* Buttons - Light Mode */
+  --hero-btn-primary-bg: rgba(131, 134, 110, 0);
+  --hero-btn-primary-color: #150202;
+  --hero-btn-primary-hover-bg: rgba(0, 255, 255, 0.82);
+  --hero-btn-secondary-bg: #ffffff;
+  --hero-btn-secondary-color: #111111;
+  --hero-btn-secondary-border: #d1d1d1;
+  --hero-btn-secondary-hover-bg: #f6f6f6;
+  --hero-btn-secondary-hover-border: #c5c5c5;
+  
+  /* Demo Button - Light Mode */
+  --hero-demo-bg: #f1f5ff;
+  --hero-demo-color: #4f46e5;
+  --hero-demo-border: #c7d2fe;
+  --hero-demo-hover-bg: #4f46e5;
+  --hero-demo-hover-color: #ffffff;
+  --hero-demo-focus-shadow: #c7d2fe;
+  
+  /* Divider */
+  --hero-divider: rgba(255, 255, 255, 0.3);
+  
+  /* Transition */
+  --hero-transition: 0.4s ease;
+}
+
+/* =========================
+   DARK MODE VARIABLES
+========================= */
+body.dark {
+  /* Hero - Dark Mode */
+  --hero-bg: #0f0a1e;
+  --hero-bg-gradient: linear-gradient(135deg, #0f0a1e 0%, #1a1333 50%, #0f0a1e 100%);
+  --hero-text: #e2e8f0;
+  --hero-text-muted: rgba(226, 232, 240, 0.9);
+  --hero-heading: #f1f5f9;
+  --hero-shadow: rgba(0, 0, 0, 0.7);
+  
+  /* Buttons - Dark Mode */
+  --hero-btn-primary-bg: rgba(99, 102, 241, 0.15);
+  --hero-btn-primary-color: #e2e8f0;
+  --hero-btn-primary-hover-bg: rgba(99, 102, 241, 0.9);
+  --hero-btn-secondary-bg: #1e1e2e;
+  --hero-btn-secondary-color: #e2e8f0;
+  --hero-btn-secondary-border: #3f3f5a;
+  --hero-btn-secondary-hover-bg: #2a2a42;
+  --hero-btn-secondary-hover-border: #5a5a7a;
+  
+  /* Demo Button - Dark Mode */
+  --hero-demo-bg: rgba(99, 102, 241, 0.15);
+  --hero-demo-color: #a5b4fc;
+  --hero-demo-border: rgba(99, 102, 241, 0.4);
+  --hero-demo-hover-bg: #6366f1;
+  --hero-demo-hover-color: #ffffff;
+  --hero-demo-focus-shadow: rgba(99, 102, 241, 0.5);
+  
+  /* Divider */
+  --hero-divider: rgba(148, 163, 184, 0.25);
+}
+
+/* =========================
+   HERO SECTION BASE
+========================= */
+.hero {
+  background-color: var(--hero-bg);
+  background-image: var(--hero-bg-gradient);
+  color: var(--hero-text);
+  padding: 120px 0 80px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  align-items: stretch;
+  transition: 
+    background-color var(--hero-transition),
+    background-image var(--hero-transition),
+    color var(--hero-transition);
+}
+
+/* Decorative background overlay for dark mode */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.08), transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(236, 72, 153, 0.06), transparent 40%);
+  opacity: 0;
+  transition: opacity var(--hero-transition);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body.dark .hero::before {
+  opacity: 1;
+}
+
+/* =========================
+   CONTENT SIDE
+========================= */
+.hero-content {
+  position: relative;
+  z-index: 1;
+  transform: perspective(1000px) translateZ(0);
+  opacity: 1;
+  padding: 20px;
+  margin: 20px;
+  border-radius: 10px;
+  width: 60%;
+  margin-right: auto;
+  transition: all var(--hero-transition);
+}
+
+/* =========================
+   IMAGE / VIDEO SIDE
+========================= */
+.hero-side {
+  width: 40%;
+  padding: 20px;
+  margin: 20px;
+  border-radius: 10px;
+  position: relative;
+  z-index: 1;
+  transition: all var(--hero-transition);
+}
+
+.Right-side-text h2 {
+  font-size: 30px;
+  font-weight: bold;
+  color: var(--hero-heading);
+  transition: color var(--hero-transition);
+}
+
+/* =========================
+   TYPOGRAPHY
+========================= */
+.hero h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  margin-bottom: 24px;
+  color: var(--hero-heading);
+  font-weight: 500;
+  line-height: 1.2;
+  text-shadow: 2px 4px 8px var(--hero-shadow);
+  transform: perspective(1000px) translateZ(40px);
+  transition: 
+    color var(--hero-transition),
+    text-shadow var(--hero-transition);
+}
+
+.hero p {
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(1.05rem, 1.9vw, 1.28rem);
+  max-width: 680px;
+  margin: 0 auto 36px;
+  color: var(--hero-text-muted);
+  backdrop-filter: blur(1px);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  opacity: 0;
+  transform: translateY(6px);
+  animation: fadeUp 0.6s ease forwards 0.2s;
+  transition: color var(--hero-transition);
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   BUTTONS CONTAINER
+========================= */
+.hero-buttons {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+
+.hero-buttons .btn {
+  font-family: "Inter", sans-serif;
+  padding: 12px 28px;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: 
+    background var(--hero-transition),
+    color var(--hero-transition),
+    border-color var(--hero-transition),
+    transform 0.18s ease,
+    box-shadow var(--hero-transition);
+}
+
+/* =========================
+   PRIMARY BUTTON
+========================= */
+.hero-buttons .btn-primary {
+  background: var(--hero-btn-primary-bg);
+  color: var(--hero-btn-primary-color);
+  border: 1px solid var(--hero-btn-primary-color);
+}
+
+.hero-buttons .btn-primary:hover {
+  background: var(--hero-btn-primary-hover-bg);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+body.dark .hero-buttons .btn-primary {
+  border-color: rgba(99, 102, 241, 0.5);
+}
+
+body.dark .hero-buttons .btn-primary:hover {
+  border-color: rgba(99, 102, 241, 0.8);
+  box-shadow: 0 8px 30px rgba(99, 102, 241, 0.3);
+}
+
+/* =========================
+   SECONDARY BUTTON
+========================= */
+.hero-buttons .btn-secondary {
+  background: var(--hero-btn-secondary-bg);
+  border-color: var(--hero-btn-secondary-border);
+  color: var(--hero-btn-secondary-color);
+}
+
+.hero-buttons .btn-secondary:hover {
+  background: var(--hero-btn-secondary-hover-bg);
+  border-color: var(--hero-btn-secondary-hover-border);
+  transform: translateY(-2px);
+}
+
+body.dark .hero-buttons .btn-secondary:hover {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* =========================
+   DEMO BUTTON
+========================= */
+.demo-btn {
+  background: var(--hero-demo-bg);
+  color: var(--hero-demo-color);
+  border: 1px solid var(--hero-demo-border);
+  padding: 11px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  position: relative;
+  z-index: 10;
+  cursor: pointer;
+  transition: 
+    background var(--hero-transition),
+    color var(--hero-transition),
+    border-color var(--hero-transition),
+    transform 0.18s ease,
+    box-shadow var(--hero-transition);
+}
+
+.demo-btn:hover {
+  background: var(--hero-demo-hover-bg);
+  color: var(--hero-demo-hover-color);
+  transform: translateY(-2px);
+}
+
+.demo-btn:focus {
+  box-shadow: 0 0 0 3px var(--hero-demo-focus-shadow);
+  outline: none;
+}
+
+body.dark .demo-btn:hover {
+  box-shadow: 0 8px 30px rgba(99, 102, 241, 0.35);
+}
+
+/* =========================
+   RESPONSIVE - TABLET & MOBILE
+========================= */
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    align-items: center !important;
+    padding: 80px 15px 40px;
+  }
+
+  .hero-content {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    display: block;
+    padding: 15px;
+  }
+
+  .hero-content h1 {
+    font-size: 25px !important;
+    margin-bottom: 10px;
+    margin-top: 10px;
+  }
+
+  .hero-content p {
+    font-size: 14px;
+    margin-top: 15px;
+  }
+
+  .hero-side {
+    width: 100%;
+    max-width: 500px;
+    margin-top: 10px;
+    position: relative;
+    padding: 15px;
+  }
+
+  .hero-side h2 {
+    font-size: 21px;
+    margin-bottom: 24px;
+    color: var(--hero-heading);
+    font-weight: 500;
+    line-height: 1.2;
+    text-shadow: 2px 4px 8px var(--hero-shadow);
+    transform: perspective(1000px) translateZ(40px);
+  }
+
+  .hero-side p {
+    font-size: 13px;
+    color: var(--hero-text-muted);
+  }
+
+  /* Divider line */
+  .hero-side::before {
+    content: "";
+    display: block;
+    width: 70%;
+    height: 1px;
+    background: var(--hero-divider);
+    margin: 20px auto;
+    transition: background var(--hero-transition);
+  }
+
+  .Right-side-text {
+    padding: 5px;
+  }
+
+  .Right-side-text h2 {
+    font-size: 22px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 300px;
+    margin: 15px auto;
+  }
+
+  .btn,
+  .demo-btn {
+    width: 100%;
+  }
+}
+
+/* =========================
+   RESPONSIVE - SMALL MOBILE
+========================= */
+@media (max-width: 480px) {
+  .hero {
+    padding: 70px 12px 30px;
+  }
+
+  .hero-content {
+    padding: 10px;
+  }
+
+  .hero-content h1 {
+    font-size: 24px;
+  }
+
+  .hero-content p {
+    font-size: 13px;
+  }
+
+  .hero-side h2 {
+    font-size: 18px;
+  }
+
+  .hero-side p {
+    font-size: 12px;
+  }
+
+  .Right-side-text h2 {
+    font-size: 18px;
+  }
+
+  .hero-buttons .btn {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+
+  .demo-btn {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+@media (prefers-reduced-motion: reduce) {
+  .hero,
+  .hero::before,
+  .hero h1,
+  .hero p,
+  .hero-buttons .btn,
+  .demo-btn {
+    transition: none;
+  }
+
+  .hero p {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

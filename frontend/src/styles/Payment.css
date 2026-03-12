@@ -1,40 +1,208 @@
 /* ============================================
    PAYMENT PAGE – MODERN STYLING
-   (Drop-in replacement)
+   WITH DARK & LIGHT MODE SUPPORT
 ============================================ */
 
-.payment-page {
-  /* Design tokens – tweak these to match your brand */
-  --pay-bg: #0b1120;
+/* =========================
+   CSS VARIABLES - LIGHT MODE (DEFAULT)
+========================= */
+:root {
+  /* Page Background */
+  --pay-page-bg: #f3f4f6;
+  --pay-page-gradient-1: rgba(129, 140, 248, 0.16);
+  --pay-page-gradient-2: rgba(56, 189, 248, 0.18);
+  
+  /* Surface */
   --pay-surface: #ffffff;
   --pay-surface-soft: #f9fafb;
   --pay-surface-accent: #eef2ff;
+  
+  /* Border & Shadow */
   --pay-border: rgba(148, 163, 184, 0.4);
+  --pay-border-hover: rgba(129, 140, 248, 0.7);
+  --pay-shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.14);
+  --pay-shadow-strong: 0 28px 70px rgba(15, 23, 42, 0.35);
+  
+  /* Primary Colors */
   --pay-primary: #6366f1;
   --pay-primary-strong: #4f46e5;
   --pay-primary-soft: rgba(99, 102, 241, 0.12);
   --pay-accent: #22c55e;
+  
+  /* Text */
   --pay-text-main: #0f172a;
+  --pay-text-heading: #020617;
   --pay-text-subtle: #64748b;
   --pay-muted: #94a3b8;
+  
+  /* Card */
+  --pay-card-bg: radial-gradient(circle at top left, #ffffff, #f9fafb);
+  --pay-card-bg-hover: #ffffff;
+  --pay-card-glow: rgba(129, 140, 248, 0.13);
+  
+  /* Left Column */
+  --pay-left-bg: linear-gradient(145deg, #eef2ff 0%, #f5f3ff 35%, #f9fafb 100%);
+  --pay-left-border: rgba(148, 163, 184, 0.35);
+  --pay-left-dashed: rgba(129, 140, 248, 0.35);
+  
+  /* Right Column */
+  --pay-right-bg: #ffffff;
+  
+  /* Input */
+  --pay-input-bg: #f9fafb;
+  --pay-input-bg-focus: #ffffff;
+  --pay-input-border: rgba(203, 213, 225, 1);
+  --pay-input-border-focus: rgba(99, 102, 241, 0.95);
+  --pay-input-text: #0f172a;
+  --pay-input-placeholder: #94a3b8;
+  --pay-input-focus-shadow: 0 0 0 1px rgba(129, 140, 248, 0.7), 0 14px 30px rgba(79, 70, 229, 0.18);
+  
+  /* Button */
+  --pay-btn-bg: linear-gradient(135deg, #6366f1, #4f46e5);
+  --pay-btn-bg-hover: linear-gradient(135deg, #4f46e5, #22c55e);
+  --pay-btn-shadow: 0 18px 40px rgba(79, 70, 229, 0.45);
+  --pay-btn-shadow-hover: 0 24px 55px rgba(30, 64, 175, 0.9);
+  --pay-btn-shadow-active: 0 10px 25px rgba(30, 64, 175, 0.75);
+  
+  /* Back Arrow */
+  --pay-arrow-bg: rgba(15, 23, 42, 0.98);
+  --pay-arrow-bg-hover: rgba(15, 23, 42, 1);
+  --pay-arrow-border: rgba(148, 163, 184, 0.6);
+  --pay-arrow-border-hover: rgba(129, 140, 248, 0.9);
+  --pay-arrow-color: #e5e7eb;
+  --pay-arrow-color-hover: #ffffff;
+  --pay-arrow-shadow: 0 16px 40px rgba(15, 23, 42, 0.95);
+  --pay-arrow-shadow-hover: 0 20px 50px rgba(15, 23, 42, 1);
+  --pay-arrow-gradient: rgba(148, 163, 184, 0.35);
+  --pay-arrow-gradient-hover: rgba(129, 140, 248, 0.5);
+  
+  /* Guarantee */
+  --pay-guarantee-color: #4f46e5;
+  --pay-guarantee-border: rgba(129, 140, 248, 0.6);
+  --pay-guarantee-shadow: rgba(191, 219, 254, 0.6);
+  --pay-guarantee-bg: #ffffff;
+  
+  /* Secure Note */
+  --pay-secure-border: rgba(34, 197, 94, 0.85);
+  --pay-secure-bg: #ecfdf5;
+  
+  /* Border Radius */
   --pay-radius-lg: 20px;
   --pay-radius-md: 12px;
-  --pay-shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.14);
-  --pay-shadow-strong: 0 28px 70px rgba(15, 23, 42, 0.35);
+}
 
+/* =========================
+   CSS VARIABLES - DARK MODE
+========================= */
+body.dark {
+  /* Page Background */
+  --pay-page-bg: #0a0a12;
+  --pay-page-gradient-1: rgba(99, 102, 241, 0.1);
+  --pay-page-gradient-2: rgba(56, 189, 248, 0.08);
+  
+  /* Surface */
+  --pay-surface: #13131f;
+  --pay-surface-soft: #1a1a2e;
+  --pay-surface-accent: #16162a;
+  
+  /* Border & Shadow */
+  --pay-border: rgba(100, 116, 139, 0.3);
+  --pay-border-hover: rgba(129, 140, 248, 0.6);
+  --pay-shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.4);
+  --pay-shadow-strong: 0 28px 70px rgba(0, 0, 0, 0.6);
+  
+  /* Primary Colors */
+  --pay-primary: #818cf8;
+  --pay-primary-strong: #6366f1;
+  --pay-primary-soft: rgba(99, 102, 241, 0.2);
+  --pay-accent: #22d3ee;
+  
+  /* Text */
+  --pay-text-main: #e2e8f0;
+  --pay-text-heading: #f1f5f9;
+  --pay-text-subtle: #94a3b8;
+  --pay-muted: #64748b;
+  
+  /* Card */
+  --pay-card-bg: linear-gradient(145deg, #16162a, #111122);
+  --pay-card-bg-hover: #1a1a2e;
+  --pay-card-glow: rgba(99, 102, 241, 0.15);
+  
+  /* Left Column */
+  --pay-left-bg: linear-gradient(145deg, #1a1a30 0%, #151528 35%, #111122 100%);
+  --pay-left-border: rgba(100, 116, 139, 0.25);
+  --pay-left-dashed: rgba(99, 102, 241, 0.3);
+  
+  /* Right Column */
+  --pay-right-bg: #13131f;
+  
+  /* Input */
+  --pay-input-bg: #1a1a2e;
+  --pay-input-bg-focus: #1e1e36;
+  --pay-input-border: rgba(100, 116, 139, 0.4);
+  --pay-input-border-focus: rgba(99, 102, 241, 0.7);
+  --pay-input-text: #e2e8f0;
+  --pay-input-placeholder: #64748b;
+  --pay-input-focus-shadow: 0 0 0 1px rgba(99, 102, 241, 0.6), 0 14px 30px rgba(99, 102, 241, 0.15);
+  
+  /* Button */
+  --pay-btn-bg: linear-gradient(135deg, #818cf8, #6366f1);
+  --pay-btn-bg-hover: linear-gradient(135deg, #6366f1, #22d3ee);
+  --pay-btn-shadow: 0 18px 40px rgba(99, 102, 241, 0.35);
+  --pay-btn-shadow-hover: 0 24px 55px rgba(99, 102, 241, 0.5);
+  --pay-btn-shadow-active: 0 10px 25px rgba(99, 102, 241, 0.4);
+  
+  /* Back Arrow */
+  --pay-arrow-bg: rgba(22, 22, 42, 0.98);
+  --pay-arrow-bg-hover: rgba(26, 26, 46, 1);
+  --pay-arrow-border: rgba(100, 116, 139, 0.5);
+  --pay-arrow-border-hover: rgba(99, 102, 241, 0.7);
+  --pay-arrow-color: #cbd5e1;
+  --pay-arrow-color-hover: #ffffff;
+  --pay-arrow-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+  --pay-arrow-shadow-hover: 0 20px 50px rgba(0, 0, 0, 0.8);
+  --pay-arrow-gradient: rgba(99, 102, 241, 0.2);
+  --pay-arrow-gradient-hover: rgba(99, 102, 241, 0.4);
+  
+  /* Guarantee */
+  --pay-guarantee-color: #a5b4fc;
+  --pay-guarantee-border: rgba(99, 102, 241, 0.5);
+  --pay-guarantee-shadow: rgba(99, 102, 241, 0.3);
+  --pay-guarantee-bg: #1a1a2e;
+  
+  /* Secure Note */
+  --pay-secure-border: rgba(34, 197, 94, 0.7);
+  --pay-secure-bg: rgba(34, 197, 94, 0.1);
+}
+
+/* =========================
+   PAGE BASE - LIGHT MODE
+========================= */
+.payment-page {
   background:
     radial-gradient(circle at top left, rgba(129, 140, 248, 0.16), transparent 55%),
     radial-gradient(circle at bottom right, rgba(56, 189, 248, 0.18), transparent 55%),
-    #f3f4f6;
+    #f3f4f6 !important;
   min-height: 100vh;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: var(--pay-text-main);
+  color: #0f172a !important;
+  transition: background 0.4s ease, color 0.4s ease;
 }
 
-/* ============================================
-   BACK ARROW BUTTON
-============================================ */
+/* =========================
+   PAGE BASE - DARK MODE
+========================= */
+body.dark .payment-page {
+  background:
+    radial-gradient(circle at top left, rgba(99, 102, 241, 0.1), transparent 55%),
+    radial-gradient(circle at bottom right, rgba(56, 189, 248, 0.08), transparent 55%),
+    #0a0a12 !important;
+  color: #e2e8f0 !important;
+}
 
+/* =========================
+   BACK ARROW - LIGHT MODE
+========================= */
 .back-arrow {
   position: fixed;
   top: 18px;
@@ -42,23 +210,19 @@
   width: 42px;
   height: 42px;
   border-radius: 999px;
-  border: 1px solid rgba(148, 163, 184, 0.6);
-
+  border: 1px solid rgba(148, 163, 184, 0.6) !important;
   background:
     radial-gradient(circle at 20% 0, rgba(148, 163, 184, 0.35), transparent 65%),
-    rgba(15, 23, 42, 0.98);
-  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.95);
-
-  color: #e5e7eb;
+    rgba(15, 23, 42, 0.98) !important;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.95) !important;
+  color: #e5e7eb !important;
   font-size: 20px;
   font-weight: 600;
   cursor: pointer;
   z-index: 9999;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   transition:
     transform 0.25s ease-out,
     box-shadow 0.25s ease-out,
@@ -69,12 +233,12 @@
 
 .back-arrow:hover {
   transform: translateY(-1px);
-  border-color: rgba(129, 140, 248, 0.9);
+  border-color: rgba(129, 140, 248, 0.9) !important;
   background:
     radial-gradient(circle at 20% 0, rgba(129, 140, 248, 0.5), transparent 65%),
-    rgba(15, 23, 42, 1);
-  color: #ffffff;
-  box-shadow: 0 20px 50px rgba(15, 23, 42, 1);
+    rgba(15, 23, 42, 1) !important;
+  color: #ffffff !important;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 1) !important;
 }
 
 .back-arrow:focus-visible {
@@ -82,10 +246,28 @@
   outline-offset: 3px;
 }
 
-/* ============================================
-   WRAPPER
-============================================ */
+/* Back Arrow - Dark Mode */
+body.dark .back-arrow {
+  border: 1px solid rgba(100, 116, 139, 0.5) !important;
+  background:
+    radial-gradient(circle at 20% 0, rgba(99, 102, 241, 0.2), transparent 65%),
+    rgba(22, 22, 42, 0.98) !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7) !important;
+  color: #cbd5e1 !important;
+}
 
+body.dark .back-arrow:hover {
+  border-color: rgba(99, 102, 241, 0.7) !important;
+  background:
+    radial-gradient(circle at 20% 0, rgba(99, 102, 241, 0.4), transparent 65%),
+    rgba(26, 26, 46, 1) !important;
+  color: #ffffff !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8) !important;
+}
+
+/* =========================
+   WRAPPER
+========================= */
 .payment-wrapper {
   padding: 96px 24px 56px;
   display: flex;
@@ -93,35 +275,32 @@
   align-items: center;
 }
 
-/* ============================================
-   MAIN PAYMENT CARD
-============================================ */
-
+/* =========================
+   MAIN PAYMENT CARD - LIGHT MODE
+========================= */
 .payment-card {
-  background:
-    radial-gradient(circle at top left, #ffffff, #f9fafb);
+  background: radial-gradient(circle at top left, #ffffff, #f9fafb) !important;
   max-width: 960px;
   width: 100%;
   display: flex;
   border-radius: var(--pay-radius-lg);
-  box-shadow: var(--pay-shadow-soft);
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.14) !important;
   overflow: hidden;
-  border: 1px solid var(--pay-border);
+  border: 1px solid rgba(148, 163, 184, 0.4) !important;
   position: relative;
-
   transform: translateY(0) scale(1);
   transition:
     box-shadow 0.3s ease-out,
     transform 0.28s ease-out,
     border-color 0.28s ease-out,
-    background-color 0.28s ease-out;
+    background 0.28s ease-out;
 }
 
 .payment-card::before {
   content: "";
   position: absolute;
   inset: -25%;
-  background: radial-gradient(circle at 0 0, rgba(129, 140, 248, 0.13), transparent 60%);
+  background: radial-gradient(circle at 0 0, rgba(129, 140, 248, 0.13), transparent 60%) !important;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s ease-out;
@@ -129,25 +308,40 @@
 
 .payment-card:hover {
   transform: translateY(-8px) scale(1.01);
-  box-shadow: var(--pay-shadow-strong);
-  border-color: rgba(129, 140, 248, 0.7);
-  background-color: #ffffff;
+  box-shadow: 0 28px 70px rgba(15, 23, 42, 0.35) !important;
+  border-color: rgba(129, 140, 248, 0.7) !important;
+  background: #ffffff !important;
 }
 
 .payment-card:hover::before {
   opacity: 1;
 }
 
-/* ============================================
-   LEFT COLUMN – ORDER SUMMARY
-============================================ */
+/* Payment Card - Dark Mode */
+body.dark .payment-card {
+  background: linear-gradient(145deg, #16162a, #111122) !important;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.4) !important;
+  border: 1px solid rgba(100, 116, 139, 0.3) !important;
+}
 
+body.dark .payment-card::before {
+  background: radial-gradient(circle at 0 0, rgba(99, 102, 241, 0.15), transparent 60%) !important;
+}
+
+body.dark .payment-card:hover {
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6) !important;
+  border-color: rgba(99, 102, 241, 0.6) !important;
+  background: #1a1a2e !important;
+}
+
+/* =========================
+   LEFT COLUMN - LIGHT MODE
+========================= */
 .payment-left {
   flex: 1;
   padding: 40px 36px;
-  background:
-    linear-gradient(145deg, #eef2ff 0%, #f5f3ff 35%, #f9fafb 100%);
-  border-right: 1px solid rgba(148, 163, 184, 0.35);
+  background: linear-gradient(145deg, #eef2ff 0%, #f5f3ff 35%, #f9fafb 100%) !important;
+  border-right: 1px solid rgba(148, 163, 184, 0.35) !important;
   position: relative;
 }
 
@@ -156,7 +350,7 @@
   position: absolute;
   inset: 14px;
   border-radius: calc(var(--pay-radius-lg) - 10px);
-  border: 1px dashed rgba(129, 140, 248, 0.35);
+  border: 1px dashed rgba(129, 140, 248, 0.35) !important;
   pointer-events: none;
   opacity: 0.8;
 }
@@ -166,7 +360,7 @@
   margin-bottom: 10px;
   font-weight: 600;
   letter-spacing: -0.02em;
-  color: #020617;
+  color: #020617 !important;
 }
 
 .amount {
@@ -174,7 +368,7 @@
   font-weight: 700;
   margin-bottom: 18px;
   letter-spacing: -0.04em;
-  color: #0f172a;
+  color: #0f172a !important;
 }
 
 .amount span {
@@ -182,7 +376,7 @@
   margin-left: 4px;
   font-size: 0.9rem;
   font-weight: 400;
-  color: var(--pay-text-subtle);
+  color: #64748b !important;
 }
 
 .payment-left ul {
@@ -192,46 +386,86 @@
 
 .payment-left li {
   margin-bottom: 10px;
-  color: var(--pay-text-main);
+  color: #0f172a !important;
   font-size: 0.95rem;
   position: relative;
 }
 
 .payment-left li::marker {
-  color: rgba(99, 102, 241, 0.9);
+  color: rgba(99, 102, 241, 0.9) !important;
 }
 
 .guarantee {
   margin-top: 16px;
   font-size: 0.86rem;
-  color: var(--pay-primary-strong);
+  color: #4f46e5 !important;
   font-weight: 500;
   display: inline-flex;
   align-items: center;
   gap: 6px;
 }
 
-/* lock/shield icon effect via pseudo-element */
 .guarantee::before {
   content: "";
   width: 16px;
   height: 16px;
   border-radius: 999px;
-  border: 2px solid rgba(129, 140, 248, 0.6);
-  box-shadow: 0 0 0 2px rgba(191, 219, 254, 0.6);
+  border: 2px solid rgba(129, 140, 248, 0.6) !important;
+  box-shadow: 0 0 0 2px rgba(191, 219, 254, 0.6) !important;
   background:
     radial-gradient(circle at 30% 20%, rgba(129, 140, 248, 0.9), transparent 60%),
-    #ffffff;
+    #ffffff !important;
 }
 
-/* ============================================
-   RIGHT COLUMN – PAYMENT FORM
-============================================ */
+/* Left Column - Dark Mode */
+body.dark .payment-left {
+  background: linear-gradient(145deg, #1a1a30 0%, #151528 35%, #111122 100%) !important;
+  border-right: 1px solid rgba(100, 116, 139, 0.25) !important;
+}
 
+body.dark .payment-left::after {
+  border: 1px dashed rgba(99, 102, 241, 0.3) !important;
+}
+
+body.dark .payment-left h2 {
+  color: #f1f5f9 !important;
+}
+
+body.dark .amount {
+  color: #e2e8f0 !important;
+}
+
+body.dark .amount span {
+  color: #94a3b8 !important;
+}
+
+body.dark .payment-left li {
+  color: #e2e8f0 !important;
+}
+
+body.dark .payment-left li::marker {
+  color: rgba(129, 140, 248, 0.9) !important;
+}
+
+body.dark .guarantee {
+  color: #a5b4fc !important;
+}
+
+body.dark .guarantee::before {
+  border: 2px solid rgba(99, 102, 241, 0.5) !important;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.3) !important;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(99, 102, 241, 0.9), transparent 60%),
+    #1a1a2e !important;
+}
+
+/* =========================
+   RIGHT COLUMN - LIGHT MODE
+========================= */
 .payment-right {
   flex: 1;
   padding: 40px 36px;
-  background: #ffffff;
+  background: #ffffff !important;
 }
 
 .payment-right h3 {
@@ -239,10 +473,21 @@
   font-size: 1.3rem;
   font-weight: 600;
   letter-spacing: -0.02em;
-  color: #020617;
+  color: #020617 !important;
 }
 
-/* Generic field wrapper */
+/* Right Column - Dark Mode */
+body.dark .payment-right {
+  background: #13131f !important;
+}
+
+body.dark .payment-right h3 {
+  color: #f1f5f9 !important;
+}
+
+/* =========================
+   FORM FIELDS - LIGHT MODE
+========================= */
 .field {
   display: flex;
   flex-direction: column;
@@ -252,19 +497,17 @@
 .field label {
   font-size: 0.86rem;
   margin-bottom: 6px;
-  color: var(--pay-text-subtle);
+  color: #64748b !important;
   font-weight: 500;
 }
 
-/* Inputs */
 .field input {
   padding: 11px 12px;
   border-radius: var(--pay-radius-md);
-  border: 1px solid rgba(203, 213, 225, 1);
+  border: 1px solid rgba(203, 213, 225, 1) !important;
   font-size: 0.95rem;
-  color: var(--pay-text-main);
-  background-color: #f9fafb;
-
+  color: #0f172a !important;
+  background-color: #f9fafb !important;
   transition:
     border-color 0.22s ease-out,
     box-shadow 0.22s ease-out,
@@ -273,49 +516,65 @@
 }
 
 .field input::placeholder {
-  color: var(--pay-muted);
+  color: #94a3b8 !important;
 }
 
 .field input:focus {
   outline: none;
-  border-color: rgba(99, 102, 241, 0.95);
-  background-color: #ffffff;
-  box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.7), 0 14px 30px rgba(79, 70, 229, 0.18);
+  border-color: rgba(99, 102, 241, 0.95) !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.7), 0 14px 30px rgba(79, 70, 229, 0.18) !important;
   transform: translateY(-1px);
 }
 
-/* Row fields – e.g. card expiry / CVC */
+/* Form Fields - Dark Mode */
+body.dark .field label {
+  color: #94a3b8 !important;
+}
+
+body.dark .field input {
+  border: 1px solid rgba(100, 116, 139, 0.4) !important;
+  color: #e2e8f0 !important;
+  background-color: #1a1a2e !important;
+}
+
+body.dark .field input::placeholder {
+  color: #64748b !important;
+}
+
+body.dark .field input:focus {
+  border-color: rgba(99, 102, 241, 0.7) !important;
+  background-color: #1e1e36 !important;
+  box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.6), 0 14px 30px rgba(99, 102, 241, 0.15) !important;
+}
+
+/* Row fields */
 .field-row {
   display: flex;
   gap: 12px;
 }
 
-/* ============================================
-   PAY BUTTON
-============================================ */
-
+/* =========================
+   PAY BUTTON - LIGHT MODE
+========================= */
 .pay-btn {
   margin-top: 22px;
   width: 100%;
   padding: 14px;
   border-radius: 999px;
   border: none;
-
-  background: linear-gradient(135deg, var(--pay-primary), var(--pay-primary-strong));
-  color: #ffffff;
+  background: linear-gradient(135deg, #6366f1, #4f46e5) !important;
+  color: #ffffff !important;
   font-size: 0.98rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   cursor: pointer;
-
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-
-  box-shadow: 0 18px 40px rgba(79, 70, 229, 0.45);
-
+  box-shadow: 0 18px 40px rgba(79, 70, 229, 0.45) !important;
   transition:
     transform 0.2s ease-out,
     box-shadow 0.25s ease-out,
@@ -326,13 +585,13 @@
 .pay-btn:hover {
   transform: translateY(-2px);
   filter: brightness(1.02);
-  background: linear-gradient(135deg, var(--pay-primary-strong), #22c55e);
-  box-shadow: 0 24px 55px rgba(30, 64, 175, 0.9);
+  background: linear-gradient(135deg, #4f46e5, #22c55e) !important;
+  box-shadow: 0 24px 55px rgba(30, 64, 175, 0.9) !important;
 }
 
 .pay-btn:active {
   transform: translateY(0);
-  box-shadow: 0 10px 25px rgba(30, 64, 175, 0.75);
+  box-shadow: 0 10px 25px rgba(30, 64, 175, 0.75) !important;
 }
 
 .pay-btn:focus-visible {
@@ -340,14 +599,32 @@
   outline-offset: 3px;
 }
 
-/* ============================================
-   SECURE NOTE
-============================================ */
+/* Pay Button - Dark Mode */
+body.dark .pay-btn {
+  background: linear-gradient(135deg, #818cf8, #6366f1) !important;
+  box-shadow: 0 18px 40px rgba(99, 102, 241, 0.35) !important;
+}
 
+body.dark .pay-btn:hover {
+  background: linear-gradient(135deg, #6366f1, #22d3ee) !important;
+  box-shadow: 0 24px 55px rgba(99, 102, 241, 0.5) !important;
+}
+
+body.dark .pay-btn:active {
+  box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4) !important;
+}
+
+body.dark .pay-btn:focus-visible {
+  outline: 2px solid rgba(99, 102, 241, 0.6);
+}
+
+/* =========================
+   SECURE NOTE - LIGHT MODE
+========================= */
 .secure-note {
   text-align: center;
   font-size: 0.82rem;
-  color: var(--pay-muted);
+  color: #94a3b8 !important;
   margin-top: 12px;
   display: flex;
   align-items: center;
@@ -360,16 +637,28 @@
   width: 14px;
   height: 14px;
   border-radius: 999px;
-  border: 2px solid rgba(34, 197, 94, 0.85);
+  border: 2px solid rgba(34, 197, 94, 0.85) !important;
   background:
     radial-gradient(circle at 30% 20%, rgba(34, 197, 94, 0.9), transparent 60%),
-    #ecfdf5;
+    #ecfdf5 !important;
 }
 
-/* ============================================
-   RESPONSIVE
-============================================ */
+/* Secure Note - Dark Mode */
+body.dark .secure-note {
+  color: #64748b !important;
+}
 
+body.dark .secure-note::before {
+  border: 2px solid rgba(34, 197, 94, 0.7) !important;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(34, 197, 94, 0.8), transparent 60%),
+    rgba(34, 197, 94, 0.1) !important;
+}
+
+/* =========================
+   RESPONSIVE - TABLET (992px)
+   LAYOUT ONLY - NO COLORS
+========================= */
 @media (max-width: 992px) {
   .payment-card {
     max-width: 860px;
@@ -381,6 +670,10 @@
   }
 }
 
+/* =========================
+   RESPONSIVE - TABLET (768px)
+   LAYOUT ONLY - NO COLORS
+========================= */
 @media (max-width: 768px) {
   .payment-card {
     flex-direction: column;
@@ -391,6 +684,11 @@
     padding: 24px 20px;
   }
 
+  .payment-left {
+    border-right: none;
+    border-bottom: 1px solid var(--pay-left-border);
+  }
+
   .payment-left::after {
     inset: 12px;
   }
@@ -398,27 +696,109 @@
   .back-arrow {
     top: 12px;
     left: 12px;
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
   }
 
   .payment-wrapper {
     padding: 80px 16px 40px;
   }
-}
 
-@media (max-width: 480px) {
   .payment-left h2 {
-    font-size: 1.2rem;
+    font-size: 1.25rem;
   }
 
   .amount {
-    font-size: 1.6rem;
+    font-size: 1.75rem;
   }
 
   .payment-right h3 {
+    font-size: 1.2rem;
+  }
+}
+
+/* =========================
+   RESPONSIVE - MOBILE (480px)
+   LAYOUT ONLY - NO COLORS
+========================= */
+@media (max-width: 480px) {
+  .payment-wrapper {
+    padding: 70px 12px 32px;
+  }
+
+  .back-arrow {
+    top: 10px;
+    left: 10px;
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+
+  .payment-left,
+  .payment-right {
+    padding: 20px 16px;
+  }
+
+  .payment-left h2 {
     font-size: 1.15rem;
+  }
+
+  .amount {
+    font-size: 1.5rem;
+  }
+
+  .amount span {
+    font-size: 0.8rem;
+  }
+
+  .payment-left li {
+    font-size: 0.9rem;
+  }
+
+  .guarantee {
+    font-size: 0.8rem;
+  }
+
+  .payment-right h3 {
+    font-size: 1.1rem;
+  }
+
+  .field label {
+    font-size: 0.8rem;
   }
 
   .field input {
     font-size: 0.9rem;
+    padding: 10px 11px;
+  }
+
+  .field-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .pay-btn {
+    padding: 12px;
+    font-size: 0.92rem;
+  }
+
+  .secure-note {
+    font-size: 0.78rem;
   }
 }
+
+/* =========================
+   REDUCED MOTION
+========================= */
+@media (prefers-reduced-motion: reduce) {
+  .payment-page,
+  .back-arrow,
+  .payment-card,
+  .payment-card::before,
+  .field input,
+  .pay-btn {
+    transition: none;
+  }
+}
+

@@ -13,8 +13,8 @@ import Support from "./pages/Support";
 import "./styles/global.css";
 import Slidebar from "./components/Slidebar";
 import Payment from "./components/Payment";
-
-
+import TermsAndConditions from "./components/TermsAndConditions";
+import AboutUs from "./components/AboutUs";
 
 
 
@@ -28,7 +28,9 @@ function AppRoutes() {
       <Route path="/pricing" element={<Pricing />} />
       <Route path="/features" element={<Features />} />
       <Route path="/Support" element={<Support />} />
+      <Route path="/aboutus" element={<AboutUs />} />
       <Route path="/payment" element={<Payment />} />
+      <Route path="/terms" element={<TermsAndConditions />} />
       <Route path="/dashboard" element={user ? <Dashboard /> : <Navigate to="/auth" />} />
       <Route path="/tools/script-generator" element={user ? <ScriptGenerator /> : <Navigate to="/auth" />} />
       <Route path="/tools/caption-generator" element={user ? <CaptionGenerator /> : <Navigate to="/auth" />} />
@@ -40,8 +42,8 @@ function AppRoutes() {
 function AppWrapper() {
   return (
     <div className="app">
-      <AppRoutes />
       <Slidebar />
+      <AppRoutes />
     </div>
   );
 }
@@ -54,6 +56,7 @@ function App() {
         <AppWrapper />
       </Router>
     </AuthProvider>
+    
   );
 }
 

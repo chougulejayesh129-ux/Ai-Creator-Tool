@@ -1,5 +1,6 @@
 import React, { useState, useCallback } from "react";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
+import { FcApproval } from "react-icons/fc";
 import { FcGoogle } from "react-icons/fc";
 import { Link, useNavigate, Navigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
@@ -265,13 +266,27 @@ const AuthPage = () => {
     <div className="auth-page">
       <div className="auth-container">
         <h1>
-          {isForgot
-            ? emailVerified
-              ? "Email Verified ✅"
-              : "Reset Password ?"
-            : isLogin
-            ? "Login"
-            : "Sign Up"}
+          {isForgot ? (
+            emailVerified ? (
+              <>
+                Email Verified{" "}
+                <FcApproval
+                  style={{
+                    verticalAlign: "middle",
+                    marginLeft: "2px",
+                    marginBottom: "6px"
+                  }}
+                  size={30}
+                />
+              </>
+            ) : (
+              "Reset Password ?"
+            )
+          ) : isLogin ? (
+            "Login"
+          ) : (
+            "Sign Up"
+          )}
         </h1>
 
         {successMessage && <div className="success-msg">{successMessage}</div>}
@@ -375,7 +390,7 @@ const AuthPage = () => {
                     className="setpass-btn"
                     onClick={handleSetNewPassword}
                   >
-                    Set New Password
+                    Update Password
                   </button>
                 </>
               )}
@@ -504,7 +519,7 @@ const AuthPage = () => {
                     />
                     <label htmlFor="terms">
                       I agree to the{" "}
-                      <a href="/" target="_blank" rel="noreferrer">
+                      <a href="/terms" target="_blank" rel="noreferrer">
                         Terms & Conditions
                       </a>
                     </label>

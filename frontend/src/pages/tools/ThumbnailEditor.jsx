@@ -2,6 +2,7 @@ import React, { useState, useRef } from "react";
 import DashboardLayout from "../../components/DashboardLayout";
 import { useAuth } from "../../context/AuthContext";
 import axios from "axios";
+import { ImagePlus } from "lucide-react";
 
 const ThumbnailEditor = () => {
   const { user, updateCredits } = useAuth();
@@ -318,19 +319,18 @@ const ThumbnailEditor = () => {
     }
   };
 
-  // ---------- Styles (Light UI) ----------
+  // ---------- Styles using theme variables ----------
   const styles = {
     page: {
-      background:
-        "linear-gradient(135deg, #f9fafb 0%, #eef2ff 60%, #fdf2ff 100%)",
+      background: "var(--app-bg)",
       minHeight: "100vh",
       padding: isSmall ? "12px 10px" : "20px 18px",
     },
     headerCard: {
-      background: "#ffffff",
+      background: "var(--surface-bg)",
       borderRadius: 20,
       padding: isSmall ? 14 : 18,
-      border: "1px solid #e5e7eb",
+      border: "1px solid var(--border-color)",
       boxShadow: "0 14px 35px rgba(148,163,184,0.35)",
       marginBottom: isSmall ? 14 : 22,
       display: "flex",
@@ -358,12 +358,12 @@ const ThumbnailEditor = () => {
       fontSize: isSmall ? 18 : 22,
       fontWeight: 700,
       letterSpacing: "-0.03em",
-      color: "#0f172a",
+      color: "var(--text-main)",
     },
     headerSubtitle: {
       marginTop: 4,
       fontSize: isSmall ? 12 : 13,
-      color: "#64748b",
+      color: "var(--text-muted)",
       maxWidth: 520,
     },
     headerStats: {
@@ -375,15 +375,15 @@ const ThumbnailEditor = () => {
     statChip: {
       minWidth: 90,
       borderRadius: 999,
-      background: "#f9fafb",
-      border: "1px solid #e5e7eb",
+      background: "var(--surface-bg)",
+      border: "1px solid var(--border-color)",
       padding: "6px 10px",
       fontSize: 11,
       display: "flex",
       flexDirection: "column",
       lineHeight: 1.3,
     },
-    statLabel: { color: "#6b7280" },
+    statLabel: { color: "var(--text-muted)" },
     statValue: { fontSize: 14, fontWeight: 600 },
     layout: {
       display: "grid",
@@ -392,53 +392,57 @@ const ThumbnailEditor = () => {
       alignItems: "flex-start",
     },
     card: {
-      background: "#ffffff",
+      background: "var(--surface-bg)",
       borderRadius: 18,
       padding: isSmall ? 12 : 16,
       boxShadow: "0 12px 30px rgba(148,163,184,0.28)",
-      border: "1px solid #e5e7eb",
+      border: "1px solid var(--border-color)",
+      color: "var(--text-main)",
     },
     cardTitle: {
       margin: 0,
       marginBottom: 12,
       fontSize: isSmall ? 14 : 16,
       fontWeight: 600,
-      color: "#0f172a",
+      color: "var(--text-main)",
     },
     label: {
       display: "block",
       fontSize: 12,
       fontWeight: 600,
-      color: "#4b5563",
+      color: "var(--text-muted)",
       marginBottom: 6,
     },
     textInput: {
       width: "100%",
       padding: 10,
       borderRadius: 12,
-      border: "1px solid #e5e7eb",
+      border: "1px solid var(--border-color)",
       fontSize: 13,
       outline: "none",
       transition: "border-color 0.2s ease, box-shadow 0.2s ease",
+      background: "var(--surface-bg)",
+      color: "var(--text-main)",
     },
     row: { display: "flex", gap: 10, flexWrap: "wrap" },
     colorInput: {
       width: "100%",
       height: 42,
       borderRadius: 12,
-      border: "1px solid #e5e7eb",
+      border: "1px solid var(--border-color)",
       cursor: "pointer",
       padding: 2,
       boxSizing: "border-box",
+      background: "var(--surface-bg)",
     },
     slider: { width: "100%" },
     presetBtn: {
       flex: 1,
       padding: 8,
       borderRadius: 12,
-      border: "1px solid #e5e7eb",
+      border: "1px solid var(--border-color)",
       fontSize: 11,
-      background: "#f9fafb",
+      background: "var(--surface-bg)",
       cursor: "pointer",
       display: "flex",
       flexDirection: "column",
@@ -446,27 +450,27 @@ const ThumbnailEditor = () => {
       gap: 2,
       transition: "all 0.2s ease",
       minHeight: 54,
+      color: "var(--text-main)",
     },
     uploadBox: {
       width: "100%",
       borderRadius: 14,
-      border: isDragOver ? "2px solid #6366f1" : "2px dashed #cbd5e1",
-      background: isDragOver
-        ? "linear-gradient(135deg, #eef2ff, #e0f2fe)"
-        : "#f9fafb",
+      border: isDragOver ? "2px solid #6366f1" : "2px dashed var(--border-color)",
+      background: isDragOver ? "#eef2ff" : "var(--surface-bg)",
       padding: isSmall ? 16 : 18,
       textAlign: "center",
       cursor: isProcessing ? "not-allowed" : "pointer",
       transition: "all 0.2s ease",
+      color: "var(--text-main)",
     },
     uploadTitle: {
       marginTop: 4,
       marginBottom: 2,
       fontWeight: 600,
       fontSize: 13,
-      color: "#0f172a",
+      color: "var(--text-main)",
     },
-    uploadSub: { fontSize: 11, color: "#6b7280" },
+    uploadSub: { fontSize: 11, color: "var(--text-muted)" },
     aiButton: {
       width: "100%",
       marginTop: 10,
@@ -488,21 +492,22 @@ const ThumbnailEditor = () => {
       justifyContent: "center",
       gap: 6,
     },
+    // previewCard: {
+    //   background: "var(--surface-bg)",
+    //   borderRadius: 18,
+    //   padding: isSmall ? 12 : 16,
+    //   boxShadow: "0 16px 40px rgba(148,163,184,0.45)",
+    //   border: "1px solid var(--border-color)",
+    //   color: "var(--text-main)",
+    // },
     previewCard: {
-      background: "#ffffff",
-      borderRadius: 18,
-      padding: isSmall ? 12 : 16,
-      boxShadow: "0 16px 40px rgba(148,163,184,0.45)",
-      border: "1px solid #e5e7eb",
-    },
-    previewHeader: {
-      display: "flex",
-      justifyContent: "space-between",
-      alignItems: "center",
-      marginBottom: 10,
-      gap: 10,
-      flexWrap: "wrap",
-    },
+  background: "var(--surface-bg)",
+  borderRadius: 18,
+  padding: isSmall ? 12 : 16,
+  boxShadow: "0 16px 40px rgba(148,163,184,0.45)",
+  border: "1px solid var(--border-color)",
+  color: "var(--text-main)",
+},
     downloadBtn: {
       borderRadius: 999,
       padding: "7px 14px",
@@ -515,23 +520,24 @@ const ThumbnailEditor = () => {
       opacity: isProcessing ? 0.6 : 1,
       boxShadow: "0 10px 24px rgba(22,163,74,0.4)",
     },
-    canvasWrap: {
-      marginTop: 6,
-      borderRadius: 16,
-      background: "#f1f5f9",
-      border: "1px solid #e5e7eb",
-      padding: 6,
-    },
-    canvas: {
-      aspectRatio: getAspectRatio(),
-      borderRadius: 12,
-      overflow: "hidden",
-      position: "relative",
-      background: "#e5e7eb",
-      width: "100%",
-      minHeight: isSmall ? 160 : 220,
-      touchAction: "none",
-    },
+   canvasWrap: {
+  marginTop: 6,
+  borderRadius: 16,
+  background: "var(--canvas-wrap-bg)",
+  border: "1px solid var(--border-color)",
+  padding: 6,
+},
+
+canvas: {
+  aspectRatio: getAspectRatio(),
+  borderRadius: 12,
+  overflow: "hidden",
+  position: "relative",
+  background: "var(--canvas-bg)",
+  width: "100%",
+  minHeight: isSmall ? 160 : 220,
+  touchAction: "none",
+},
     overlayText: {
       position: "absolute",
       left: `${textPosition.x}%`,
@@ -564,15 +570,15 @@ const ThumbnailEditor = () => {
       flex: isSmall ? "1 1 45%" : "0 0 auto",
       padding: "6px 10px",
       borderRadius: 999,
-      border: "1px solid #e5e7eb",
-      background: "#f9fafb",
+      border: "1px solid var(--border-color)",
+      background: "var(--surface-bg)",
       fontSize: 11,
       cursor: "pointer",
       display: "flex",
       alignItems: "center",
       justifyContent: "space-between",
       gap: 4,
-      color: "#111827",
+      color: "var(--text-main)",
     },
   };
 
@@ -628,7 +634,7 @@ const ThumbnailEditor = () => {
               >
                 <div style={{ pointerEvents: "none" }}>
                   <div style={{ fontSize: 26, opacity: 0.8 }}>
-                    {isProcessing ? "⏳" : isDragOver ? "📩" : "📤"}
+                    {isProcessing ? "⏳" : isDragOver ? "📩" : <ImagePlus size={20} />}
                   </div>
                   <div style={styles.uploadTitle}>
                     {isProcessing
@@ -665,7 +671,7 @@ const ThumbnailEditor = () => {
                   </>
                 ) : (
                   <>
-                    ✨ AI Generate
+                     AI Generate
                     {!isSmall && " (3 credits)"}
                   </>
                 )}
@@ -719,7 +725,7 @@ const ThumbnailEditor = () => {
                       "0 0 0 1px rgba(99,102,241,0.7)";
                   }}
                   onBlur={(e) => {
-                    e.target.style.borderColor = "#e5e7eb";
+                    e.target.style.borderColor = "var(--border-color)";
                     e.target.style.boxShadow = "none";
                   }}
                 />
@@ -789,11 +795,11 @@ const ThumbnailEditor = () => {
                       style={{
                         ...styles.presetBtn,
                         borderColor:
-                          textAnchor === p.value ? "#6366f1" : "#e5e7eb",
+                          textAnchor === p.value ? "#6366f1" : "var(--border-color)",
                         background:
-                          textAnchor === p.value ? "#eef2ff" : "#f9fafb",
+                          textAnchor === p.value ? "#eef2ff" : "var(--surface-bg)",
                         color:
-                          textAnchor === p.value ? "#111827" : "#374151",
+                          textAnchor === p.value ? "#111827" : "var(--text-main)",
                       }}
                     >
                       <span>{p.icon}</span>
@@ -814,7 +820,7 @@ const ThumbnailEditor = () => {
                     margin: 0,
                     fontSize: 14,
                     fontWeight: 600,
-                    color: "#0f172a",
+                    color: "var(--text-main)",
                   }}
                 >
                   3. Preview & export
@@ -824,7 +830,7 @@ const ThumbnailEditor = () => {
                     margin: 0,
                     marginTop: 4,
                     fontSize: 11,
-                    color: "#6b7280",
+                    color: "var(--text-muted)",
                   }}
                 >
                   Drag the text to position it exactly where you want it.
@@ -880,7 +886,7 @@ const ThumbnailEditor = () => {
                       justifyContent: "center",
                       flexDirection: "column",
                       gap: 6,
-                      color: "#6b7280",
+                      color: "var(--text-muted)",
                     }}
                   >
                     <div style={{ fontSize: 34, opacity: 0.4 }}>🖼️</div>
@@ -909,16 +915,16 @@ const ThumbnailEditor = () => {
                     style={{
                       ...styles.aspectBtn,
                       borderColor:
-                        selectedRatio === r.name ? "#6366f1" : "#e5e7eb",
+                        selectedRatio === r.name ? "#6366f1" : "var(--border-color)",
                       background:
-                        selectedRatio === r.name ? "#eef2ff" : "#f9fafb",
+                        selectedRatio === r.name ? "#eef2ff" : "var(--surface-bg)",
                     }}
                   >
                     <span>{r.name}</span>
                     <span
                       style={{
                         fontSize: 10,
-                        color: "#6b7280",
+                        color: "var(--text-muted)",
                       }}
                     >
                       {r.label}

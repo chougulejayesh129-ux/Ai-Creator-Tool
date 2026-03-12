@@ -1,0 +1,371 @@
+/* ============================================
+   ABOUT US SECTION – SCOPED
+   WITH DARK & LIGHT MODE SUPPORT
+============================================ */
+
+/* =========================
+   CSS VARIABLES
+========================= */
+:root {
+  /* About Section - Light Mode (Default) */
+  --about-bg: linear-gradient(135deg, #f9fafb 0%, #eef2ff 100%);
+  --about-text: #111827;
+  --about-text-muted: #4b5563;
+  --about-heading: #4f46e5;
+  --about-accent: #6366f1;
+  
+  /* Cards - Light Mode */
+  --about-card-bg: #ffffff;
+  --about-card-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  --about-card-shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.12);
+  --about-card-border: transparent;
+  
+  /* Image - Light Mode */
+  --about-img-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+  
+  /* Tagline - Light Mode */
+  --about-tagline: #4f46e5;
+  
+  /* Transition */
+  --about-transition: 0.4s ease;
+}
+
+/* =========================
+   DARK MODE VARIABLES
+========================= */
+body.dark {
+  /* About Section - Dark Mode */
+  --about-bg: linear-gradient(135deg, #0a0a12 0%, #0f0f1f 50%, #0a0a14 100%);
+  --about-text: #e2e8f0;
+  --about-text-muted: #94a3b8;
+  --about-heading: #818cf8;
+  --about-accent: #a5b4fc;
+  
+  /* Cards - Dark Mode */
+  --about-card-bg: linear-gradient(145deg, #16162a 0%, #111122 100%);
+  --about-card-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  --about-card-shadow-hover: 0 20px 45px rgba(99, 102, 241, 0.2);
+  --about-card-border: rgba(99, 102, 241, 0.15);
+  
+  /* Image - Dark Mode */
+  --about-img-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  
+  /* Tagline - Dark Mode */
+  --about-tagline: #a5b4fc;
+}
+
+/* =========================
+   ABOUT US BASE
+========================= */
+.about-us-pro {
+  padding: 6rem 2rem;
+  background: var(--about-bg);
+  color: var(--about-text);
+  position: relative;
+  overflow: hidden;
+  transition: 
+    background var(--about-transition),
+    color var(--about-transition);
+}
+
+/* Decorative background overlay for dark mode */
+.about-us-pro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.08), transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(236, 72, 153, 0.06), transparent 40%);
+  opacity: 0;
+  transition: opacity var(--about-transition);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body.dark .about-us-pro::before {
+  opacity: 1;
+}
+
+/* =========================
+   FLEX CONTAINER
+========================= */
+.about-pro-flex {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================
+   LEFT TEXT SECTION
+========================= */
+.about-pro-text {
+  flex: 1;
+}
+
+.about-pro-text h2 {
+  font-family: "Poppins", sans-serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: var(--about-heading);
+  transition: color var(--about-transition);
+}
+
+.about-pro-text p {
+  font-family: "Inter", sans-serif;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+  color: var(--about-text-muted);
+  transition: color var(--about-transition);
+}
+
+/* =========================
+   ABOUT CARDS
+========================= */
+.about-pro-cards {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.about-card {
+  background: var(--about-card-bg);
+  flex: 1;
+  min-width: 200px;
+  border-radius: 1.25rem;
+  padding: 2rem;
+  box-shadow: var(--about-card-shadow);
+  border: 1px solid var(--about-card-border);
+  transition: 
+    transform 0.3s ease, 
+    box-shadow 0.3s ease,
+    background var(--about-transition),
+    border-color var(--about-transition);
+}
+
+.about-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--about-card-shadow-hover);
+}
+
+body.dark .about-card:hover {
+  border-color: rgba(99, 102, 241, 0.35);
+}
+
+/* Card Icon */
+.card-icon {
+  font-size: 2rem;
+  margin-bottom: 0.2rem;
+  display: inline-block;
+  color: var(--about-accent);
+  transition: color var(--about-transition);
+}
+
+/* Card Title */
+.about-card h3 {
+  font-family: "Poppins", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--about-text);
+  transition: color var(--about-transition);
+}
+
+/* Card Description */
+.about-card p {
+  font-family: "Inter", sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--about-text-muted);
+  transition: color var(--about-transition);
+}
+
+/* =========================
+   RIGHT IMAGE SECTION
+========================= */
+.about-pro-image {
+  flex: 1.2;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.about-pro-image img {
+  max-width: 95%;
+  height: auto;
+  border-radius: 1rem;
+  box-shadow: var(--about-img-shadow);
+  transition: 
+    transform 0.4s ease,
+    box-shadow var(--about-transition);
+  margin-bottom: 2rem;
+}
+
+.about-pro-image img:hover {
+  transform: scale(1.02);
+}
+
+body.dark .about-pro-image img {
+  border: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+body.dark .about-pro-image img:hover {
+  box-shadow: 0 25px 60px rgba(99, 102, 241, 0.15);
+}
+
+/* =========================
+   TAGLINE
+========================= */
+.about-pro-tagline {
+  text-align: center;
+  margin-top: 4rem;
+  font-size: 1.9rem;
+  font-weight: 600;
+  color: var(--about-tagline);
+  font-family: "Poppins", sans-serif;
+  position: relative;
+  z-index: 1;
+  transition: color var(--about-transition);
+}
+
+/* Optional: Gradient text for tagline in dark mode */
+body.dark .about-pro-tagline {
+  background: linear-gradient(90deg, #818cf8, #c084fc, #818cf8);
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+/* =========================
+   RESPONSIVE - TABLET
+========================= */
+@media (max-width: 768px) {
+  .about-us-pro {
+    padding: 4rem 1.5rem;
+  }
+
+  .about-pro-flex {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 2rem;
+  }
+
+  .about-pro-text,
+  .about-pro-image {
+    width: 100%;
+  }
+
+  .about-pro-text h2 {
+    font-size: 2rem;
+  }
+
+  .about-pro-text p {
+    font-size: 1rem;
+  }
+
+  .about-pro-cards {
+    justify-content: center;
+  }
+
+  .about-card {
+    max-width: 340px;
+  }
+
+  .about-pro-image img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+
+  .about-pro-tagline {
+    font-size: 1.5rem;
+    margin-top: 3rem;
+  }
+}
+
+/* =========================
+   RESPONSIVE - MOBILE
+========================= */
+@media (max-width: 480px) {
+  .about-us-pro {
+    padding: 3rem 1rem;
+  }
+
+  .about-pro-text h2 {
+    font-size: 1.5rem;
+  }
+
+  .about-pro-text p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .about-pro-cards {
+    gap: 1rem;
+  }
+
+  .about-card {
+    padding: 1.5rem;
+    min-width: 100%;
+  }
+
+  .card-icon {
+    font-size: 1.75rem;
+  }
+
+  .about-card h3 {
+    font-size: 1.1rem;
+  }
+
+  .about-card p {
+    font-size: 0.9rem;
+  }
+
+  .about-pro-image img {
+    height: 150px;
+  }
+
+  .about-pro-tagline {
+    font-size: 1.1rem;
+    margin-top: 2rem;
+    padding: 0 1rem;
+  }
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+@media (prefers-reduced-motion: reduce) {
+  .about-us-pro,
+  .about-us-pro::before,
+  .about-card,
+  .about-pro-image img,
+  .about-pro-text h2,
+  .about-pro-text p,
+  .about-pro-tagline {
+    transition: none;
+  }
+
+  body.dark .about-pro-tagline {
+    animation: none;
+  }
+}

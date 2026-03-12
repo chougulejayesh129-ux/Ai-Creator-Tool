@@ -3,6 +3,23 @@ import DashboardLayout from '../../components/DashboardLayout';
 import { useAuth } from '../../context/AuthContext';
 import axios from 'axios';
 import "../../styles/ScriptGenerator.css";
+import {
+  Clapperboard,
+  Zap,
+  WandSparkles,
+  RotateCcw,
+  AlertTriangle,
+  Copy,
+  Check,
+  Download,
+  Sparkles,
+  Target,
+  FileText,
+  Youtube,
+  Instagram,
+  Music,
+  Video
+} from "lucide-react";
 
 const ScriptGenerator = () => {
   const { user, updateCredits } = useAuth();
@@ -17,12 +34,12 @@ const ScriptGenerator = () => {
   const [generatedScript, setGeneratedScript] = useState('');
   const [copySuccess, setCopySuccess] = useState(false);
 
-  const platformIcons = {
-    youtube: '📺',
-    instagram: '📸',
-    tiktok: '🎵',
-    shorts: '🩳'
-  };
+const platformIcons = {
+  youtube: <Youtube size={22} />,
+  instagram: <Instagram size={22} />,
+  tiktok: <Music size={22} />,
+  shorts: <Video size={22} />
+};
 
   const styleColors = {
     informative: '#4f46e5',
@@ -67,7 +84,7 @@ Here's what changed everything for me: [specific strategy or tip]. You can imple
 Step 3: [Third key point]
 The secret sauce is [final insight]. This works because [brief explanation].
 
-🚀 CALL TO ACTION (45-60 seconds):
+ CALL TO ACTION (45-60 seconds):
 If this helped you, smash that like button and follow for more ${formData.niche} tips! Drop a comment below with your biggest takeaway - I read every single one.
 
 What's your experience with ${formData.topic}? Let me know in the comments!
@@ -135,7 +152,9 @@ What's your experience with ${formData.topic}? Let me know in the comments!
         <div className="tool-header">
           <div className="tool-header-content">
             <div className="tool-icon-wrapper">
-              <span className="tool-icon">🎬</span>
+              <span className="tool-icon">
+  <Clapperboard size={28}/>
+</span>
             </div>
             <div className="tool-info">
               <h1 className="tool-title">Script Generator</h1>
@@ -148,7 +167,9 @@ What's your experience with ${formData.topic}? Let me know in the comments!
           {/* Credits Info */}
           <div className="credits-info">
             <div className="credits-badge">
-              <span className="credits-icon">⚡</span>
+              <span className="credits-icon">
+  <Zap size={18}/>
+</span>
               <span className="credits-text">{user?.credits || 0} Credits</span>
             </div>
             <div className="cost-info">
@@ -180,7 +201,7 @@ What's your experience with ${formData.topic}? Let me know in the comments!
                     onChange={(e) => setFormData({ ...formData, topic: e.target.value })}
                     className="form-input"
                     placeholder="e.g., How to grow Instagram followers fast"
-                    style={{ color: "black" }}
+                    
                   />
 
                 </div>
@@ -283,7 +304,9 @@ What's your experience with ${formData.topic}? Let me know in the comments!
                     </div>
                   ) : (
                     <div className="button-content">
-                      <span className="button-icon">🪄</span>
+                      <span className="button-icon">
+  <WandSparkles size={18}/>
+</span>
                       <span>Generate Script</span>
                       <span className="button-cost">(2 credits)</span>
                     </div>
@@ -292,7 +315,7 @@ What's your experience with ${formData.topic}? Let me know in the comments!
 
                 {formData.topic && (
                   <button onClick={handleReset} className="btn-reset">
-                    <span>🔄</span>
+                    <RotateCcw size={16}/>
                     Reset Form
                   </button>
                 )}
@@ -301,7 +324,9 @@ What's your experience with ${formData.topic}? Let me know in the comments!
               {/* Insufficient Credits Warning */}
               {user && user.credits < 2 && (
                 <div className="warning-message">
-                  <div className="warning-icon">⚠️</div>
+                  <div className="warning-icon">
+  <AlertTriangle size={20}/>
+</div>
                   <div className="warning-content">
                     <p className="warning-title">Insufficient Credits</p>
                     <p className="warning-text">
@@ -324,11 +349,13 @@ What's your experience with ${formData.topic}? Let me know in the comments!
                     onClick={handleCopy}
                     className={`btn-action ${copySuccess ? 'success' : ''}`}
                   >
-                    <span>{copySuccess ? '✅' : '📋'}</span>
+                    <span>
+  {copySuccess ? <Check size={16}/> : <Copy size={16}/>}
+</span>
                     {copySuccess ? 'Copied!' : 'Copy'}
                   </button>
                   <button onClick={handleDownload} className="btn-action">
-                    <span>💾</span>
+                    <Download size={16}/>
                     Download
                   </button>
                 </div>
@@ -344,22 +371,24 @@ What's your experience with ${formData.topic}? Let me know in the comments!
                 </div>
               ) : (
                 <div className="output-placeholder">
-                  <div className="placeholder-icon">✨</div>
+                  <div className="placeholder-icon">
+  <Sparkles size={32}/>
+</div>
                   <h3 className="placeholder-title">Ready to Create Magic?</h3>
                   <p className="placeholder-text">
                     Your AI-generated script will appear here once you fill in the details and hit generate.
                   </p>
                   <div className="placeholder-features">
                     <div className="feature-item">
-                      <span className="feature-icon">🎯</span>
+                      <span className="feature-icon"><Target size={18}/></span>
                       <span>Viral hooks & CTAs</span>
                     </div>
                     <div className="feature-item">
-                      <span className="feature-icon">📝</span>
+                      <span className="feature-icon"><FileText size={18}/></span>
                       <span>Platform-optimized</span>
                     </div>
                     <div className="feature-item">
-                      <span className="feature-icon">⚡</span>
+                      <span className="feature-icon"><Zap size={18}/></span>
                       <span>Instant generation</span>
                     </div>
                   </div>

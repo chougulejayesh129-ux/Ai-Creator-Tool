@@ -3,31 +3,41 @@ import { Link } from 'react-router-dom';
 import DashboardLayout from '../components/DashboardLayout';
 import { useAuth } from '../context/AuthContext';
 import "../styles/Dashboard.css";
+import {
+  Clapperboard,
+  MessageCircle,
+  Image,
+  Zap,
+  Battery,
+  Crown,
+  Check,
+  Hourglass
+} from "lucide-react";
 
 const Dashboard = () => {
   const { user } = useAuth();
   const [showWelcomeBonus, setShowWelcomeBonus] = useState(false);
 
   // Check if user is new and show welcome message
-useEffect(() => {
-  if (!user) return;
+  useEffect(() => {
+    if (!user) return;
 
-  const key = `welcome_seen_${user.id}`;
-  const hasSeenWelcome = localStorage.getItem(key);
+    const key = `welcome_seen_${user.id}`;
+    const hasSeenWelcome = localStorage.getItem(key);
 
-  if (
-    user.isNewUser &&
-    user.credits === 10 &&
-    !hasSeenWelcome
-  ) {
-    setShowWelcomeBonus(true);
-    localStorage.setItem(key, "true");
+    if (
+      user.isNewUser &&
+      user.credits === 10 &&
+      !hasSeenWelcome
+    ) {
+      setShowWelcomeBonus(true);
+      localStorage.setItem(key, "true");
 
-    setTimeout(() => {
-      setShowWelcomeBonus(false);
-    }, 2000);
-  }
-}, [user]);
+      setTimeout(() => {
+        setShowWelcomeBonus(false);
+      }, 2000);
+    }
+  }, [user]);
 
 
 
@@ -41,28 +51,25 @@ useEffect(() => {
       id: 'script-generator',
       name: 'Script Generator',
       description: 'Create viral scripts with AI-powered hooks and outlines',
-      icon: '🎬',
+      icon: <Clapperboard size={28} />,
       path: '/tools/script-generator',
-      creditsUsed: 2,
-      color: 'from-purple-500 to-pink-500'
+      creditsUsed: 2
     },
     {
       id: 'caption-generator',
       name: 'Caption Generator',
       description: 'Generate SEO captions with trending hashtags',
-      icon: '💬',
+      icon: <MessageCircle size={28} />,
       path: '/tools/caption-generator',
-      creditsUsed: 1,
-      color: 'from-blue-500 to-cyan-500'
+      creditsUsed: 1
     },
     {
       id: 'thumbnail-editor',
       name: 'Thumbnail Editor',
       description: 'Design CTR-optimized thumbnails with AI assistance',
-      icon: '🖼️',
+      icon: <Image size={28} />,
       path: '/tools/thumbnail-editor',
-      creditsUsed: 3,
-      color: 'from-green-500 to-emerald-500'
+      creditsUsed: 3
     }
   ];
 
@@ -92,7 +99,7 @@ useEffect(() => {
     { label: 'This Month', value: '8', trend: '+25%' },
     { label: 'Success Rate', value: '94%', trend: '+2%' }
   ];
- 
+
 
   return (
     <DashboardLayout>
@@ -123,7 +130,7 @@ useEffect(() => {
             <p>Ready to create amazing content? Choose a tool to get started.</p>
             {user?.isNewUser && actualCredits === 10 && (
               <p style={{ color: '#4CAF50', fontWeight: 'bold' }}>
-       
+
               </p>
             )}
             {actualCredits === 0 && (
@@ -134,10 +141,12 @@ useEffect(() => {
           </div>
           <div className="quick-stats-row">
             {quickStats.map((stat, index) => (
-              <div key={index} className="quick-stat" style={{borderRadius : '40px' , border: '1px solid black'}}>
-                <div className="stat-value" style={{color : 'black' , fontWeight : '400' }}>{stat.value}</div>
-                <div className="stat-label" style={{color : 'Green' , fontSize : '20px' , fontFamily: 'Nunito, sans-serif' }}>{stat.label}</div>
-                <div className="stat-trend" style={{color : 'black' , fontWeight : 500, fontSize : '15px' }}>{stat.trend}</div>
+              <div key={index} className="quick-stat">
+                <div className="stat-value">{stat.value}</div>
+                <div className="stat-label">{stat.label}</div>
+                <div className={`stat-trend ${stat.type}`}>
+                  {stat.trend}
+                </div>
               </div>
             ))}
           </div>
@@ -164,7 +173,9 @@ useEffect(() => {
                     </small>
                   )}
                 </div>
-                <div className="stat-icon credits-icon">⚡</div>
+                <div className="stat-icon credits-icon">
+                  <Zap size={28} />
+                </div>
               </div>
               <div className="stat-footer">
                 <span className={`plan-badge ${actualCredits === 0 ? 'exhausted' : ''}`}>
@@ -191,7 +202,7 @@ useEffect(() => {
                   <p>{actualCredits === 0 ? "Get more credits to continue creating" : "Get unlimited credits and advanced features"}</p>
                 </div>
                 <div className="stat-icon upgrade-icon">
-                  {actualCredits === 0 ? "🔋" : "👑"}
+                  {actualCredits === 0 ? <Battery size={28}/> : <Crown size={28}/>}
                 </div>
               </div>
               <div className="stat-footer">
@@ -267,7 +278,7 @@ useEffect(() => {
         <div className="activity-section">
           <div className="section-header">
             <h2 className="section-title">Recent Activity</h2>
-            <Link to="/history" className="view-all-link">View All</Link>
+            {/* <Link to="/history" className="view-all-link">View All</Link> */}
           </div>
 
           <div className="activity-card">
@@ -296,14 +307,21 @@ useEffect(() => {
               recentActivity.map((item, index) => (
                 <div key={index} className="activity-row" style={{ '--delay': `${index * 0.1}s` }}>
                   <div className="activity-icon">
-                    {item.type === "script" ? "🎬" : item.type === "caption" ? "💬" : "🖼️"}
+                    {
+  item.type === "script"
+    ? <Clapperboard size={20}/>
+    : item.type === "caption"
+    ? <MessageCircle size={20}/>
+    : <Image size={20}/>
+}
                   </div>
                   <div className="activity-content">
                     <h4>{item.title}</h4>
                     <span className="activity-time">{item.createdAt}</span>
                   </div>
                   <div className={`activity-status ${item.status}`}>
-                    {item.status === 'completed' ? '✓' : '⏳'}
+                    {/* {item.status === 'completed' ? '✓' : '⏳'} */}
+                    {item.status === 'completed' ? <Check size={18}/> : <Hourglass size={18}/>}
                   </div>
                 </div>
               ))

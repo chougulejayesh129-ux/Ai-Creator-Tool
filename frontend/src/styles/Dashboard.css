@@ -1,27 +1,54 @@
 :root {
-  /* Existing tokens (kept) */
+  /* Brand / structural tokens (same in light & dark) */
   --primary: #4f46e5;
   --primary-light: #6366f1;
   --secondary: #f472b6;
-  --card-bg: #ffffff;
-  --text: #0f172a;
-  --text-light: #475569;
-  --muted: #6b7280;
-  --border: #e2e8f0;
+
   --success: #10b981;
   --warning: #f59e0b;
+
   --radius: 16px;
   --radius-sm: 12px;
   --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
   --shadow-lg: 0 18px 45px rgba(15, 23, 42, 0.12);
   --shadow-xl: 0 26px 70px rgba(15, 23, 42, 0.18);
 
-  /* Extra design tokens */
-  --bg-soft: #f3f4f6;
-  --bg-gradient: radial-gradient(circle at top left, #eef2ff, transparent 55%),
-                 radial-gradient(circle at bottom right, #fce7f3, transparent 55%),
-                 #f9fafb;
   --chip-bg: rgba(15, 23, 42, 0.03);
+}
+
+/* ============================================
+   THEME TOKENS
+   (colors override via body.light / body.dark)
+============================================ */
+
+/* Light theme (your current look) */
+body.light {
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-light: #475569;
+  --muted: #6b7280;
+  --border: #e2e8f0;
+
+  --bg-soft: #f3f4f6;
+  --bg-gradient:
+    radial-gradient(circle at top left, #eef2ff, transparent 55%),
+    radial-gradient(circle at bottom right, #fce7f3, transparent 55%),
+    #f9fafb;
+}
+
+/* Dark theme */
+body.dark {
+  --card-bg: #020617; /* cards / surfaces */
+  --text: #e5e7eb;
+  --text-light: #9ca3af;
+  --muted: #9ca3af;
+  --border: rgba(148, 163, 184, 0.5);
+
+  --bg-soft: #020617;
+  --bg-gradient:
+    radial-gradient(circle at top left, #020617, transparent 55%),
+    radial-gradient(circle at bottom right, #0b1120, transparent 55%),
+    #020617;
 }
 
 /* ============================================
@@ -78,7 +105,8 @@
   margin-top: 1.4rem;
 }
 
-.quick-stat {
+/* LIGHT THEME */
+body.light .quick-stat {
   text-align: left;
   padding: 0.9rem 1rem;
   background: rgba(255, 255, 255, 0.9);
@@ -92,11 +120,32 @@
     background-color 0.24s ease-out;
 }
 
-.quick-stat:hover {
+body.light .quick-stat:hover {
   transform: translateY(-3px);
   border-color: rgba(99, 102, 241, 0.7);
   box-shadow: 0 18px 46px rgba(15, 23, 42, 0.12);
-  background: #ffffff;
+}
+
+/* DARK THEME */
+body.dark .quick-stat {
+  text-align: left;
+  padding: 0.9rem 1rem;
+  background: rgba(15, 23, 42, 0.9);
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(71, 85, 105, 0.6);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+  color: #e5e7eb;
+  transition:
+    transform 0.24s ease-out,
+    box-shadow 0.24s ease-out,
+    border-color 0.24s ease-out,
+    background-color 0.24s ease-out;
+}
+
+body.dark .quick-stat:hover {
+  transform: translateY(-3px);
+  border-color: rgba(129, 140, 248, 0.8);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.6);
 }
 
 .stat-value {
@@ -171,7 +220,7 @@
   padding: 1.8rem 1.7rem 1.6rem;
 }
 
-/* Credits & Upgrade variants (kept behavior, made more polished) */
+/* Credits & Upgrade variants */
 .credits {
   background: linear-gradient(135deg, #4f46e5 0%, #6366f1 50%, #f472b6 100%);
   color: #ffffff;
@@ -380,7 +429,7 @@
   transform: translateY(-6px);
   box-shadow: var(--shadow-xl);
   border-color: rgba(99, 102, 241, 0.85);
-  background: #ffffff;
+  /* background: #ffffff; */
 }
 
 .tool-header {

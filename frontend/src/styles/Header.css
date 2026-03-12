@@ -1,0 +1,512 @@
+/* ============================================
+   HEADER - Dedicated Styles
+   WITH DARK & LIGHT MODE SUPPORT
+============================================ */
+
+/* =========================
+   CSS VARIABLES
+========================= */
+:root {
+  /* Light Mode (Default) */
+  --header-accent: #6a4cff;
+  --header-accent-soft: rgba(106, 76, 255, 0.1);
+  --header-text-dark: #1b1b1f;
+  --header-text-muted: #5a5f6a;
+  --header-bg: rgba(255, 255, 255, 0.72);
+  --header-bg-scrolled: rgba(255, 255, 255, 0.94);
+  --header-border: rgba(0, 0, 0, 0.06);
+  --header-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  --header-dropdown-bg: #ffffff;
+  --header-dropdown-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+  --header-dropdown-border: rgba(0, 0, 0, 0.08);
+  --header-profile-gradient: linear-gradient(135deg, #6c63ff, #857dff);
+  --header-profile-shadow: rgba(108, 99, 255, 0.35);
+  --header-profile-name: #333333;
+  --header-logout-color: #ff4d4f;
+  --header-logout-hover-bg: rgba(255, 77, 79, 0.1);
+  --header-logout-hover-color: #d9363e;
+  --header-font-main: 'Inter', 'Poppins', sans-serif;
+}
+
+body.dark {
+  /* Dark Mode */
+  --header-accent: #818cf8;
+  --header-accent-soft: rgba(129, 140, 248, 0.15);
+  --header-text-dark: #f1f5f9;
+  --header-text-muted: #94a3b8;
+  --header-bg: rgba(10, 10, 18, 0.85);
+  --header-bg-scrolled: rgba(15, 15, 25, 0.95);
+  --header-border: rgba(100, 116, 139, 0.2);
+  --header-shadow: 0 2px 15px rgba(0, 0, 0, 0.4);
+  --header-dropdown-bg: #16162a;
+  --header-dropdown-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  --header-dropdown-border: rgba(99, 102, 241, 0.2);
+  --header-profile-gradient: linear-gradient(135deg, #6366f1, #818cf8);
+  --header-profile-shadow: rgba(99, 102, 241, 0.4);
+  --header-profile-name: #e2e8f0;
+  --header-logout-color: #f87171;
+  --header-logout-hover-bg: rgba(248, 113, 113, 0.15);
+  --header-logout-hover-color: #fca5a5;
+}
+
+/* =========================
+   HEADER BASE - LIGHT MODE
+========================= */
+.header {
+  position: fixed;
+  top: 0; 
+  left: 0; 
+  right: 0;
+  background: rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
+  padding: 18px 0;
+  z-index: 1400;
+  transition: padding 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+  font-family: var(--header-font-main);
+}
+
+/* Scroll Effect - Light */
+.header.scrolled {
+  padding: 10px 0;
+  background: rgba(255, 255, 255, 0.94) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Content Wrapper */
+.header-content {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* =========================
+   LOGO - LIGHT MODE
+========================= */
+.logo {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  text-decoration: none;
+  color: #1b1b1f !important;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+.logo-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #6a4cff !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white !important;
+  font-weight: 600;
+  font-size: 18px;
+  box-shadow: 0 4px 14px rgba(106, 76, 255, 0.35) !important;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* =========================
+   NAVIGATION - LIGHT MODE
+========================= */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-link {
+  font-size: 15.5px;
+  font-weight: 500;
+  text-decoration: none;
+  color: #5a5f6a !important;
+  transition: color 0.25s ease;
+  padding: 6px 0;
+  position: relative;
+}
+
+.nav-link:hover {
+  color: #6a4cff !important;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background: #6a4cff !important;
+  transition: width 0.25s ease;
+  border-radius: 6px;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+.nav-link.active {
+  color: #6a4cff !important;
+  font-weight: 600;
+}
+
+/* =========================
+   MOBILE MENU BUTTON - LIGHT MODE
+========================= */
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #1b1b1f !important;
+  padding: 4px;
+  transition: color 0.3s ease;
+}
+
+/* =========================
+   USER PROFILE - LIGHT MODE
+========================= */
+.profile-wrapper {
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.profile-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6c63ff, #857dff) !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  transition: all 0.2s ease;
+}
+
+.profile-wrapper:hover .profile-circle {
+  transform: scale(1.05);
+  box-shadow: 0 6px 18px rgba(108, 99, 255, 0.35) !important;
+}
+
+.profile-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: #333333 !important;
+  margin-left: 8px;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+/* =========================
+   DROPDOWN - LIGHT MODE
+========================= */
+.profile-dropdown {
+  position: absolute;
+  top: 55px;
+  right: 0;
+  background: #ffffff !important;
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18) !important;
+  min-width: 180px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: all 0.25s ease;
+  z-index: 999;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+.profile-wrapper:hover .profile-dropdown,
+.profile-wrapper:focus-within .profile-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.profile-dropdown button {
+  width: 100%;
+  background: none !important;
+  border: none;
+  padding: 8px 12px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ff4d4f !important;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.profile-dropdown button:hover {
+  background: rgba(255, 77, 79, 0.1) !important;
+  color: #d9363e !important;
+}
+
+/* =========================
+   DARK MODE STYLES
+========================= */
+
+/* Header Base - Dark */
+body.dark .header {
+  background: rgba(10, 10, 18, 0.85) !important;
+  border-bottom: 1px solid rgba(100, 116, 139, 0.2) !important;
+}
+
+body.dark .header.scrolled {
+  background: rgba(15, 15, 25, 0.95) !important;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Logo - Dark */
+body.dark .logo {
+  color: #f1f5f9 !important;
+}
+
+body.dark .logo-icon {
+  background: linear-gradient(135deg, #6366f1, #818cf8) !important;
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4) !important;
+}
+
+/* Navigation - Dark */
+body.dark .nav-link {
+  color: #94a3b8 !important;
+}
+
+body.dark .nav-link:hover {
+  color: #818cf8 !important;
+}
+
+body.dark .nav-link::after {
+  background: #818cf8 !important;
+}
+
+body.dark .nav-link.active {
+  color: #818cf8 !important;
+}
+
+/* Mobile Menu Button - Dark */
+body.dark .mobile-menu-btn {
+  color: #f1f5f9 !important;
+}
+
+/* Profile - Dark */
+body.dark .profile-circle {
+  background: linear-gradient(135deg, #6366f1, #818cf8) !important;
+}
+
+body.dark .profile-wrapper:hover .profile-circle {
+  box-shadow: 0 6px 18px rgba(99, 102, 241, 0.4) !important;
+}
+
+body.dark .profile-name {
+  color: #e2e8f0 !important;
+}
+
+/* Dropdown - Dark */
+body.dark .profile-dropdown {
+  background: #16162a !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5) !important;
+  border: 1px solid rgba(99, 102, 241, 0.2) !important;
+}
+
+body.dark .profile-dropdown button {
+  color: #f87171 !important;
+}
+
+body.dark .profile-dropdown button:hover {
+  background: rgba(248, 113, 113, 0.15) !important;
+  color: #fca5a5 !important;
+}
+
+/* =========================
+   RESPONSIVE - TABLET (768px)
+   LAYOUT ONLY - NO COLORS
+========================= */
+@media (max-width: 768px) {
+  .header {
+    padding: 14px 0;
+  }
+
+  .header.scrolled {
+    padding: 10px 0;
+  }
+
+  .header-content {
+    padding: 0 20px;
+  }
+
+  .logo {
+    margin: 0 auto;
+    text-align: center;
+    font-size: 20px;
+  }
+
+  .logo-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+  }
+
+  .nav.desktop-nav {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: block;
+  }
+
+  .profile-circle {
+    width: 38px;
+    height: 38px;
+    font-size: 14px;
+  }
+
+  .profile-name {
+    display: none;
+  }
+
+  .profile-dropdown {
+    right: -10px;
+    min-width: 160px;
+  }
+}
+
+/* =========================
+   RESPONSIVE - MOBILE (480px)
+   LAYOUT ONLY - NO COLORS
+========================= */
+@media (max-width: 480px) {
+  .header {
+    padding: 12px 0;
+  }
+
+  .header-content {
+    padding: 0 16px;
+  }
+
+  .logo {
+    font-size: 18px;
+    gap: 8px;
+  }
+
+  .logo-icon {
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+    border-radius: 8px;
+  }
+
+  .mobile-menu-btn {
+    font-size: 22px;
+  }
+
+  .profile-circle {
+    width: 34px;
+    height: 34px;
+    font-size: 13px;
+  }
+
+  .profile-dropdown {
+    position: fixed;
+    top: 60px;
+    right: 16px;
+    left: auto;
+    width: 150px;
+    padding: 10px 16px;
+    border-radius: 12px;
+  }
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .logo,
+  .logo-icon,
+  .nav-link,
+  .nav-link::after,
+  .mobile-menu-btn,
+  .profile-circle,
+  .profile-name,
+  .profile-dropdown,
+  .profile-dropdown button {
+    transition: none;
+  }
+}
+.btn-primary {
+  position: relative;
+  padding: 11px 22px;
+  border-radius: 12px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  color: white;
+  text-decoration: none;
+
+  background: linear-gradient(
+    120deg,
+    #2563eb,
+    #4f46e5,
+    #6366f1,
+    #2563eb
+  );
+  background-size: 200% 200%;
+
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+}
+
+/* Smooth gradient movement */
+.btn-primary:hover {
+  animation: gradientMove 2s ease infinite;
+  transform: translateY(-3px);
+  box-shadow: 0 14px 35px rgba(37, 99, 235, 0.45);
+}
+
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Click effect */
+.btn-primary:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+/* ===== DARK MODE ===== */
+body.dark .btn-primary {
+  background: linear-gradient(
+    120deg,
+    #3b82f6,
+    #6366f1,
+    #818cf8,
+    #3b82f6
+  );
+  background-size: 200% 200%;
+  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.45);
+}

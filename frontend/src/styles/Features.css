@@ -1,56 +1,167 @@
 /* ============================================
    AI FEATURES SECTION – MODERN STYLING
+   WITH DARK & LIGHT MODE SUPPORT
 ============================================ */
 
-/* Root Variables */
+/* ============================================
+   ROOT VARIABLES - LIGHT MODE (DEFAULT)
+============================================ */
 :root {
+  /* Primary Colors */
   --ai-ft-primary: #6366f1;
   --ai-ft-secondary: #ec4899;
+  
+  /* Background & Surface */
   --ai-ft-bg: #f4f4fb;
-  --ai-ft-text: #0f172a;
-  --ai-ft-muted: #6b7280;
   --ai-ft-surface: #ffffff;
   --ai-ft-surface-soft: #f9fafb;
+  --ai-ft-surface-hover: #f3f4ff;
+  
+  /* Text Colors */
+  --ai-ft-text: #0f172a;
+  --ai-ft-text-heading: #020617;
+  --ai-ft-text-body: #1f2933;
+  --ai-ft-muted: #6b7280;
+  
+  /* Borders & Shadows */
   --ai-ft-border: rgba(148, 163, 184, 0.45);
-  --ai-ft-gradient: linear-gradient(120deg, var(--ai-ft-primary), var(--ai-ft-secondary));
-  --ai-ft-gradient-soft: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(236, 72, 153, 0.1));
-  --ai-ft-radius: 1.2rem;
-  --ai-ft-radius-lg: 2.5rem;
+  --ai-ft-border-hover: rgba(129, 140, 248, 0.85);
   --ai-ft-shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.12);
   --ai-ft-shadow-strong: 0 26px 70px rgba(15, 23, 42, 0.24);
+  
+  /* Gradients */
+  --ai-ft-gradient: linear-gradient(120deg, var(--ai-ft-primary), var(--ai-ft-secondary));
+  --ai-ft-gradient-soft: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(236, 72, 153, 0.1));
+  
+  /* Border Radius */
+  --ai-ft-radius: 1.2rem;
+  --ai-ft-radius-lg: 2.5rem;
+  
+  /* Container Gradients */
+  --ai-ft-container-grad-1: rgba(129, 140, 248, 0.18);
+  --ai-ft-container-grad-2: rgba(236, 72, 153, 0.16);
+  
+  /* Hero Section */
+  --ai-ft-hero-bg: linear-gradient(135deg, rgba(224, 242, 254, 0.92), rgba(238, 242, 255, 0.96));
+  --ai-ft-hero-overlay-1: rgba(129, 230, 217, 0.7);
+  --ai-ft-hero-overlay-2: rgba(129, 140, 248, 0.8);
+  
+  /* Cards */
+  --ai-ft-card-bg: linear-gradient(180deg, #ffffff, #f9fafb);
+  --ai-ft-card-bg-hover: linear-gradient(180deg, #ffffff, #f3f4ff);
+  --ai-ft-card-glow-1: rgba(129, 140, 248, 0.18);
+  --ai-ft-card-glow-2: rgba(236, 72, 153, 0.16);
+  
+  /* CTA */
+  --ai-ft-cta-btn-bg: #ffffff;
+  --ai-ft-cta-btn-color: #4f46e5;
+  --ai-ft-cta-btn-hover-bg: #0f172a;
+  --ai-ft-cta-btn-hover-color: #e5e7eb;
+  --ai-ft-cta-btn-shadow: rgba(15, 23, 42, 0.45);
+  --ai-ft-cta-btn-shadow-hover: rgba(15, 23, 42, 0.8);
+  
+  /* Premium */
+  --ai-ft-premium-shadow: rgba(79, 70, 229, 0.35);
+  --ai-ft-premium-shadow-hover: rgba(79, 70, 229, 0.5);
+  
+  /* Transition */
+  --ai-ft-transition: 0.4s ease;
+}
+
+/* ============================================
+   DARK MODE VARIABLES
+   Using body.dark class from your ThemeContext
+============================================ */
+body.dark {
+  /* Primary Colors */
+  --ai-ft-primary: #818cf8;
+  --ai-ft-secondary: #f472b6;
+  
+  /* Background & Surface */
+  --ai-ft-bg: #0a0a12;
+  --ai-ft-surface: #13131f;
+  --ai-ft-surface-soft: #1a1a2e;
+  --ai-ft-surface-hover: #222238;
+  
+  /* Text Colors */
+  --ai-ft-text: #e2e8f0;
+  --ai-ft-text-heading: #f1f5f9;
+  --ai-ft-text-body: #cbd5e1;
+  --ai-ft-muted: #94a3b8;
+  
+  /* Borders & Shadows */
+  --ai-ft-border: rgba(100, 116, 139, 0.3);
+  --ai-ft-border-hover: rgba(129, 140, 248, 0.7);
+  --ai-ft-shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.5);
+  --ai-ft-shadow-strong: 0 26px 70px rgba(0, 0, 0, 0.7);
+  
+  /* Gradients */
+  --ai-ft-gradient-soft: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(236, 72, 153, 0.15));
+  
+  /* Container Gradients */
+  --ai-ft-container-grad-1: rgba(99, 102, 241, 0.12);
+  --ai-ft-container-grad-2: rgba(236, 72, 153, 0.1);
+  
+  /* Hero Section */
+  --ai-ft-hero-bg: linear-gradient(135deg, rgba(15, 15, 25, 0.98), rgba(20, 20, 35, 0.96));
+  --ai-ft-hero-overlay-1: rgba(99, 102, 241, 0.25);
+  --ai-ft-hero-overlay-2: rgba(236, 72, 153, 0.2);
+  
+  /* Cards */
+  --ai-ft-card-bg: linear-gradient(180deg, #16162a, #111122);
+  --ai-ft-card-bg-hover: linear-gradient(180deg, #1e1e36, #18182e);
+  --ai-ft-card-glow-1: rgba(129, 140, 248, 0.22);
+  --ai-ft-card-glow-2: rgba(236, 72, 153, 0.18);
+  
+  /* CTA */
+  --ai-ft-cta-btn-bg: #1a1a2e;
+  --ai-ft-cta-btn-color: #a5b4fc;
+  --ai-ft-cta-btn-hover-bg: #ffffff;
+  --ai-ft-cta-btn-hover-color: #4f46e5;
+  --ai-ft-cta-btn-shadow: rgba(0, 0, 0, 0.5);
+  --ai-ft-cta-btn-shadow-hover: rgba(99, 102, 241, 0.4);
+  
+  /* Premium */
+  --ai-ft-premium-shadow: rgba(99, 102, 241, 0.3);
+  --ai-ft-premium-shadow-hover: rgba(99, 102, 241, 0.45);
 }
 
 /* ============================================
    CONTAINER
 ============================================ */
-
 #ai-ft-container {
   font-family: "Poppins", sans-serif;
   background:
-    radial-gradient(circle at top left, rgba(129, 140, 248, 0.18), transparent 55%),
-    radial-gradient(circle at bottom right, rgba(236, 72, 153, 0.16), transparent 55%),
+    radial-gradient(circle at top left, var(--ai-ft-container-grad-1), transparent 55%),
+    radial-gradient(circle at bottom right, var(--ai-ft-container-grad-2), transparent 55%),
     var(--ai-ft-bg);
   color: var(--ai-ft-text);
   text-align: center;
   padding-bottom: 0;
   position: relative;
   overflow: hidden;
+  transition: 
+    background var(--ai-ft-transition),
+    color var(--ai-ft-transition);
 }
 
 /* ============================================
    HERO SECTION
 ============================================ */
-
 .ai-ft-hero {
   position: relative;
   padding: 6rem 2rem 4.25rem;
-  color: #0f172a;
+  color: var(--ai-ft-text);
   border-bottom-left-radius: 80px;
   border-bottom-right-radius: 80px;
   overflow: hidden;
+  background: var(--ai-ft-hero-bg);
+  transition: 
+    background var(--ai-ft-transition),
+    color var(--ai-ft-transition);
 }
 
-/* background gradient + soft shapes */
+/* Background gradient + soft shapes */
 .ai-ft-hero::before,
 .ai-ft-hero::after {
   content: "";
@@ -59,26 +170,17 @@
   filter: blur(40px);
   opacity: 0.8;
   pointer-events: none;
+  transition: background var(--ai-ft-transition);
 }
 
 .ai-ft-hero::before {
   inset: -10% 20% auto -20%;
-  background:
-    radial-gradient(circle at 0 0, rgba(129, 230, 217, 0.7), transparent 60%);
+  background: radial-gradient(circle at 0 0, var(--ai-ft-hero-overlay-1), transparent 60%);
 }
 
 .ai-ft-hero::after {
   inset: auto -30% -20% 40%;
-  background:
-    radial-gradient(circle at 100% 100%, rgba(129, 140, 248, 0.8), transparent 55%);
-}
-
-/* subtle overlay gradient */
-.ai-ft-hero {
-  background:
-    linear-gradient(135deg, rgba(224, 242, 254, 0.92), rgba(238, 242, 255, 0.96)),
-    var(--ai-ft-gradient);
-  background-blend-mode: soft-light;
+  background: radial-gradient(circle at 100% 100%, var(--ai-ft-hero-overlay-2), transparent 55%);
 }
 
 .ai-ft-hero > * {
@@ -93,11 +195,12 @@
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.04em;
-  color: #020617;
+  color: var(--ai-ft-text-heading);
+  transition: color var(--ai-ft-transition);
 }
 
 .ai-ft-hero h1 span {
-  background: linear-gradient(90deg, #111827, #4f46e5, #ec4899);
+  background: linear-gradient(90deg, var(--ai-ft-text-heading), var(--ai-ft-primary), var(--ai-ft-secondary));
   background-clip: text;
   color: transparent;
   -webkit-background-clip: text;
@@ -109,13 +212,13 @@
   margin: 0 auto;
   font-size: 1.02rem;
   opacity: 0.96;
-  color: #1f2933;
+  color: var(--ai-ft-text-body);
+  transition: color var(--ai-ft-transition);
 }
 
 /* ============================================
    FEATURE GRID
 ============================================ */
-
 .ai-ft-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -128,14 +231,12 @@
 /* Base card */
 .ai-ft-card {
   position: relative;
-  background:
-    linear-gradient(180deg, #ffffff, #f9fafb);
+  background: var(--ai-ft-card-bg);
   border-radius: var(--ai-ft-radius);
   padding: 2.4rem 1.7rem;
   box-shadow: var(--ai-ft-shadow-soft);
   border: 1px solid var(--ai-ft-border);
   overflow: hidden;
-
   opacity: 0;
   transform: translateY(40px) scale(0.98);
   transition:
@@ -143,23 +244,23 @@
     transform 0.45s ease-out,
     box-shadow 0.35s ease-out,
     border-color 0.35s ease-out,
-    background-color 0.35s ease-out;
+    background 0.35s ease-out;
 }
 
-/* reveal from JS */
+/* Reveal from JS */
 .ai-ft-card.active {
   opacity: 1;
   transform: translateY(0) scale(1);
 }
 
-/* glow layer */
+/* Glow layer */
 .ai-ft-card::before {
   content: "";
   position: absolute;
   inset: -30%;
   background:
-    radial-gradient(circle at 0 0, rgba(129, 140, 248, 0.18), transparent 55%),
-    radial-gradient(circle at 100% 100%, rgba(236, 72, 153, 0.16), transparent 55%);
+    radial-gradient(circle at 0 0, var(--ai-ft-card-glow-1), transparent 55%),
+    radial-gradient(circle at 100% 100%, var(--ai-ft-card-glow-2), transparent 55%);
   opacity: 0;
   transition: opacity 0.35s ease-out;
   pointer-events: none;
@@ -168,9 +269,8 @@
 .ai-ft-card:hover {
   transform: translateY(-10px) scale(1.02);
   box-shadow: var(--ai-ft-shadow-strong);
-  border-color: rgba(129, 140, 248, 0.85);
-  background:
-    linear-gradient(180deg, #ffffff, #f3f4ff);
+  border-color: var(--ai-ft-border-hover);
+  background: var(--ai-ft-card-bg-hover);
 }
 
 .ai-ft-card:hover::before {
@@ -183,17 +283,18 @@
   height: 3.2rem;
   margin: 0 auto 1rem;
   border-radius: 1.1rem;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   font-size: 1.7rem;
   background: var(--ai-ft-gradient-soft);
   color: var(--ai-ft-primary);
+  transition: 
+    background var(--ai-ft-transition),
+    color var(--ai-ft-transition);
 }
 
-/* if you use emoji or icon directly, keep gradient text: */
+/* Gradient text for icons */
 .ai-ft-icon span {
   background: var(--ai-ft-gradient);
   background-clip: text;
@@ -207,19 +308,20 @@
   font-size: 1.25rem;
   margin-bottom: 0.75rem;
   font-weight: 600;
-  color: #020617;
+  color: var(--ai-ft-text-heading);
+  transition: color var(--ai-ft-transition);
 }
 
 .ai-ft-card p {
   color: var(--ai-ft-muted);
   font-size: 0.96rem;
   line-height: 1.7;
+  transition: color var(--ai-ft-transition);
 }
 
 /* ============================================
    CTA SECTION
 ============================================ */
-
 .ai-ft-cta {
   position: relative;
   background: var(--ai-ft-gradient);
@@ -230,7 +332,6 @@
   max-width: 820px;
   box-shadow: var(--ai-ft-shadow-strong);
   overflow: hidden;
-
   opacity: 0;
   transform: translateY(40px) scale(0.98);
   transition:
@@ -239,13 +340,13 @@
     box-shadow 0.3s ease-out;
 }
 
-/* reveal from JS */
+/* Reveal from JS */
 .ai-ft-cta.active {
   opacity: 1;
   transform: translateY(0) scale(1);
 }
 
-/* glossy overlay */
+/* Glossy overlay - Light Mode */
 .ai-ft-cta::before {
   content: "";
   position: absolute;
@@ -256,6 +357,15 @@
   mix-blend-mode: screen;
   opacity: 0.9;
   pointer-events: none;
+  transition: background var(--ai-ft-transition);
+}
+
+/* Glossy overlay - Dark Mode */
+body.dark .ai-ft-cta::before {
+  background:
+    radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.12), transparent 60%),
+    radial-gradient(circle at 100% 100%, rgba(255, 200, 200, 0.08), transparent 60%);
+  opacity: 0.7;
 }
 
 .ai-ft-cta > * {
@@ -268,17 +378,19 @@
   margin-bottom: 0.7rem;
   font-weight: 600;
   letter-spacing: -0.03em;
+  color: #ffffff;
 }
 
 .ai-ft-cta p {
   font-size: 1rem;
   opacity: 0.95;
+  color: rgba(255, 255, 255, 0.95);
 }
 
 /* CTA main button */
 .ai-ft-cta button.ai-ft-btn {
-  background: #ffffff;
-  color: #4f46e5;
+  background: var(--ai-ft-cta-btn-bg);
+  color: var(--ai-ft-cta-btn-color);
   font-weight: 600;
   border: none;
   padding: 0.9rem 2.3rem;
@@ -286,13 +398,11 @@
   margin-top: 1.5rem;
   cursor: pointer;
   font-size: 0.98rem;
-
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-
-  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.45);
+  box-shadow: 0 18px 40px var(--ai-ft-cta-btn-shadow);
   transition:
     transform 0.22s ease-out,
     box-shadow 0.28s ease-out,
@@ -302,26 +412,25 @@
 
 .ai-ft-cta button.ai-ft-btn:hover {
   transform: translateY(-2px);
-  background: #0f172a;
-  color: #e5e7eb;
-  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.8);
+  background: var(--ai-ft-cta-btn-hover-bg);
+  color: var(--ai-ft-cta-btn-hover-color);
+  box-shadow: 0 24px 60px var(--ai-ft-cta-btn-shadow-hover);
 }
 
 /* ============================================
    FOOTER
 ============================================ */
-
 .ai-ft-footer {
   margin-top: 3rem;
   padding: 2rem 2rem 3rem;
   font-size: 0.9rem;
   color: var(--ai-ft-muted);
+  transition: color var(--ai-ft-transition);
 }
 
 /* ============================================
    GENERIC SCROLL REVEAL UTILITY
 ============================================ */
-
 .ai-ft-reveal {
   opacity: 0;
   transform: translateY(40px) scale(0.98);
@@ -338,7 +447,6 @@
 /* ============================================
    PREMIUM BADGE & CARD
 ============================================ */
-
 .ai-ft-badge {
   position: absolute;
   top: 1rem;
@@ -354,14 +462,19 @@
   box-shadow: 0 10px 24px rgba(180, 83, 9, 0.4);
 }
 
+/* Dark mode badge */
+body.dark .ai-ft-badge {
+  box-shadow: 0 10px 24px rgba(180, 83, 9, 0.6);
+}
+
 /* Premium Card Highlight */
 .ai-ft-premium {
   border-radius: var(--ai-ft-radius);
   border: 1px solid transparent;
   background:
-    linear-gradient(#ffffff, #f9fafb) padding-box,
+    var(--ai-ft-card-bg) padding-box,
     var(--ai-ft-gradient) border-box;
-  box-shadow: 0 20px 45px rgba(79, 70, 229, 0.35);
+  box-shadow: 0 20px 45px var(--ai-ft-premium-shadow);
   position: relative;
   z-index: 1;
 }
@@ -371,13 +484,13 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(circle at top, rgba(129, 140, 248, 0.16), transparent 55%);
+  background: radial-gradient(circle at top, var(--ai-ft-card-glow-1), transparent 55%);
   opacity: 0.7;
   pointer-events: none;
 }
 
 .ai-ft-premium:hover {
-  box-shadow: 0 26px 65px rgba(79, 70, 229, 0.5);
+  box-shadow: 0 26px 65px var(--ai-ft-premium-shadow-hover);
 }
 
 /* Unlock Now Button (Premium Card) */
@@ -391,12 +504,10 @@
   font-weight: 600;
   font-size: 0.92rem;
   cursor: pointer;
-
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-
   transition:
     transform 0.22s ease-out,
     box-shadow 0.28s ease-out,
@@ -406,13 +517,12 @@
 .ai-ft-btn-small:hover {
   transform: translateY(-1px) scale(1.04);
   opacity: 0.96;
-  box-shadow: 0 12px 30px rgba(79, 70, 229, 0.45);
+  box-shadow: 0 12px 30px var(--ai-ft-premium-shadow);
 }
 
 /* ============================================
    RESPONSIVE FIXES
 ============================================ */
-
 @media (max-width: 1024px) {
   .ai-ft-hero h1 {
     font-size: 2.4rem;

@@ -1,26 +1,204 @@
 /* ============================================
    SUPPORT PAGE – MODERN & PROFESSIONAL
+   WITH DARK & LIGHT MODE SUPPORT
 ============================================ */
 
-/* Design tokens (adjust to match your brand) */
+/* ============================================
+   CSS VARIABLES - LIGHT MODE (DEFAULT)
+============================================ */
+
 :root {
+  /* Primary Colors */
   --sup-primary: #6366f1;
   --sup-primary-soft: rgba(99, 102, 241, 0.16);
   --sup-primary-strong: #4f46e5;
   --sup-accent: #22c5e5;
   --sup-accent-soft: rgba(34, 197, 229, 0.14);
-  --sup-bg: #0b1120;
+  
+  /* Background & Surface */
+  --sup-bg: #f9fafb;
   --sup-surface: #ffffff;
   --sup-surface-soft: #f9fafb;
-  --sup-border: rgba(148, 163, 184, 0.4);
+  --sup-surface-gradient: linear-gradient(135deg, #ffffff, #f3f4ff);
+  
+  /* Hero Section */
+  --sup-hero-bg: linear-gradient(135deg, #020617, #020617 20%, #0f172a 60%, #020617 100%);
+  --sup-hero-orb-1: rgba(56, 189, 248, 0.6);
+  --sup-hero-orb-2: rgba(129, 140, 248, 0.7);
+  --sup-hero-orb-3: rgba(45, 212, 191, 0.7);
+  --sup-hero-text: #e5f7ff;
+  --sup-hero-heading: #f9fafb;
+  --sup-hero-subtitle: #e0f2fe;
+  
+  /* Search */
+  --sup-search-bg: rgba(15, 23, 42, 0.9);
+  --sup-search-border: rgba(148, 163, 184, 0.65);
+  --sup-search-text: #f9fafb;
+  --sup-search-placeholder: rgba(226, 232, 240, 0.7);
+  --sup-search-focus-bg: rgba(15, 23, 42, 0.98);
+  --sup-search-focus-border: rgba(59, 130, 246, 0.95);
+  
+  /* Search Chips */
+  --sup-chip-bg: rgba(15, 23, 42, 0.65);
+  --sup-chip-text: rgba(241, 245, 249, 0.9);
+  --sup-chip-border: rgba(148, 163, 184, 0.6);
+  --sup-chip-hover-bg: rgba(59, 130, 246, 0.95);
+  --sup-chip-hover-text: #e5f0ff;
+  
+  /* Questions Section */
+  --sup-questions-bg: #f9fafb;
+  --sup-questions-gradient: rgba(148, 163, 184, 0.16);
+  --sup-question-bg: linear-gradient(135deg, #ffffff, #f3f4ff);
+  --sup-question-bg-hover: linear-gradient(135deg, #e0f2fe, #ffffff);
+  --sup-question-border: rgba(203, 213, 225, 0.9);
+  --sup-question-border-hover: rgba(59, 130, 246, 0.8);
+  --sup-question-accent: linear-gradient(180deg, #38bdf8, #6366f1);
+  
+  /* Contact Section */
+  --sup-contact-bg: linear-gradient(135deg, #eef2ff, #ffffff);
+  --sup-contact-gradient-1: rgba(56, 189, 248, 0.15);
+  --sup-contact-gradient-2: rgba(129, 140, 248, 0.2);
+  
+  /* Form */
+  --sup-input-bg: #f9fafb;
+  --sup-input-bg-focus: #ffffff;
+  --sup-input-border: rgba(203, 213, 225, 1);
+  --sup-input-border-focus: rgba(59, 130, 246, 0.95);
+  --sup-input-text: #0f172a;
+  --sup-input-placeholder: #9ca3af;
+  
+  /* Buttons */
+  --sup-btn-primary-bg: linear-gradient(135deg, var(--sup-primary), var(--sup-accent));
+  --sup-btn-primary-shadow: 0 18px 45px rgba(37, 99, 235, 0.45);
+  --sup-btn-primary-hover-bg: linear-gradient(135deg, var(--sup-primary-strong), #22c55e);
+  --sup-btn-primary-hover-shadow: 0 24px 65px rgba(37, 99, 235, 0.75);
+  
+  /* File Upload */
+  --sup-file-bg: #0f172a;
+  --sup-file-text: #f9fafb;
+  --sup-file-hover-bg: #111827;
+  --sup-file-selected-bg: #16a34a;
+  --sup-file-delete-bg: #ef4444;
+  --sup-file-delete-hover-bg: #dc2626;
+  
+  /* Dropdown */
+  --sup-dropdown-bg: #ffffff;
+  --sup-dropdown-shadow: 0 18px 50px rgba(15, 23, 42, 0.36);
+  --sup-dropdown-item-hover-bg: linear-gradient(90deg, #6366f1, #22c5e5);
+  --sup-dropdown-item-hover-text: #ffffff;
+  
+  /* Text */
   --sup-text-main: #0f172a;
   --sup-text-subtle: #6b7280;
   --sup-muted: #9ca3af;
+  
+  /* Borders & Shadows */
+  --sup-border: rgba(148, 163, 184, 0.4);
+  --sup-shadow-soft: 0 20px 55px rgba(15, 23, 42, 0.35);
+  --sup-shadow-card: 0 14px 35px rgba(15, 23, 42, 0.15);
+  
+  /* Border Radius */
   --sup-radius-lg: 2rem;
   --sup-radius-md: 1.25rem;
   --sup-radius-pill: 999px;
-  --sup-shadow-soft: 0 20px 55px rgba(15, 23, 42, 0.35);
-  --sup-shadow-card: 0 14px 35px rgba(15, 23, 42, 0.15);
+  
+  /* Transition */
+  --sup-transition: 0.4s ease;
+}
+
+/* ============================================
+   CSS VARIABLES - DARK MODE
+============================================ */
+
+body.dark {
+  /* Primary Colors */
+  --sup-primary: #818cf8;
+  --sup-primary-soft: rgba(99, 102, 241, 0.2);
+  --sup-primary-strong: #6366f1;
+  --sup-accent: #22d3ee;
+  --sup-accent-soft: rgba(34, 211, 238, 0.18);
+  
+  /* Background & Surface */
+  --sup-bg: #0a0a12;
+  --sup-surface: #13131f;
+  --sup-surface-soft: #1a1a2e;
+  --sup-surface-gradient: linear-gradient(135deg, #16162a, #111122);
+  
+  /* Hero Section */
+  --sup-hero-bg: linear-gradient(135deg, #050508, #0a0a14 20%, #0f0f1f 60%, #050508 100%);
+  --sup-hero-orb-1: rgba(56, 189, 248, 0.3);
+  --sup-hero-orb-2: rgba(129, 140, 248, 0.35);
+  --sup-hero-orb-3: rgba(45, 212, 191, 0.3);
+  --sup-hero-text: #e2e8f0;
+  --sup-hero-heading: #f1f5f9;
+  --sup-hero-subtitle: #cbd5e1;
+  
+  /* Search */
+  --sup-search-bg: rgba(22, 22, 42, 0.95);
+  --sup-search-border: rgba(100, 116, 139, 0.5);
+  --sup-search-text: #e2e8f0;
+  --sup-search-placeholder: rgba(148, 163, 184, 0.7);
+  --sup-search-focus-bg: rgba(26, 26, 46, 0.98);
+  --sup-search-focus-border: rgba(99, 102, 241, 0.8);
+  
+  /* Search Chips */
+  --sup-chip-bg: rgba(22, 22, 42, 0.8);
+  --sup-chip-text: rgba(226, 232, 240, 0.9);
+  --sup-chip-border: rgba(100, 116, 139, 0.5);
+  --sup-chip-hover-bg: rgba(99, 102, 241, 0.9);
+  --sup-chip-hover-text: #ffffff;
+  
+  /* Questions Section */
+  --sup-questions-bg: #0a0a12;
+  --sup-questions-gradient: rgba(99, 102, 241, 0.08);
+  --sup-question-bg: linear-gradient(135deg, #16162a, #111122);
+  --sup-question-bg-hover: linear-gradient(135deg, #1e1e36, #18182e);
+  --sup-question-border: rgba(100, 116, 139, 0.3);
+  --sup-question-border-hover: rgba(99, 102, 241, 0.6);
+  --sup-question-accent: linear-gradient(180deg, #22d3ee, #818cf8);
+  
+  /* Contact Section */
+  --sup-contact-bg: linear-gradient(135deg, #0a0a14, #0f0f1f);
+  --sup-contact-gradient-1: rgba(56, 189, 248, 0.08);
+  --sup-contact-gradient-2: rgba(129, 140, 248, 0.1);
+  
+  /* Form */
+  --sup-input-bg: #16162a;
+  --sup-input-bg-focus: #1e1e36;
+  --sup-input-border: rgba(100, 116, 139, 0.4);
+  --sup-input-border-focus: rgba(99, 102, 241, 0.7);
+  --sup-input-text: #e2e8f0;
+  --sup-input-placeholder: #64748b;
+  
+  /* Buttons */
+  --sup-btn-primary-bg: linear-gradient(135deg, var(--sup-primary), var(--sup-accent));
+  --sup-btn-primary-shadow: 0 18px 45px rgba(99, 102, 241, 0.35);
+  --sup-btn-primary-hover-bg: linear-gradient(135deg, var(--sup-primary-strong), #22d3ee);
+  --sup-btn-primary-hover-shadow: 0 24px 65px rgba(99, 102, 241, 0.5);
+  
+  /* File Upload */
+  --sup-file-bg: #1e1e36;
+  --sup-file-text: #e2e8f0;
+  --sup-file-hover-bg: #252545;
+  --sup-file-selected-bg: #22c55e;
+  --sup-file-delete-bg: #ef4444;
+  --sup-file-delete-hover-bg: #f87171;
+  
+  /* Dropdown */
+  --sup-dropdown-bg: #1e1e36;
+  --sup-dropdown-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+  --sup-dropdown-item-hover-bg: linear-gradient(90deg, #6366f1, #22d3ee);
+  --sup-dropdown-item-hover-text: #ffffff;
+  
+  /* Text */
+  --sup-text-main: #e2e8f0;
+  --sup-text-subtle: #94a3b8;
+  --sup-muted: #64748b;
+  
+  /* Borders & Shadows */
+  --sup-border: rgba(100, 116, 139, 0.3);
+  --sup-shadow-soft: 0 20px 55px rgba(0, 0, 0, 0.6);
+  --sup-shadow-card: 0 14px 35px rgba(0, 0, 0, 0.4);
 }
 
 /* ============================================
@@ -30,20 +208,22 @@
 .support-hero {
   position: relative;
   background:
-    radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.6), transparent 55%),
-    radial-gradient(circle at 100% 0, rgba(129, 140, 248, 0.7), transparent 55%),
-    radial-gradient(circle at 50% 130%, rgba(45, 212, 191, 0.7), transparent 60%),
-    linear-gradient(135deg, #020617, #020617 20%, #0f172a 60%, #020617 100%);
-  color: #e5f7ff;
+    radial-gradient(circle at 0 0, var(--sup-hero-orb-1), transparent 55%),
+    radial-gradient(circle at 100% 0, var(--sup-hero-orb-2), transparent 55%),
+    radial-gradient(circle at 50% 130%, var(--sup-hero-orb-3), transparent 60%),
+    var(--sup-hero-bg);
+  color: var(--sup-hero-text);
   padding: 96px 2rem 64px;
   text-align: center;
-  position: relative;
   overflow: hidden;
   border-radius: var(--sup-radius-lg);
   box-shadow: var(--sup-shadow-soft);
+  transition: 
+    background var(--sup-transition),
+    box-shadow var(--sup-transition);
 }
 
-/* subtle overlay layer */
+/* Subtle overlay layer */
 .support-hero::before {
   content: "";
   position: absolute;
@@ -54,6 +234,14 @@
   opacity: 0.85;
   pointer-events: none;
   mix-blend-mode: screen;
+  transition: opacity var(--sup-transition);
+}
+
+body.dark .support-hero::before {
+  background:
+    radial-gradient(circle at 0 0, rgba(99, 102, 241, 0.1), transparent 60%),
+    radial-gradient(circle at 120% 50%, rgba(34, 211, 238, 0.08), transparent 55%);
+  opacity: 0.7;
 }
 
 .support-hero > * {
@@ -65,38 +253,43 @@
   font-size: clamp(2.4rem, 5vw, 3.6rem);
   font-weight: 800;
   margin-bottom: 18px;
-  color: #f9fafb;
+  color: var(--sup-hero-heading);
   letter-spacing: -0.04em;
+  transition: color var(--sup-transition);
 }
 
 .support-hero p {
   font-size: clamp(1rem, 2vw, 1.18rem);
   margin-bottom: 32px;
-  color: #e0f2fe;
+  color: var(--sup-hero-subtitle);
   line-height: 1.7;
   max-width: 700px;
   margin-left: auto;
   margin-right: auto;
   opacity: 0.97;
+  transition: color var(--sup-transition);
 }
 
-/* Search field */
+/* ============================================
+   SEARCH FIELD
+============================================ */
+
 .support-search {
   width: 100%;
   max-width: 700px;
   padding: 16px 24px;
   border-radius: var(--sup-radius-pill);
-  border: 1px solid rgba(148, 163, 184, 0.65);
+  border: 1px solid var(--sup-search-border);
   outline: none;
   font-size: 1rem;
   margin-bottom: 16px;
-
-  background: radial-gradient(circle at 0 0, rgba(148, 163, 184, 0.4), transparent 65%),
-              rgba(15, 23, 42, 0.9);
-  color: #f9fafb;
+  background: 
+    radial-gradient(circle at 0 0, rgba(148, 163, 184, 0.4), transparent 65%),
+    var(--sup-search-bg);
+  color: var(--sup-search-text);
   backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 16px 40px rgba(15, 23, 42, 0.9);
-
   transition:
     border-color 0.3s ease,
     box-shadow 0.3s ease,
@@ -105,50 +298,70 @@
 }
 
 .support-search::placeholder {
-  color: rgba(226, 232, 240, 0.7);
+  color: var(--sup-search-placeholder);
 }
 
 .support-search:focus {
-  border-color: rgba(59, 130, 246, 0.95);
+  border-color: var(--sup-search-focus-border);
   box-shadow:
-    0 0 0 1px rgba(96, 165, 250, 0.85),
+    0 0 0 1px var(--sup-search-focus-border),
     0 20px 55px rgba(15, 23, 42, 0.95);
   background:
-    radial-gradient(circle at 0 0, rgba(129, 140, 248, 0.7), transparent 65%),
-    rgba(15, 23, 42, 0.98);
+    radial-gradient(circle at 0 0, rgba(129, 140, 248, 0.5), transparent 65%),
+    var(--sup-search-focus-bg);
   transform: translateY(-1px);
 }
 
-/* Common search chips */
+body.dark .support-search {
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+}
+
+body.dark .support-search:focus {
+  box-shadow:
+    0 0 0 1px var(--sup-search-focus-border),
+    0 20px 55px rgba(0, 0, 0, 0.8);
+}
+
+/* ============================================
+   COMMON SEARCH CHIPS
+============================================ */
+
 .common-searches {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
   font-size: 0.95rem;
-  color: rgba(241, 245, 249, 0.9);
+  color: var(--sup-chip-text);
 }
 
 .common-searches span {
-  background: rgba(15, 23, 42, 0.65);
+  background: var(--sup-chip-bg);
   padding: 8px 18px;
   border-radius: var(--sup-radius-pill);
   cursor: pointer;
+  font-weight: 500;
+  border: 1px solid var(--sup-chip-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   transition:
     transform 0.2s ease-out,
     box-shadow 0.25s ease-out,
     background 0.25s ease-out,
-    color 0.25s ease-out;
-  font-weight: 500;
-  border: 1px solid rgba(148, 163, 184, 0.6);
-  backdrop-filter: blur(10px);
+    color 0.25s ease-out,
+    border-color 0.25s ease-out;
 }
 
 .common-searches span:hover {
-  background: rgba(59, 130, 246, 0.95);
-  color: #e5f0ff;
+  background: var(--sup-chip-hover-bg);
+  color: var(--sup-chip-hover-text);
   transform: translateY(-2px);
   box-shadow: 0 10px 26px rgba(15, 23, 42, 0.85);
+  border-color: transparent;
+}
+
+body.dark .common-searches span:hover {
+  box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
 }
 
 /* ============================================
@@ -158,8 +371,9 @@
 .support-questions-section {
   padding: 4.5rem 2rem;
   background:
-    radial-gradient(circle at top, rgba(148, 163, 184, 0.16), transparent 60%),
-    #f9fafb;
+    radial-gradient(circle at top, var(--sup-questions-gradient), transparent 60%),
+    var(--sup-questions-bg);
+  transition: background var(--sup-transition);
 }
 
 .support-question-list {
@@ -170,24 +384,23 @@
 }
 
 .support-question-item {
-  background:
-    linear-gradient(135deg, #ffffff, #f3f4ff);
+  background: var(--sup-question-bg);
   border-radius: 1.5rem;
   padding: 1.8rem 2.2rem;
   margin-bottom: 1.5rem;
   box-shadow: var(--sup-shadow-card);
+  border: 1px solid var(--sup-question-border);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
   transition:
     transform 0.25s cubic-bezier(.25,.8,.25,1),
     box-shadow 0.28s ease-out,
     border-color 0.28s ease-out,
-    background-color 0.28s ease-out;
-  cursor: pointer;
-  border: 1px solid rgba(203, 213, 225, 0.9);
-  position: relative;
-  overflow: hidden;
+    background 0.28s ease-out;
 }
 
-/* left accent strip */
+/* Left accent strip */
 .support-question-item::before {
   content: "";
   position: absolute;
@@ -196,16 +409,20 @@
   bottom: 18px;
   width: 4px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #38bdf8, #6366f1);
+  background: var(--sup-question-accent);
   opacity: 0.8;
+  transition: opacity var(--sup-transition);
 }
 
 .support-question-item:hover {
   transform: translateY(-6px);
   box-shadow: 0 22px 60px rgba(15, 23, 42, 0.28);
-  border-color: rgba(59, 130, 246, 0.8);
-  background:
-    linear-gradient(135deg, #e0f2fe, #ffffff);
+  border-color: var(--sup-question-border-hover);
+  background: var(--sup-question-bg-hover);
+}
+
+body.dark .support-question-item:hover {
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.5);
 }
 
 .support-question-item h3 {
@@ -213,12 +430,14 @@
   color: var(--sup-text-main);
   margin-bottom: 0.5rem;
   font-weight: 600;
+  transition: color var(--sup-transition);
 }
 
 .support-question-item p {
   color: var(--sup-text-subtle);
   font-size: 0.98rem;
   line-height: 1.7;
+  transition: color var(--sup-transition);
 }
 
 /* ============================================
@@ -228,15 +447,14 @@
 .support-contact-section {
   padding: 4.8rem 2rem 4.5rem;
   background:
-    radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.15), transparent 55%),
-    radial-gradient(circle at 100% 100%, rgba(129, 140, 248, 0.2), transparent 55%),
-    linear-gradient(135deg, #eef2ff, #ffffff);
+    radial-gradient(circle at 0 0, var(--sup-contact-gradient-1), transparent 55%),
+    radial-gradient(circle at 100% 100%, var(--sup-contact-gradient-2), transparent 55%),
+    var(--sup-contact-bg);
   text-align: center;
-  /* border-radius: 2rem; */
   box-shadow: var(--sup-shadow-soft);
- 
-  
-  
+  transition: 
+    background var(--sup-transition),
+    box-shadow var(--sup-transition);
 }
 
 .support-contact-section h2 {
@@ -245,22 +463,27 @@
   margin-bottom: 0.9rem;
   font-weight: 700;
   letter-spacing: -0.03em;
+  transition: color var(--sup-transition);
 }
 
 .support-contact-section p {
   color: var(--sup-text-subtle);
-  margin-bottom: 2.4rem;
+  /* margin-bottom: 2.4rem; */
   line-height: 1.7;
   font-size: 1.03rem;
+  transition: color var(--sup-transition);
 }
 
-/* Form layout */
+/* ============================================
+   FORM LAYOUT
+============================================ */
+
 .support-form {
   max-width: 650px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 1.1rem;
+  gap: 0.8rem;
 }
 
 /* Inputs & Textarea */
@@ -269,65 +492,102 @@
 .support-form textarea {
   padding: 14px 18px;
   border-radius: 1.3rem;
-  border: 1px solid rgba(203, 213, 225, 1);
+  border: 1px solid var(--sup-input-border);
   font-size: 0.98rem;
   outline: none;
+  background: var(--sup-input-bg);
+  color: var(--sup-input-text);
   transition:
     border-color 0.25s ease-out,
     box-shadow 0.25s ease-out,
     background-color 0.25s ease-out,
     transform 0.15s ease-out;
-  background: #f9fafb;
-  color: var(--sup-text-main);
 }
 
 .support-form input::placeholder,
 .support-form textarea::placeholder {
-  color: var(--sup-muted);
+  color: var(--sup-input-placeholder);
 }
 
 .support-form input:focus,
 .support-form select:focus,
 .support-form textarea:focus {
-  border-color: rgba(59, 130, 246, 0.95);
+  border-color: var(--sup-input-border-focus);
   box-shadow:
-    0 0 0 1px rgba(129, 140, 248, 0.7),
+    0 0 0 1px var(--sup-input-border-focus),
     0 16px 36px rgba(79, 70, 229, 0.16);
-  background: #ffffff;
+  background: var(--sup-input-bg-focus);
   transform: translateY(-1px);
 }
 
-/* Submit Button */
+body.dark .support-form input:focus,
+body.dark .support-form select:focus,
+body.dark .support-form textarea:focus {
+  box-shadow:
+    0 0 0 1px var(--sup-input-border-focus),
+    0 16px 36px rgba(99, 102, 241, 0.2);
+}
+
+/* ============================================
+   SUBMIT BUTTON
+============================================ */
+
 .support-form .btn-primary {
-  background: linear-gradient(135deg, var(--sup-primary), var(--sup-accent));
-  color: #fff;
+  background: var(--sup-btn-primary-bg) !important;
+  color: #fff !important;
   font-weight: 600;
   padding: 15px;
   border-radius: var(--sup-radius-pill);
   border: none;
-  transition:
-    transform 0.22s ease-out,
-    box-shadow 0.28s ease-out,
-    background 0.28s ease-out,
-    filter 0.25s ease-out;
   font-size: 1rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  box-shadow: 0 18px 45px rgba(37, 99, 235, 0.45);
+  box-shadow: var(--sup-btn-primary-shadow);
   cursor: pointer;
+  transition:
+    transform 0.22s ease-out,
+    box-shadow 0.28s ease-out,
+    background 0.28s ease-out;
 }
 
 .support-form .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 24px 65px rgba(37, 99, 235, 0.75);
-  background: linear-gradient(135deg, var(--sup-primary-strong), #22c55e);
-  filter: brightness(1.03);
+  box-shadow: var(--sup-btn-primary-hover-shadow);
+  background: var(--sup-btn-primary-hover-bg) !important;
+  filter: none !important; /* IMPORTANT FIX */
 }
 
 .support-form .btn-primary:active {
   transform: translateY(0);
   box-shadow: 0 12px 30px rgba(37, 99, 235, 0.7);
 }
+
+body.dark .support-form .btn-primary:active {
+  box-shadow: 0 12px 30px rgba(99, 102, 241, 0.5);
+}
+
+/* File name */
+
+/* File Name / Label Text */
+.FileName {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #0f172a; /* light mode text color */
+  margin-bottom: 0.5rem;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+/* Optional: hover effect */
+.FileName:hover {
+  /* transform: translateY(-1px); */
+  color: #6366f1; /* subtle accent color on hover */
+}
+
+/* DARK MODE */
+body.dark .FileName {
+  color: #e2e8f0; /* dark mode text color */
+}
+
 
 /* ============================================
    CUSTOM FILE UPLOAD
@@ -345,31 +605,39 @@
 .custom-file-input label {
   flex: 1;
   padding: 13px 22px;
-  background: #0f172a;
-  color: #f9fafb;
+  background: var(--sup-file-bg);
+  color: var(--sup-file-text);
   font-weight: 500;
   border-radius: var(--sup-radius-pill);
   text-align: center;
   cursor: pointer;
-  transition:
-    transform 0.22s ease-out,
-    box-shadow 0.28s ease-out,
-    background 0.28s ease-out;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
   font-size: 0.95rem;
   box-shadow: 0 14px 36px rgba(15, 23, 42, 0.7);
+  transition:
+    transform 0.22s ease-out,
+    box-shadow 0.28s ease-out,
+    background 0.28s ease-out;
 }
 
 .custom-file-input label:hover {
-  background: #111827;
+  background: var(--sup-file-hover-bg);
   transform: translateY(-1px);
   box-shadow: 0 18px 45px rgba(15, 23, 42, 0.95);
 }
 
+body.dark .custom-file-input label {
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+}
+
+body.dark .custom-file-input label:hover {
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.8);
+}
+
 .custom-file-input label.file-selected {
-  background: #16a34a;
+  background: var(--sup-file-selected-bg);
   box-shadow: 0 18px 45px rgba(22, 163, 74, 0.75);
 }
 
@@ -378,23 +646,23 @@
 }
 
 .delete-file-btn {
-  background: #ef4444;
+  background: var(--sup-file-delete-bg);
   color: #fff;
   border: none;
   padding: 8px 10px;
   border-radius: 999px;
   cursor: pointer;
   font-weight: 600;
+  font-size: 0.85rem;
+  box-shadow: 0 10px 25px rgba(127, 29, 29, 0.7);
   transition:
     transform 0.2s ease-out,
     box-shadow 0.25s ease-out,
     background 0.25s ease-out;
-  font-size: 0.85rem;
-  box-shadow: 0 10px 25px rgba(127, 29, 29, 0.7);
 }
 
 .delete-file-btn:hover {
-  background: #dc2626;
+  background: var(--sup-file-delete-hover-bg);
   transform: translateY(-1px) scale(1.05);
   box-shadow: 0 14px 35px rgba(127, 29, 29, 0.85);
 }
@@ -412,74 +680,86 @@
 }
 
 .dropdown-selected {
-  background: #f9fafb;
+  background: var(--sup-input-bg);
   padding: 14px 18px;
   border-radius: 1.3rem;
-  border: 1px solid rgba(203, 213, 225, 1);
+  border: 1px solid var(--sup-input-border);
   cursor: pointer;
   font-size: 0.98rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  color: var(--sup-text-main);
   transition:
     border-color 0.25s ease-out,
     box-shadow 0.25s ease-out,
     background-color 0.25s ease-out,
     transform 0.15s ease-out;
-  color: var(--sup-text-main);
 }
 
 .dropdown-selected:hover {
-  border-color: rgba(59, 130, 246, 0.9);
+  border-color: var(--sup-input-border-focus);
   box-shadow:
-    0 0 0 1px rgba(129, 140, 248, 0.6),
+    0 0 0 1px var(--sup-input-border-focus),
     0 16px 36px rgba(148, 163, 184, 0.35);
-  background: #ffffff;
+  background: var(--sup-input-bg-focus);
   transform: translateY(-1px);
+}
+
+body.dark .dropdown-selected:hover {
+  box-shadow:
+    0 0 0 1px var(--sup-input-border-focus),
+    0 16px 36px rgba(0, 0, 0, 0.4);
 }
 
 .arrow {
   font-size: 0.9rem;
   color: var(--sup-muted);
-  transition: transform 0.3s ease;
+  transition: 
+    transform 0.3s ease,
+    color var(--sup-transition);
 }
-
-/* Show rotated arrow when you toggle class in JS (optional) */
-/* .dropdown-selected.open .arrow { transform: rotate(180deg); } */
 
 .dropdown-options {
   position: absolute;
   width: 100%;
-  background: #ffffff;
+  background: var(--sup-dropdown-bg);
   border-radius: 1rem;
   margin-top: 8px;
-  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.36);
+  box-shadow: var(--sup-dropdown-shadow);
   z-index: 100;
   max-height: 230px;
   overflow-y: auto;
+  border: 1px solid var(--sup-input-border);
   animation: dropdownFade 0.25s ease forwards;
 }
 
 .dropdown-options li {
   padding: 10px 16px;
   cursor: pointer;
+  font-size: 0.95rem;
+  color: var(--sup-text-main);
   transition:
     background 0.2s ease-out,
     color 0.2s ease-out,
     transform 0.18s ease-out;
-  font-size: 0.95rem;
-  color: var(--sup-text-main);
 }
 
 .dropdown-options li:hover {
-  background: linear-gradient(90deg, #6366f1, #22c5e5);
-  color: #ffffff;
-  transform: translateY(-1px);
+  background: var(--sup-dropdown-item-hover-bg);
+  color: var(--sup-dropdown-item-hover-text);
+  transform: translateX(4px);
 }
 
 @keyframes dropdownFade {
-  0% { opacity: 0; transform: translateY(-6px); }
-  100% { opacity: 1; transform: translateY(0); }
+  0% { 
+    opacity: 0; 
+    transform: translateY(-6px); 
+  }
+  100% { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
 }
 
 /* Response note */
@@ -488,10 +768,11 @@
   color: var(--sup-text-subtle);
   margin-top: 12px;
   text-align: center;
+  transition: color var(--sup-transition);
 }
 
 /* ============================================
-   RESPONSIVE
+   RESPONSIVE - TABLET
 ============================================ */
 
 @media (max-width: 768px) {
@@ -502,6 +783,14 @@
 
   .support-hero h1 {
     font-size: 2.3rem;
+  }
+
+  .support-hero p {
+    font-size: 1rem;
+  }
+
+  .support-questions-section {
+    padding: 3.5rem 1.5rem;
   }
 
   .support-contact-section {
@@ -516,15 +805,55 @@
   .support-question-item {
     padding: 1.6rem 1.6rem;
   }
+
+  .support-question-item h3 {
+    font-size: 1.15rem;
+  }
+
+  .common-searches {
+    gap: 8px;
+  }
+
+  .common-searches span {
+    padding: 6px 14px;
+    font-size: 0.9rem;
+  }
 }
 
+/* ============================================
+   RESPONSIVE - MOBILE
+============================================ */
+
 @media (max-width: 480px) {
+  .support-hero {
+    padding: 70px 1rem 40px;
+    border-radius: 1.2rem;
+  }
+
   .support-hero h1 {
     font-size: 1.9rem;
   }
 
+  .support-hero p {
+    font-size: 0.95rem;
+    margin-bottom: 24px;
+  }
+
+  .support-search {
+    padding: 12px 18px;
+    font-size: 0.9rem;
+  }
+
+  .support-contact-section {
+    padding: 3rem 1.2rem;
+  }
+
   .support-contact-section h2 {
     font-size: 1.75rem;
+  }
+
+  .support-contact-section p {
+    font-size: 0.95rem;
   }
 
   .support-form input,
@@ -535,11 +864,62 @@
     padding: 12px 14px;
   }
 
+  .support-form .btn-primary {
+    padding: 12px;
+    font-size: 0.95rem;
+  }
+
   .delete-file-btn {
     padding: 6px 10px;
+    font-size: 0.8rem;
   }
 
   .support-questions-section {
-    padding-inline: 1.4rem;
+    padding: 3rem 1.4rem;
+  }
+
+  .support-question-item {
+    padding: 1.4rem 1.2rem;
+  }
+
+  .support-question-item h3 {
+    font-size: 1.1rem;
+  }
+
+  .support-question-item p {
+    font-size: 0.9rem;
+  }
+
+  .common-searches span {
+    padding: 5px 12px;
+    font-size: 0.85rem;
+  }
+}
+
+/* ============================================
+   REDUCED MOTION
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .support-hero,
+  .support-hero::before,
+  .support-search,
+  .common-searches span,
+  .support-question-item,
+  .support-contact-section,
+  .support-form input,
+  .support-form select,
+  .support-form textarea,
+  .support-form .btn-primary,
+  .custom-file-input label,
+  .delete-file-btn,
+  .dropdown-selected,
+  .dropdown-options,
+  .dropdown-options li {
+    transition: none;
+  }
+
+  .dropdown-options {
+    animation: none;
   }
 }

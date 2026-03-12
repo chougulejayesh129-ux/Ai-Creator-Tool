@@ -4,35 +4,157 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
 /* ============================================
-   GLOBAL / PAGE WRAPPER
+   CSS VARIABLES - LIGHT MODE (DEFAULT)
 ============================================ */
 
-.pricing-page {
-  /* Design tokens – tweak to match your brand */
-  --pricing-bg: #0b1120;
-  --pricing-surface: #ffffff;
-  --pricing-surface-soft: #f9fafb;
-  --pricing-border: rgba(148, 163, 184, 0.4);
+:root {
+  /* Page Background */
+  --pricing-page-bg: #f9fafb;
+  --pricing-page-gradient-1: rgba(129, 140, 248, 0.14);
+  --pricing-page-gradient-2: rgba(236, 72, 153, 0.12);
+  
+  /* Hero Section */
+  --pricing-hero-bg: linear-gradient(135deg, #e0f9f3 0%, #e0f2fe 35%, #eef2ff 100%);
+  --pricing-hero-orb-1: rgba(129, 230, 217, 0.65);
+  --pricing-hero-orb-2: rgba(129, 140, 248, 0.7);
+  --pricing-hero-orb-3: rgba(96, 165, 250, 0.4);
+  --pricing-hero-orb-4: rgba(236, 72, 153, 0.4);
+  --pricing-hero-heading: #020617;
+  --pricing-hero-text: #1e293b;
+  
+  /* Cards */
+  --pricing-card-bg: radial-gradient(circle at top, #ffffff, #f9fafb);
+  --pricing-card-bg-hover: #ffffff;
+  --pricing-card-border: rgba(148, 163, 184, 0.35);
+  --pricing-card-border-hover: rgba(99, 102, 241, 0.7);
+  --pricing-card-glow: rgba(129, 140, 248, 0.12);
+  --pricing-shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.14);
+  --pricing-shadow-strong: 0 24px 60px rgba(15, 23, 42, 0.3);
+  
+  /* Colors */
   --pricing-primary: #6366f1;
   --pricing-primary-soft: rgba(99, 102, 241, 0.12);
   --pricing-primary-strong: #4f46e5;
   --pricing-secondary: #ec4899;
+  --pricing-success: #16a34a;
+  --pricing-danger: #ef4444;
+  
+  /* Text */
   --pricing-text-main: #0f172a;
   --pricing-text-subtle: #64748b;
   --pricing-muted: #94a3b8;
-  --pricing-success: #16a34a;
-  --pricing-danger: #ef4444;
+  --pricing-period: #718096;
+  
+  /* Popular Plan */
+  --pricing-popular-bg: linear-gradient(145deg, #4f46e5 0%, #6366f1 40%, #ec4899 100%);
+  --pricing-popular-text: #ffffff;
+  --pricing-popular-shadow: 0 22px 55px rgba(88, 80, 236, 0.6);
+  --pricing-popular-badge-bg: #ffffff;
+  --pricing-popular-badge-color: #4f46e5;
+  
+  /* Trial Section */
+  --pricing-trial-bg: linear-gradient(135deg, #4f46e5, #6366f1, #ec4899);
+  --pricing-trial-text: #ffffff;
+  --pricing-trial-shadow: 0 28px 65px rgba(79, 70, 229, 0.65);
+  --pricing-trial-shadow-hover: 0 30px 80px rgba(76, 81, 191, 0.9);
+  
+  /* Buttons */
+  --pricing-btn-primary-bg: linear-gradient(135deg, var(--pricing-primary), var(--pricing-primary-strong));
+  --pricing-btn-primary-color: #ffffff;
+  --pricing-btn-primary-shadow: 0 14px 35px rgba(79, 70, 229, 0.35);
+  --pricing-btn-primary-hover-bg: linear-gradient(135deg, var(--pricing-primary-strong), var(--pricing-secondary));
+  --pricing-btn-light-bg: #ffffff;
+  --pricing-btn-light-color: #4f46e5;
+  --pricing-btn-light-shadow: 0 18px 40px rgba(15, 23, 42, 0.55);
+  
+  /* Border Radius */
   --pricing-radius-lg: 20px;
   --pricing-radius-md: 16px;
-  --pricing-shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.14);
-  --pricing-shadow-strong: 0 24px 60px rgba(15, 23, 42, 0.3);
+  
+  /* Transition */
+  --pricing-transition: 0.4s ease;
+}
 
+/* ============================================
+   CSS VARIABLES - DARK MODE
+============================================ */
+
+body.dark {
+  /* Page Background */
+  --pricing-page-bg: #0a0a12;
+  --pricing-page-gradient-1: rgba(99, 102, 241, 0.1);
+  --pricing-page-gradient-2: rgba(236, 72, 153, 0.08);
+  
+  /* Hero Section */
+  --pricing-hero-bg: linear-gradient(135deg, #0a0a14 0%, #0f0f1f 35%, #0a0a14 100%);
+  --pricing-hero-orb-1: rgba(99, 102, 241, 0.25);
+  --pricing-hero-orb-2: rgba(129, 140, 248, 0.3);
+  --pricing-hero-orb-3: rgba(96, 165, 250, 0.2);
+  --pricing-hero-orb-4: rgba(236, 72, 153, 0.2);
+  --pricing-hero-heading: #f1f5f9;
+  --pricing-hero-text: #cbd5e1;
+  
+  /* Cards */
+  --pricing-card-bg: linear-gradient(145deg, #16162a 0%, #111122 100%);
+  --pricing-card-bg-hover: linear-gradient(145deg, #1e1e36 0%, #18182e 100%);
+  --pricing-card-border: rgba(100, 116, 139, 0.25);
+  --pricing-card-border-hover: rgba(99, 102, 241, 0.6);
+  --pricing-card-glow: rgba(99, 102, 241, 0.15);
+  --pricing-shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.4);
+  --pricing-shadow-strong: 0 24px 60px rgba(0, 0, 0, 0.6);
+  
+  /* Colors */
+  --pricing-primary: #818cf8;
+  --pricing-primary-soft: rgba(99, 102, 241, 0.2);
+  --pricing-primary-strong: #6366f1;
+  --pricing-secondary: #f472b6;
+  --pricing-success: #22c55e;
+  --pricing-danger: #f87171;
+  
+  /* Text */
+  --pricing-text-main: #e2e8f0;
+  --pricing-text-subtle: #94a3b8;
+  --pricing-muted: #64748b;
+  --pricing-period: #94a3b8;
+  
+  /* Popular Plan */
+  --pricing-popular-bg: linear-gradient(145deg, #4f46e5 0%, #6366f1 40%, #ec4899 100%);
+  --pricing-popular-text: #ffffff;
+  --pricing-popular-shadow: 0 22px 55px rgba(99, 102, 241, 0.4);
+  --pricing-popular-badge-bg: #ffffff;
+  --pricing-popular-badge-color: #4f46e5;
+  
+  /* Trial Section */
+  --pricing-trial-bg: linear-gradient(135deg, #4f46e5, #6366f1, #ec4899);
+  --pricing-trial-text: #ffffff;
+  --pricing-trial-shadow: 0 28px 65px rgba(99, 102, 241, 0.35);
+  --pricing-trial-shadow-hover: 0 30px 80px rgba(99, 102, 241, 0.5);
+  
+  /* Buttons */
+  --pricing-btn-primary-bg: linear-gradient(135deg, var(--pricing-primary), var(--pricing-primary-strong));
+  --pricing-btn-primary-color: #ffffff;
+  --pricing-btn-primary-shadow: 0 14px 35px rgba(99, 102, 241, 0.3);
+  --pricing-btn-primary-hover-bg: linear-gradient(135deg, var(--pricing-primary-strong), var(--pricing-secondary));
+  --pricing-btn-light-bg: #1a1a2e;
+  --pricing-btn-light-color: #a5b4fc;
+  --pricing-btn-light-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* ============================================
+   GLOBAL / PAGE WRAPPER
+============================================ */
+
+.pricing-page {
   font-family: 'Poppins', sans-serif;
   background:
-    radial-gradient(circle at top left, rgba(129, 140, 248, 0.14), transparent 55%),
-    radial-gradient(circle at bottom right, rgba(236, 72, 153, 0.12), transparent 55%),
-    #f9fafb;
+    radial-gradient(circle at top left, var(--pricing-page-gradient-1), transparent 55%),
+    radial-gradient(circle at bottom right, var(--pricing-page-gradient-2), transparent 55%),
+    var(--pricing-page-bg);
   color: var(--pricing-text-main);
+  min-height: 100vh;
+  transition: 
+    background var(--pricing-transition),
+    color var(--pricing-transition);
 }
 
 /* ============================================
@@ -46,15 +168,12 @@
   justify-content: center;
   align-items: center;
   text-align: center;
-
-  background:
-    radial-gradient(circle at 10% 0, rgba(129, 230, 217, 0.65), transparent 60%),
-    radial-gradient(circle at 80% 20%, rgba(129, 140, 248, 0.7), transparent 60%),
-    linear-gradient(135deg, #e0f9f3 0%, #e0f2fe 35%, #eef2ff 100%);
+  background: var(--pricing-hero-bg);
   overflow: hidden;
+  transition: background var(--pricing-transition);
 }
 
-/* subtle decorative orbs */
+/* Decorative overlay for dark mode */
 .pricing-hero::before,
 .pricing-hero::after {
   content: "";
@@ -63,12 +182,15 @@
   filter: blur(40px);
   opacity: 0.75;
   pointer-events: none;
+  transition: 
+    background var(--pricing-transition),
+    opacity var(--pricing-transition);
 }
 
 .pricing-hero::before {
   width: 260px;
   height: 260px;
-  background: radial-gradient(circle, rgba(96, 165, 250, 0.4), transparent 65%);
+  background: radial-gradient(circle, var(--pricing-hero-orb-3), transparent 65%);
   top: -80px;
   left: -40px;
 }
@@ -76,9 +198,42 @@
 .pricing-hero::after {
   width: 260px;
   height: 260px;
-  background: radial-gradient(circle, rgba(236, 72, 153, 0.4), transparent 65%);
+  background: radial-gradient(circle, var(--pricing-hero-orb-4), transparent 65%);
   bottom: -90px;
   right: -30px;
+}
+
+/* Additional orbs container */
+.pricing-hero .hero-orbs {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.pricing-hero .hero-orbs::before,
+.pricing-hero .hero-orbs::after {
+  content: "";
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(50px);
+  transition: background var(--pricing-transition);
+}
+
+.pricing-hero .hero-orbs::before {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, var(--pricing-hero-orb-1), transparent 60%);
+  top: -50px;
+  left: 10%;
+}
+
+.pricing-hero .hero-orbs::after {
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle, var(--pricing-hero-orb-2), transparent 60%);
+  top: 20%;
+  right: 15%;
 }
 
 .hero-content-pricing {
@@ -94,24 +249,35 @@
   font-size: clamp(2.4rem, 4vw, 3.2rem);
   font-weight: 700;
   letter-spacing: -0.04em;
-  color: #020617;
+  color: var(--pricing-hero-heading);
   margin-bottom: 0.8rem;
+  transition: color var(--pricing-transition);
 }
 
-/* Generic hero typography (if you reuse .hero elsewhere) */
+.pricing-hero p {
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  max-width: 650px;
+  margin: 0.5rem auto 0;
+  color: var(--pricing-hero-text);
+  transition: color var(--pricing-transition);
+}
+
+/* Generic hero typography */
 .hero h1 {
   font-size: clamp(1.8rem, 4vw, 2.8rem);
   font-weight: 700;
   margin-bottom: 16px;
   letter-spacing: -0.03em;
-  color: #020617;
+  color: var(--pricing-hero-heading);
+  transition: color var(--pricing-transition);
 }
 
 .hero p {
   font-size: clamp(1rem, 2vw, 1.15rem);
   max-width: 650px;
   margin: 0.5rem auto 0;
-  color: #1e293b;
+  color: var(--pricing-hero-text);
+  transition: color var(--pricing-transition);
 }
 
 /* ============================================
@@ -130,27 +296,26 @@
 /* Base card */
 .pricing-cards .card {
   position: relative;
-  background: radial-gradient(circle at top, #ffffff, #f9fafb);
+  background: var(--pricing-card-bg);
   border-radius: var(--pricing-radius-lg);
   padding: 2.1rem 1.7rem;
   box-shadow: var(--pricing-shadow-soft);
-  border: 1px solid rgba(148, 163, 184, 0.35);
-
+  border: 1px solid var(--pricing-card-border);
   transform: translateY(0) scale(1);
+  cursor: pointer;
+  overflow: hidden;
   transition:
     transform 0.25s ease-out,
     box-shadow 0.25s ease-out,
     border-color 0.25s ease-out,
-    background-color 0.25s ease-out;
-  cursor: pointer;
-  overflow: hidden;
+    background var(--pricing-transition);
 }
 
 .pricing-cards .card::before {
   content: "";
   position: absolute;
   inset: -30%;
-  background: radial-gradient(circle at top, rgba(129, 140, 248, 0.12), transparent 65%);
+  background: radial-gradient(circle at top, var(--pricing-card-glow), transparent 65%);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s ease-out;
@@ -159,8 +324,8 @@
 .pricing-cards .card:hover {
   transform: translateY(-6px) scale(1.01);
   box-shadow: var(--pricing-shadow-strong);
-  border-color: rgba(99, 102, 241, 0.7);
-  background-color: #ffffff;
+  border-color: var(--pricing-card-border-hover);
+  background: var(--pricing-card-bg-hover);
 }
 
 .pricing-cards .card:hover::before {
@@ -172,11 +337,9 @@
 ============================================ */
 
 .popular-plan {
-  background: linear-gradient(145deg, #4f46e5 0%, #6366f1 40%, #ec4899 100%);
-  color: #ffffff;
-  box-shadow:
-    0 22px 55px rgba(88, 80, 236, 0.6),
-    0 0 0 1px rgba(191, 219, 254, 0.7);
+  background: var(--pricing-popular-bg);
+  color: var(--pricing-popular-text);
+  box-shadow: var(--pricing-popular-shadow), 0 0 0 1px rgba(191, 219, 254, 0.5);
   border-color: transparent;
 }
 
@@ -186,8 +349,8 @@
   top: -16px;
   left: 50%;
   transform: translateX(-50%);
-  background: #ffffff;
-  color: #4f46e5;
+  background: var(--pricing-popular-badge-bg);
+  color: var(--pricing-popular-badge-color);
   font-weight: 700;
   padding: 5px 16px;
   border-radius: 999px;
@@ -195,6 +358,21 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+  opacity: 1;
+  inset: auto;
+}
+
+.popular-plan:hover {
+  background: var(--pricing-popular-bg);
+  box-shadow: 
+    0 28px 65px rgba(88, 80, 236, 0.7),
+    0 0 0 1px rgba(191, 219, 254, 0.7);
+}
+
+body.dark .popular-plan:hover {
+  box-shadow: 
+    0 28px 65px rgba(99, 102, 241, 0.5),
+    0 0 0 1px rgba(99, 102, 241, 0.5);
 }
 
 /* ============================================
@@ -205,12 +383,15 @@
   font-size: 1.5rem;
   margin-bottom: 4px;
   font-weight: 600;
+  color: var(--pricing-text-main);
+  transition: color var(--pricing-transition);
 }
 
 .card p.plan-description {
   margin-bottom: 18px;
   font-size: 0.98rem;
   color: var(--pricing-text-subtle);
+  transition: color var(--pricing-transition);
 }
 
 .popular-plan h3,
@@ -234,11 +415,18 @@
   font-size: 2.2rem;
   font-weight: 700;
   letter-spacing: -0.05em;
+  color: var(--pricing-text-main);
+  transition: color var(--pricing-transition);
 }
 
 .card .period {
   font-size: 0.95rem;
-  color: #718096;
+  color: var(--pricing-period);
+  transition: color var(--pricing-transition);
+}
+
+.popular-plan .price {
+  color: #ffffff;
 }
 
 .popular-plan .period {
@@ -262,11 +450,13 @@
   margin-bottom: 8px;
   font-size: 0.95rem;
   color: var(--pricing-text-main);
+  transition: color var(--pricing-transition);
 }
 
 .card ul li span:first-child {
   font-size: 16px;
   color: var(--pricing-success);
+  transition: color var(--pricing-transition);
 }
 
 .card ul li.limitation span:first-child {
@@ -282,6 +472,14 @@
   color: #e5e7eb;
 }
 
+.popular-plan ul li span:first-child {
+  color: #86efac;
+}
+
+.popular-plan ul li.limitation span:first-child {
+  color: #fca5a5;
+}
+
 /* ============================================
    BUTTONS
 ============================================ */
@@ -295,7 +493,7 @@
   font-weight: 600;
   text-decoration: none;
   border: none;
-
+  cursor: pointer;
   transition:
     transform 0.22s ease-out,
     box-shadow 0.26s ease-out,
@@ -305,7 +503,7 @@
 }
 
 .card .btn-primary:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
   box-shadow: 0 14px 35px rgba(15, 23, 42, 0.25);
   opacity: 0.95;
 }
@@ -316,15 +514,24 @@
   color: #4f46e5;
 }
 
+.popular-plan .btn-primary:hover {
+  background: #f1f5f9;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.35);
+}
+
 /* Primary for regular cards */
 .card:not(.popular-plan) .btn-primary {
-  background: linear-gradient(135deg, var(--pricing-primary), var(--pricing-primary-strong));
-  color: #ffffff;
-  box-shadow: 0 14px 35px rgba(79, 70, 229, 0.35);
+  background: var(--pricing-btn-primary-bg);
+  color: var(--pricing-btn-primary-color);
+  box-shadow: var(--pricing-btn-primary-shadow);
 }
 
 .card:not(.popular-plan) .btn-primary:hover {
-  background: linear-gradient(135deg, var(--pricing-primary-strong), var(--pricing-secondary));
+  background: var(--pricing-btn-primary-hover-bg);
+}
+
+body.dark .card:not(.popular-plan) .btn-primary:hover {
+  box-shadow: 0 18px 45px rgba(99, 102, 241, 0.4);
 }
 
 /* ============================================
@@ -338,17 +545,16 @@
 
 .trial-highlight .trial-card {
   display: inline-block;
-  background: linear-gradient(135deg, #4f46e5, #6366f1, #ec4899);
+  background: var(--pricing-trial-bg);
   border-radius: var(--pricing-radius-lg);
   padding: 2.2rem 2rem;
-  color: #ffffff;
-  box-shadow: 0 28px 65px rgba(79, 70, 229, 0.65);
+  color: var(--pricing-trial-text);
+  box-shadow: var(--pricing-trial-shadow);
   max-width: 640px;
   width: 100%;
   margin: 0 auto;
   position: relative;
   overflow: hidden;
-
   transition:
     transform 0.25s ease-out,
     box-shadow 0.28s ease-out;
@@ -366,9 +572,16 @@
   pointer-events: none;
 }
 
+body.dark .trial-highlight .trial-card::before {
+  background:
+    radial-gradient(circle at 20% 0, rgba(255, 255, 255, 0.15), transparent 60%),
+    radial-gradient(circle at 80% 100%, rgba(252, 231, 243, 0.1), transparent 60%);
+  opacity: 0.6;
+}
+
 .trial-highlight .trial-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 30px 80px rgba(76, 81, 191, 0.9);
+  box-shadow: var(--pricing-trial-shadow-hover);
 }
 
 .trial-highlight h3 {
@@ -377,6 +590,7 @@
   margin-bottom: 14px;
   font-weight: 600;
   letter-spacing: -0.04em;
+  color: #ffffff;
 }
 
 .trial-highlight p {
@@ -388,8 +602,8 @@
 
 .trial-highlight .btn-light {
   position: relative;
-  background: #ffffff;
-  color: #4f46e5;
+  background: var(--pricing-btn-light-bg);
+  color: var(--pricing-btn-light-color);
   font-weight: 600;
   padding: 12px 26px;
   border-radius: 999px;
@@ -399,18 +613,26 @@
   justify-content: center;
   gap: 6px;
   font-size: 0.98rem;
-  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.55);
-
+  box-shadow: var(--pricing-btn-light-shadow);
+  border: none;
+  cursor: pointer;
   transition:
     transform 0.2s ease-out,
     box-shadow 0.25s ease-out,
-    opacity 0.2s ease-out;
+    opacity 0.2s ease-out,
+    background var(--pricing-transition),
+    color var(--pricing-transition);
 }
 
 .trial-highlight .btn-light:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
   opacity: 0.95;
   box-shadow: 0 22px 55px rgba(15, 23, 42, 0.75);
+}
+
+body.dark .trial-highlight .btn-light:hover {
+  background: #252540;
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.6);
 }
 
 /* ============================================
@@ -453,10 +675,12 @@
     padding: 4.5rem 1.5rem 3.5rem;
   }
 
+  .pricing-hero h1,
   .hero h1 {
     font-size: 2rem;
   }
 
+  .pricing-hero p,
   .hero p {
     font-size: 1rem;
   }
@@ -466,20 +690,35 @@
     padding: 0 1.2rem;
   }
 
-  .card {
+  .pricing-cards .card {
     padding: 1.8rem 1.4rem;
   }
 
   .trial-highlight .trial-card {
     padding: 1.8rem 1.4rem;
   }
+
+  .trial-highlight h3 {
+    font-size: 1.5rem;
+  }
+
+  .trial-highlight p {
+    font-size: 1rem;
+  }
 }
 
 @media (max-width: 480px) {
-  .hero h1 {
-    font-size: 1.6rem;
+  .pricing-hero {
+    padding: 4rem 1rem 3rem;
   }
 
+  .pricing-hero h1,
+  .hero h1 {
+    font-size: 1.7rem;
+    margin-top: 25px;
+  }
+
+  .pricing-hero p,
   .hero p {
     font-size: 0.95rem;
   }
@@ -492,7 +731,59 @@
     font-size: 1.8rem;
   }
 
-  .trial-highlight h3 {
-    font-size: 1.55rem;
+  .card p.plan-description {
+    font-size: 0.9rem;
   }
+
+  .card ul li {
+    font-size: 0.9rem;
+  }
+
+  .card .btn-primary {
+    padding: 10px 18px;
+    font-size: 0.95rem;
+  }
+
+  .trial-highlight {
+    padding: 0 1rem 3rem;
+  }
+
+  .trial-highlight h3 {
+    font-size: 1.35rem;
+  }
+
+  .trial-highlight p {
+    font-size: 0.95rem;
+  }
+
+  .trial-highlight .btn-light {
+    padding: 10px 20px;
+    font-size: 0.95rem;
+  }
+}
+
+/* ============================================
+   REDUCED MOTION
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .pricing-page,
+  .pricing-hero,
+  .pricing-hero::before,
+  .pricing-hero::after,
+  .pricing-cards .card,
+  .pricing-cards .card::before,
+  .trial-highlight .trial-card,
+  .card .btn-primary,
+  .trial-highlight .btn-light,
+  .reveal {
+    transition: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+ 
 }

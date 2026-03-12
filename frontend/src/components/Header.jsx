@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import "../styles/Header.css";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -40,6 +41,7 @@ const Header = () => {
           <NavLink to="/features" className="nav-link">Features</NavLink>
           <NavLink to="/pricing" className="nav-link">Pricing</NavLink>
           <NavLink to="/support" className="nav-link">Support</NavLink>
+           <NavLink to="/Dashboard" className="nav-link">Dashboard</NavLink>
         </nav>
 
         {/* ===== USER ACTIONS (DESKTOP + MOBILE VISIBLE) ===== */}
