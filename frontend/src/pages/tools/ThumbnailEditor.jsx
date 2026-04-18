@@ -1,12 +1,13 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import DashboardLayout from "../../components/DashboardLayout";
 import { useAuth } from "../../context/AuthContext";
 import axios from "axios";
 import { ImagePlus } from "lucide-react";
 
 const ThumbnailEditor = () => {
-  const { user, updateCredits } = useAuth();
+  const { user, updateUser } = useAuth();
 
+  const [pageData, setPageData] = useState(null);
   const [uploadedImage, setUploadedImage] = useState(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
@@ -21,14 +22,19 @@ const ThumbnailEditor = () => {
   const [fontSize, setFontSize] = useState(34);
   const [shadowIntensity, setShadowIntensity] = useState(40);
 
-  // draggable text position (% of canvas width/height)
   const [textPosition, setTextPosition] = useState({ x: 50, y: 50 });
-  const [textAnchor, setTextAnchor] = useState("center"); // 'top' | 'center' | 'bottom' | 'custom'
+  const [textAnchor, setTextAnchor] = useState("center");
   const [isDraggingText, setIsDraggingText] = useState(false);
 
   const [selectedRatio, setSelectedRatio] = useState("16:9");
 
-  // ---------- Responsive helper ----------
+  useEffect(() => {
+    fetch("http://localhost:5000/api/thumbnail-editor-page")
+      .then((res) => res.json())
+      .then((data) => setPageData(data))
+      .catch((err) => console.log("Fetch error:", err));
+  }, []);
+
   const getScreenSize = () => {
     if (typeof window !== "undefined") {
       if (window.innerWidth <= 360) return "xs";
@@ -39,10 +45,10 @@ const ThumbnailEditor = () => {
     }
     return "lg";
   };
+
   const screenSize = getScreenSize();
   const isSmall = screenSize === "xs" || screenSize === "sm";
 
-  // ---------- Upload (click + drag & drop) ----------
   const processFile = (file) => {
     if (file && file.size <= 10 * 1024 * 1024) {
       setIsProcessing(true);
@@ -82,7 +88,6 @@ const ThumbnailEditor = () => {
     processFile(file);
   };
 
-  // ---------- Draggable text ----------
   const handleTextPointerDown = (e) => {
     e.preventDefault();
     e.stopPropagation();
@@ -106,7 +111,6 @@ const ThumbnailEditor = () => {
     if (isDraggingText) setIsDraggingText(false);
   };
 
-  // ---------- AI Generate ----------
   const generateThumbnail = async () => {
     if (user && user.credits < 3) {
       alert(
@@ -118,26 +122,34 @@ const ThumbnailEditor = () => {
     setIsGenerating(true);
 
     try {
-      const response = await axios.post("/api/tools/generate-thumbnail", {});
-      setUploadedImage(response.data.imageUrl);
-      if (user) updateCredits(user.credits - 3);
-    } catch {
-      // fallback demo images
-      const demoImages = [
-        "https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg?auto=compress&cs=tinysrgb&w=1280",
-        "https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg?auto=compress&cs=tinysrgb&w=1280",
-        "https://images.pexels.com/photos/1714208/pexels-photo-1714208.jpeg?auto=compress&cs=tinysrgb&w=1280",
-      ];
-      const randomImage =
-        demoImages[Math.floor(Math.random() * demoImages.length)];
-      setUploadedImage(randomImage);
-      if (user) updateCredits(user.credits - 3);
-    }
+      const token = localStorage.getItem("token");
 
-    setIsGenerating(false);
+      const response = await axios.post(
+        "http://localhost:5000/api/tools/generate-thumbnail",
+        {},
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json"
+          }
+        }
+      );
+
+      setUploadedImage(response.data.imageUrl);
+
+      if (response.data.user && typeof updateUser === "function") {
+        updateUser(response.data.user);
+      }
+    } catch (error) {
+      console.log("Thumbnail generation error:", error);
+      console.log("Error status:", error.response?.status);
+      console.log("Error data:", error.response?.data);
+      alert(error.response?.data?.message || "Failed to generate thumbnail");
+    } finally {
+      setIsGenerating(false);
+    }
   };
 
-  // ---------- Canvas export (edited thumbnail) ----------
   const getCanvasSize = () => {
     switch (selectedRatio) {
       case "1:1":
@@ -147,7 +159,7 @@ const ThumbnailEditor = () => {
       case "4:3":
         return { width: 1200, height: 900 };
       default:
-        return { width: 1280, height: 720 }; // 16:9
+        return { width: 1280, height: 720 };
     }
   };
 
@@ -166,6 +178,7 @@ const ThumbnailEditor = () => {
         currentLine = testLine;
       }
     }
+
     if (currentLine) lines.push(currentLine);
 
     return { lines, height: lines.length * lineHeight };
@@ -185,12 +198,11 @@ const ThumbnailEditor = () => {
         canvas.width = width;
         canvas.height = height;
 
-        // draw background image
         ctx.drawImage(img, 0, 0, width, height);
 
         if (thumbnailText.trim()) {
           const baseFontSize = Number(fontSize) || 34;
-          const fontPx = Math.round((baseFontSize / 720) * height * 1.1); // scale with height
+          const fontPx = Math.round((baseFontSize / 720) * height * 1.1);
           const lineHeight = fontPx * 1.2;
 
           ctx.font = `700 ${fontPx}px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
@@ -225,7 +237,6 @@ const ThumbnailEditor = () => {
           const rectX = centerX - blockWidth / 2;
           const rectY = centerY - blockHeight / 2;
 
-          // background pill
           const radius = fontPx * 0.4;
           ctx.fillStyle = `${bgColor}ee`;
 
@@ -252,7 +263,6 @@ const ThumbnailEditor = () => {
             radius
           );
 
-          // draw text
           ctx.fillStyle = textColor;
           lines.forEach((line, idx) => {
             const lineY =
@@ -288,19 +298,18 @@ const ThumbnailEditor = () => {
 
     const link = document.createElement("a");
     link.download = `thumbnail-${Date.now()}.png`;
-    link.href = edited || uploadedImage; // fallback to original if export fails
+    link.href = edited || uploadedImage;
     link.click();
   };
 
-  // ---------- Config data ----------
-  const aspectRatios = [
+  const aspectRatios = pageData?.aspectRatios || [
     { name: "16:9", label: "YouTube" },
     { name: "1:1", label: "Instagram" },
     { name: "9:16", label: "Reels / Shorts" },
     { name: "4:3", label: "Classic" },
   ];
 
-  const textPresets = [
+  const textPresets = pageData?.textPresets || [
     { value: "top", label: "Top", icon: "⬆️" },
     { value: "center", label: "Center", icon: "⏺️" },
     { value: "bottom", label: "Bottom", icon: "⬇️" },
@@ -319,7 +328,10 @@ const ThumbnailEditor = () => {
     }
   };
 
-  // ---------- Styles using theme variables ----------
+  const isDark =
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-color-scheme: dark)").matches;
+
   const styles = {
     page: {
       background: "var(--app-bg)",
@@ -492,22 +504,21 @@ const ThumbnailEditor = () => {
       justifyContent: "center",
       gap: 6,
     },
-    // previewCard: {
-    //   background: "var(--surface-bg)",
-    //   borderRadius: 18,
-    //   padding: isSmall ? 12 : 16,
-    //   boxShadow: "0 16px 40px rgba(148,163,184,0.45)",
-    //   border: "1px solid var(--border-color)",
-    //   color: "var(--text-main)",
-    // },
     previewCard: {
-  background: "var(--surface-bg)",
-  borderRadius: 18,
-  padding: isSmall ? 12 : 16,
-  boxShadow: "0 16px 40px rgba(148,163,184,0.45)",
-  border: "1px solid var(--border-color)",
-  color: "var(--text-main)",
-},
+      background: "var(--surface-bg)",
+      borderRadius: 18,
+      padding: isSmall ? 12 : 16,
+      boxShadow: "0 16px 40px rgba(148,163,184,0.45)",
+      border: "1px solid var(--border-color)",
+      color: "var(--text-main)",
+    },
+    previewHeader: {
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "space-between",
+      gap: 12,
+      flexWrap: "wrap",
+    },
     downloadBtn: {
       borderRadius: 999,
       padding: "7px 14px",
@@ -520,24 +531,23 @@ const ThumbnailEditor = () => {
       opacity: isProcessing ? 0.6 : 1,
       boxShadow: "0 10px 24px rgba(22,163,74,0.4)",
     },
-   canvasWrap: {
-  marginTop: 6,
-  borderRadius: 16,
-  background: "var(--canvas-wrap-bg)",
-  border: "1px solid var(--border-color)",
-  padding: 6,
-},
-
-canvas: {
-  aspectRatio: getAspectRatio(),
-  borderRadius: 12,
-  overflow: "hidden",
-  position: "relative",
-  background: "var(--canvas-bg)",
-  width: "100%",
-  minHeight: isSmall ? 160 : 220,
-  touchAction: "none",
-},
+    canvasWrap: {
+      marginTop: 6,
+      borderRadius: 16,
+      background: "var(--canvas-wrap-bg)",
+      border: "1px solid var(--border-color)",
+      padding: 6,
+    },
+    canvas: {
+      aspectRatio: getAspectRatio(),
+      borderRadius: 12,
+      overflow: "hidden",
+      position: "relative",
+      background: "var(--canvas-bg)",
+      width: "100%",
+      minHeight: isSmall ? 160 : 220,
+      touchAction: "none",
+    },
     overlayText: {
       position: "absolute",
       left: `${textPosition.x}%`,
@@ -582,45 +592,45 @@ canvas: {
     },
   };
 
-  // ---------- Render ----------
+  if (!pageData) {
+    return <div>Loading...</div>;
+  }
+
   return (
     <DashboardLayout>
       <div style={styles.page}>
-        {/* Header */}
         <section style={styles.headerCard}>
           <div style={styles.headerIconWrap}>🎨</div>
           <div style={styles.headerText}>
-            <h1 style={styles.headerTitle}>Thumbnail Editor</h1>
-            <p style={styles.headerSubtitle}>
-              Upload an image, add bold text, drag it into place, and export a
-              polished thumbnail ready for YouTube, Instagram, or Reels.
-            </p>
+            <h1 style={styles.headerTitle}>{pageData.pageTitle}</h1>
+            <p style={styles.headerSubtitle}>{pageData.pageSubtitle}</p>
           </div>
           <div style={styles.headerStats}>
             <div style={styles.statChip}>
-              <span style={styles.statLabel}>Credits</span>
+              <span style={styles.statLabel}>{pageData.creditsLabel}</span>
               <span style={{ ...styles.statValue, color: "#6366f1" }}>
                 {user ? user.credits : 0}
               </span>
             </div>
             <div style={styles.statChip}>
-              <span style={styles.statLabel}>Max export</span>
-              <span style={{ ...styles.statValue, color: "#16a34a" }}>4K</span>
+              <span style={styles.statLabel}>{pageData.maxExportLabel}</span>
+              <span style={{ ...styles.statValue, color: "#16a34a" }}>
+                {pageData.maxExportValue}
+              </span>
             </div>
             <div style={styles.statChip}>
-              <span style={styles.statLabel}>Formats</span>
-              <span style={{ ...styles.statValue, color: "#f97316" }}>4</span>
+              <span style={styles.statLabel}>{pageData.formatsLabel}</span>
+              <span style={{ ...styles.statValue, color: "#f97316" }}>
+                {pageData.formatsValue}
+              </span>
             </div>
           </div>
         </section>
 
-        {/* Layout */}
         <section style={styles.layout}>
-          {/* LEFT COLUMN */}
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            {/* Image source */}
             <div style={styles.card}>
-              <h2 style={styles.cardTitle}>1. Choose your image</h2>
+              <h2 style={styles.cardTitle}>{pageData.imageSectionTitle}</h2>
 
               <button
                 type="button"
@@ -638,14 +648,12 @@ canvas: {
                   </div>
                   <div style={styles.uploadTitle}>
                     {isProcessing
-                      ? "Processing image..."
+                      ? pageData.processingText
                       : isDragOver
-                      ? "Drop image here"
-                      : "Click to upload or drop an image"}
+                      ? pageData.dropText
+                      : pageData.uploadTitle}
                   </div>
-                  <div style={styles.uploadSub}>
-                    PNG / JPG • up to 10MB • best at 1280×720+
-                  </div>
+                  <div style={styles.uploadSub}>{pageData.uploadSubtitle}</div>
                 </div>
               </button>
 
@@ -667,12 +675,12 @@ canvas: {
                         animation: "spin 1s linear infinite",
                       }}
                     />
-                    Generating…
+                    {pageData.generatingButtonText}
                   </>
                 ) : (
                   <>
-                     AI Generate
-                    {!isSmall && " (3 credits)"}
+                    {pageData.aiGenerateButtonText}
+                    {!isSmall && ` (${pageData.aiGenerateCostText})`}
                   </>
                 )}
               </button>
@@ -688,12 +696,12 @@ canvas: {
                     color: "#b91c1c",
                   }}
                 >
-                  Not enough credits.{" "}
+                  {pageData.insufficientCreditsText}{" "}
                   <a
-                    href="/pricing"
+                    href={pageData.upgradeLinkHref}
                     style={{ color: "#2563eb", textDecoration: "underline" }}
                   >
-                    Upgrade your plan
+                    {pageData.upgradeLinkText}
                   </a>
                 </div>
               )}
@@ -707,17 +715,16 @@ canvas: {
               />
             </div>
 
-            {/* Text & style */}
             <div style={styles.card}>
-              <h2 style={styles.cardTitle}>2. Add your text</h2>
+              <h2 style={styles.cardTitle}>{pageData.textSectionTitle}</h2>
 
               <div style={{ marginBottom: 12 }}>
-                <label style={styles.label}>Headline text</label>
+                <label style={styles.label}>{pageData.headlineLabel}</label>
                 <input
                   type="text"
                   value={thumbnailText}
                   onChange={(e) => setThumbnailText(e.target.value)}
-                  placeholder="Write a bold, clickable title…"
+                  placeholder={pageData.headlinePlaceholder}
                   style={styles.textInput}
                   onFocus={(e) => {
                     e.target.style.borderColor = "#6366f1";
@@ -733,7 +740,7 @@ canvas: {
 
               <div style={{ ...styles.row, marginBottom: 12 }}>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <label style={styles.label}>Text color</label>
+                  <label style={styles.label}>{pageData.textColorLabel}</label>
                   <input
                     type="color"
                     value={textColor}
@@ -742,7 +749,7 @@ canvas: {
                   />
                 </div>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <label style={styles.label}>Background pill</label>
+                  <label style={styles.label}>{pageData.backgroundPillLabel}</label>
                   <input
                     type="color"
                     value={bgColor}
@@ -753,7 +760,9 @@ canvas: {
               </div>
 
               <div style={{ marginBottom: 12 }}>
-                <label style={styles.label}>Font size: {fontSize}px</label>
+                <label style={styles.label}>
+                  {pageData.fontSizeLabel}: {fontSize}px
+                </label>
                 <input
                   type="range"
                   min="18"
@@ -765,7 +774,9 @@ canvas: {
               </div>
 
               <div style={{ marginBottom: 12 }}>
-                <label style={styles.label}>Shadow: {shadowIntensity}%</label>
+                <label style={styles.label}>
+                  {pageData.shadowLabel}: {shadowIntensity}%
+                </label>
                 <input
                   type="range"
                   min="0"
@@ -777,9 +788,7 @@ canvas: {
               </div>
 
               <div>
-                <label style={styles.label}>
-                  Quick position (drag to fine‑tune)
-                </label>
+                <label style={styles.label}>{pageData.quickPositionLabel}</label>
                 <div style={styles.row}>
                   {textPresets.map((p) => (
                     <button
@@ -788,8 +797,7 @@ canvas: {
                       onClick={() => {
                         setTextAnchor(p.value);
                         if (p.value === "top") setTextPosition({ x: 50, y: 20 });
-                        else if (p.value === "center")
-                          setTextPosition({ x: 50, y: 50 });
+                        else if (p.value === "center") setTextPosition({ x: 50, y: 50 });
                         else setTextPosition({ x: 50, y: 80 });
                       }}
                       style={{
@@ -811,7 +819,6 @@ canvas: {
             </div>
           </div>
 
-          {/* RIGHT COLUMN – PREVIEW */}
           <div style={styles.previewCard}>
             <div style={styles.previewHeader}>
               <div>
@@ -823,7 +830,7 @@ canvas: {
                     color: "var(--text-main)",
                   }}
                 >
-                  3. Preview & export
+                  {pageData.previewSectionTitle}
                 </h2>
                 <p
                   style={{
@@ -833,9 +840,10 @@ canvas: {
                     color: "var(--text-muted)",
                   }}
                 >
-                  Drag the text to position it exactly where you want it.
+                  {pageData.previewSubtitle}
                 </p>
               </div>
+
               {uploadedImage && (
                 <button
                   type="button"
@@ -843,7 +851,9 @@ canvas: {
                   disabled={isProcessing}
                   style={styles.downloadBtn}
                 >
-                  {isProcessing ? "Processing…" : "Download HD"}
+                  {isProcessing
+                    ? pageData.processingDownloadText
+                    : pageData.downloadButtonText}
                 </button>
               )}
             </div>
@@ -891,21 +901,21 @@ canvas: {
                   >
                     <div style={{ fontSize: 34, opacity: 0.4 }}>🖼️</div>
                     <div style={{ fontSize: 13, fontWeight: 600 }}>
-                      Your preview will appear here
+                      {pageData.emptyPreviewTitle}
                     </div>
                     <div style={{ fontSize: 11 }}>
-                      Upload an image or use AI to get started
+                      {pageData.emptyPreviewSubtitle}
                     </div>
                   </div>
                 )}
               </div>
             </div>
 
-            {/* Aspect Ratios */}
             <div>
               <label style={{ ...styles.label, marginTop: 10 }}>
-                Aspect ratio
+                {pageData.aspectRatioLabel}
               </label>
+
               <div style={styles.aspectRow}>
                 {aspectRatios.map((r) => (
                   <button
@@ -915,16 +925,27 @@ canvas: {
                     style={{
                       ...styles.aspectBtn,
                       borderColor:
-                        selectedRatio === r.name ? "#6366f1" : "var(--border-color)",
+                        selectedRatio === r.name
+                          ? "#6366f1"
+                          : isDark
+                          ? "#374151"
+                          : "#e5e7eb",
                       background:
-                        selectedRatio === r.name ? "#eef2ff" : "var(--surface-bg)",
+                        selectedRatio === r.name
+                          ? isDark
+                            ? "#312e81"
+                            : "#eef2ff"
+                          : isDark
+                          ? "#1f2937"
+                          : "#ffffff",
+                      color: isDark ? "#f3f4f6" : "#111827",
                     }}
                   >
                     <span>{r.name}</span>
                     <span
                       style={{
                         fontSize: 10,
-                        color: "var(--text-muted)",
+                        color: isDark ? "#9ca3af" : "#6b7280",
                       }}
                     >
                       {r.label}
@@ -937,7 +958,6 @@ canvas: {
         </section>
       </div>
 
-      {/* Small CSS for loader spin */}
       <style jsx>{`
         @keyframes spin {
           0% {

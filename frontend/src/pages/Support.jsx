@@ -3,159 +3,9 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import "../styles/Support.css";
 
-const categories = [
-  {
-    title: "Payment not going through",
-    answer: "Manage your payments, subscriptions, and invoices if payment fails.",
-  },
-  {
-    title: "Account login or password reset",
-    answer: "Resolve login issues, reset your password, or update profile settings.",
-  },
-  {
-    title: "Tips to improve AI results",
-    answer: "Follow best practices to enhance the AI-generated content quality.",
-  },
-  {
-    title: "Contact support",
-    answer: "If you can’t find your answer, reach out directly to our support team.",
-  },
-  {
-    title: "Tool not generating captions",
-    answer: "please Re-Login And check Again",
-  },
-  {
-    title: "Reset Account",
-    answer: "Enter your registered email address and we’ll send you instructions to reset your account.",
-  },
-  {
-    title: "Payment not going through",
-    answer:
-      "Check your card details or try a different payment method. Make sure your card supports online transactions.",
-  },
-  {
-    title: "How can I update my payment method?",
-    answer:
-      "You can update or add a new payment method from your account’s billing section.",
-  },
-  {
-    title: "Can I get a refund for my subscription?",
-    answer:
-      "Refunds are available only under specific conditions as per our refund policy.",
-  },
-  {
-    title: "Do you offer student or creator discounts?",
-    answer:
-      "Yes, we offer occasional discount codes for creators and students. Stay tuned to our official updates.",
-  },
-  {
-    title: "How can I download my payment invoice?",
-    answer:
-      "Go to your Billing History and click ‘Download Invoice’ next to the relevant payment.",
-  },
-  {
-    title: "I forgot my password",
-    answer:
-      "Use the ‘Forgot Password’ link on the login page to reset your password safely.",
-  },
-  {
-    title: "How do I change my email or username?",
-    answer:
-      "You can change your email or username under Account Settings > Profile.",
-  },
-  {
-    title: "Why am I not receiving the verification email?",
-    answer:
-      "Please check your spam or promotions folder. If it’s not there, try resending the verification email.",
-  },
-  {
-    title: "How do I delete my account?",
-    answer:
-      "You can permanently delete your account from the Privacy & Security section in settings.",
-  },
-  {
-    title: "My account was suspended what should I do?",
-    answer:
-      "Contact our support team to understand the reason and request a review.",
-  },
-  {
-    title: "How do I generate my first script?",
-    answer:
-      "Go to the Script Generator, enter your topic and style, then click ‘Generate’. Your AI script will appear instantly.",
-  },
-  {
-    title: "Why is my AI output not accurate?",
-    answer:
-      "Try being more specific with your prompt. The more details you give, the better the results.",
-  },
-  {
-    title: "How can I edit or re-generate results?",
-    answer:
-      "You can re-run the generation or modify the text manually from the results page.",
-  },
-  {
-    title: "How can I use this tool for Instagram content?",
-    answer:
-      "Choose ‘Instagram’ in the platform option to get optimized caption and script suggestions.",
-  },
-  {
-    title: "Can I use this tool on mobile devices?",
-    answer:
-      "Yes, our platform is fully responsive and works seamlessly on smartphones and tablets.",
-  },
-  {
-    title: "Website isn’t loading properly",
-    answer:
-      "Try refreshing the page, clearing your cache, or using a different browser.",
-  },
-  {
-    title: "AI generation stopped midway",
-    answer:
-      "This may occur due to a temporary network glitch. Please try again after a few seconds.",
-  },
-  {
-    title: "I’m getting an authentication error",
-    answer: "Log out and sign in again to refresh your session token.",
-  },
-  {
-    title: "Output page is blank",
-    answer:
-      "Make sure your internet connection is stable and re-run the tool.",
-  },
-  {
-    title: "My data disappeared",
-    answer:
-      "Check your saved drafts section or contact support for recovery assistance.",
-  },
-  {
-    title: "How can I contact customer support?",
-    answer:
-      "You can reach us through the Contact form or via support@aicreatortool.com.",
-  },
-  {
-    title: "How long does it take to get a response?",
-    answer:
-      "We usually respond within 24–48 hours during business days.",
-  },
-  {
-    title: "Can I request a new feature?",
-    answer:
-      "Yes! Use the Feedback form to suggest new features or improvements.",
-  },
-  {
-    title: "Do you offer live chat support?",
-    answer:
-      "Live chat is available for Pro users during working hours.",
-  },
-  {
-    title: "Where can I report bugs or issues?",
-    answer:
-      "Please report any bugs from the Help > Report Issue section.",
-  },
-];
-
 const Support = () => {
-  /* ---------- Form state ---------- */
+  const [supportPageData, setSupportPageData] = useState(null);
+
   const [search, setSearch] = useState("");
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
@@ -165,10 +15,9 @@ const Support = () => {
     email: "",
     category: "",
     message: "",
-    // file: null,
+    file: null,
   });
 
-  /* ---------- Validation state ---------- */
   const [errors, setErrors] = useState({
     name: "",
     email: "",
@@ -177,27 +26,27 @@ const Support = () => {
   });
 
   const [showModal, setShowModal] = useState(false);
-  const [emailError, setEmailError] = useState(""); // kept for the inline email error you already had
+  const [emailError, setEmailError] = useState("");
+  const [submitLoading, setSubmitLoading] = useState(false);
 
-  /* ---------- Click‑outside to close dropdown ---------- */
+  useEffect(() => {
+    fetch("http://localhost:5000/api/support-page")
+      .then((res) => res.json())
+      .then((data) => setSupportPageData(data))
+      .catch((err) => console.log("Fetch error:", err));
+  }, []);
+
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
         setDropdownOpen(false);
       }
     };
+
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  /* ---------- Filtered FAQ list ---------- */
-  const filteredCategories = categories.filter(
-    (cat) =>
-      cat.title.toLowerCase().includes(search.toLowerCase()) ||
-      cat.answer.toLowerCase().includes(search.toLowerCase())
-  );
-
-  /* ---------- Helper validation functions ---------- */
   const validateName = (value) => {
     let err = "";
     if (/\d/.test(value)) err = "Name cannot contain numbers";
@@ -207,7 +56,8 @@ const Support = () => {
   };
 
   const validateEmail = (value) => {
-    const strictEmailRegex = /^[a-zA-Z0-9._%+-]{1,50}@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+    const strictEmailRegex =
+      /^[a-zA-Z0-9._%+-]{1,50}@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
     if (!strictEmailRegex.test(value)) return "Invalid email format";
     return "";
   };
@@ -222,14 +72,13 @@ const Support = () => {
     return "";
   };
 
-  /* ---------- Input change handlers ---------- */
   const handleChange = (e) => {
     const { name, value, files } = e.target;
 
     if (name === "email") {
       setFormData({ ...formData, email: value });
       const emailErr = validateEmail(value);
-      setEmailError(emailErr); // keep the inline email error you already used
+      setEmailError(emailErr);
       setErrors((prev) => ({ ...prev, email: emailErr }));
     } else if (name === "file") {
       setFormData({ ...formData, file: files[0] || null });
@@ -242,7 +91,6 @@ const Support = () => {
       const msgErr = validateMessage(value);
       setErrors((prev) => ({ ...prev, message: msgErr }));
     } else {
-      // fallback for any other fields (not used here)
       setFormData({ ...formData, [name]: value });
     }
   };
@@ -253,7 +101,6 @@ const Support = () => {
     if (fileInput) fileInput.value = "";
   };
 
-  /* ---------- Blur handlers (to show errors when user leaves a field empty) ---------- */
   const handleNameBlur = () => {
     const err = validateName(formData.name);
     setErrors((prev) => ({ ...prev, name: err }));
@@ -275,53 +122,63 @@ const Support = () => {
     setErrors((prev) => ({ ...prev, message: err }));
   };
 
-  /* ---------- Form submit ---------- */
-const handleSubmit = (e) => {
-  e.preventDefault();
+  const convertFileToBase64 = (file) => {
+    return new Promise((resolve, reject) => {
+      if (!file) return resolve(null);
 
-  // Run all validations
-  const nameErr = validateName(formData.name);
-  const emailErr = validateEmail(formData.email);
-  const catErr = validateCategory(formData.category);
-  const msgErr = validateMessage(formData.message);
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  };
 
-  setErrors({
-    name: nameErr,
-    email: emailErr,
-    category: catErr,
-    message: msgErr,
-  });
+  const handleSubmit = async (e) => {
+    e.preventDefault();
 
-  // If any error exists, stop submission
-  if (nameErr || emailErr || catErr || msgErr) return;
+    const nameErr = validateName(formData.name);
+    const emailErr = validateEmail(formData.email);
+    const catErr = validateCategory(formData.category);
+    const msgErr = validateMessage(formData.message);
 
-  // ----- All good → submit -----
-  const existingData =
-    JSON.parse(localStorage.getItem("supportFormSubmissions")) || [];
+    setErrors({
+      name: nameErr,
+      email: emailErr,
+      category: catErr,
+      message: msgErr,
+    });
 
-  // ✅ If file exists, convert to Base64 first
-  if (formData.file) {
-    const reader = new FileReader();
-    
-    reader.onload = (event) => {
-      const newEntry = {
-        name: formData.name,
-        email: formData.email,
-        category: formData.category,
-        message: formData.message,
-        filePath: formData.file.name,        // "screenshot.png"
-        fileDataURL: event.target.result,    // "data:image/png;base64,iVBORw0KG..." ✅
-        submittedAt: new Date().toISOString(),
-      };
+    if (nameErr || emailErr || catErr || msgErr) return;
 
-      localStorage.setItem(
-        "supportFormSubmissions",
-        JSON.stringify([...existingData, newEntry])
-      );
+    try {
+      setSubmitLoading(true);
+
+      const fileDataURL = await convertFileToBase64(formData.file);
+
+      const response = await fetch("http://localhost:5000/api/support-requests", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          category: formData.category,
+          message: formData.message,
+          fileName: formData.file ? formData.file.name : null,
+          fileDataURL: fileDataURL,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        console.log(data);
+        return;
+      }
 
       setShowModal(true);
-      
-      // reset form
+
       setFormData({
         name: "",
         email: "",
@@ -329,64 +186,35 @@ const handleSubmit = (e) => {
         message: "",
         file: null,
       });
-      
-      // clear validation messages
+
       setErrors({ name: "", email: "", category: "", message: "" });
       setEmailError("");
 
+      const fileInput = document.getElementById("file-upload");
+      if (fileInput) fileInput.value = "";
+
       setTimeout(() => setShowModal(false), 2000);
-    };
-    
-    reader.readAsDataURL(formData.file); // Convert to Base64
-  } else {
-    // No file - submit normally
-    const newEntry = {
-      name: formData.name,
-      email: formData.email,
-      category: formData.category,
-      message: formData.message,
-      filePath: null,
-      fileDataURL: null,
-      submittedAt: new Date().toISOString(),
-    };
+    } catch (error) {
+      console.log("Submit error:", error);
+    } finally {
+      setSubmitLoading(false);
+    }
+  };
 
-    localStorage.setItem(
-      "supportFormSubmissions",
-      JSON.stringify([...existingData, newEntry])
-    );
-
-    setShowModal(true);
-    
-    // reset form
-    setFormData({
-      name: "",
-      email: "",
-      category: "",
-      message: "",
-      file: null,
-    });
-    
-    // clear validation messages
-    setErrors({ name: "", email: "", category: "", message: "" });
-    setEmailError("");
-
-    setTimeout(() => setShowModal(false), 2000);
+  if (!supportPageData) {
+    return <div>Loading...</div>;
   }
-};
-  /* ---------- Issue categories for the dropdown ---------- */
-  const issueCategories = [
-    "Using AI Tools",
-    "Technical Support",
-    "Billing & Payments",
-    "Account Help",
-    "Other",
-  ];
+
+  const filteredCategories = supportPageData.faqs.filter(
+    (cat) =>
+      cat.title.toLowerCase().includes(search.toLowerCase()) ||
+      cat.answer.toLowerCase().includes(search.toLowerCase())
+  );
 
   return (
     <div className="support-page">
       <Header />
 
-      {/* Success Modal */}
       {showModal && (
         <div
           style={{
@@ -414,39 +242,36 @@ const handleSubmit = (e) => {
             }}
           >
             <h3 style={{ marginBottom: "10px", color: "#16a34a" }}>
-              ✅ Success
+              {supportPageData.successTitle}
             </h3>
             <p style={{ fontSize: "15px", lineHeight: "1.5" }}>
-              Form submitted successfully. <br />
-              Our team will get in touch with you as soon as possible.
+              {supportPageData.successMessage}
             </p>
           </div>
         </div>
       )}
 
-      {/* Hero Section */}
       <section className="support-hero">
-        <h1>How can we help you?</h1>
-        <p>Find answers, troubleshoot issues, or contact our support team.</p>
+        <h1>{supportPageData.heroTitle}</h1>
+        <p>{supportPageData.heroDescription}</p>
+
         <input
           type="text"
           className="support-search"
-          placeholder="Search for topics like billing, errors, or AI output"
+          placeholder={supportPageData.searchPlaceholder}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
+
         <div className="common-searches">
-          <span onClick={() => setSearch("Payment not going through")}>
-            Payment not going through
-          </span>
-          <span onClick={() => setSearch("Tool not generating captions")}>
-            Tool not generating captions
-          </span>
-          <span onClick={() => setSearch("Reset account")}>Reset account</span>
+          {supportPageData.commonSearches.map((item, index) => (
+            <span key={index} onClick={() => setSearch(item)}>
+              {item}
+            </span>
+          ))}
         </div>
       </section>
 
-      {/* Questions Section */}
       <section className="support-questions-section">
         <ul className="support-question-list">
           {filteredCategories.map((cat, index) => (
@@ -458,17 +283,15 @@ const handleSubmit = (e) => {
         </ul>
       </section>
 
-      {/* Contact Form Section */}
       <section className="support-contact-section">
-        <h2>Didn't find what you're looking for?</h2>
-        <p>Our team is here to help. Fill out the form or start a live chat.</p>
+        <h2>{supportPageData.contactHeading}</h2>
+        <p>{supportPageData.contactDescription}</p>
 
         <form className="support-form" onSubmit={handleSubmit}>
-          {/* Name */}
           <input
             type="text"
             name="name"
-            placeholder="Your Name"
+            placeholder={supportPageData.namePlaceholder}
             value={formData.name}
             onChange={handleChange}
             onBlur={handleNameBlur}
@@ -479,11 +302,10 @@ const handleSubmit = (e) => {
             </p>
           )}
 
-          {/* Email */}
           <input
             type="email"
             name="email"
-            placeholder="Email Address"
+            placeholder={supportPageData.emailPlaceholder}
             value={formData.email}
             onChange={handleChange}
             onBlur={handleEmailBlur}
@@ -502,25 +324,24 @@ const handleSubmit = (e) => {
             </p>
           )}
 
-          {/* Category Dropdown */}
           <div className="custom-dropdown" ref={dropdownRef}>
             <div
               className="dropdown-selected"
               onClick={() => setDropdownOpen(!dropdownOpen)}
               onBlur={handleCategoryBlur}
             >
-              {formData.category || "Select Issue Category"}
+              {formData.category || supportPageData.categoryPlaceholder}
               <span className="arrow">▼</span>
             </div>
+
             {dropdownOpen && (
               <ul className="dropdown-options">
-                {issueCategories.map((cat, i) => (
+                {supportPageData.issueCategories.map((cat, i) => (
                   <li
                     key={i}
                     onClick={() => {
                       setFormData({ ...formData, category: cat });
                       setDropdownOpen(false);
-                      // clear error as soon as a choice is made
                       setErrors((prev) => ({ ...prev, category: "" }));
                     }}
                   >
@@ -536,10 +357,9 @@ const handleSubmit = (e) => {
             </p>
           )}
 
-          {/* Message */}
           <textarea
             name="message"
-            placeholder="Describe your issue..."
+            placeholder={supportPageData.messagePlaceholder}
             rows="5"
             value={formData.message}
             onChange={handleChange}
@@ -551,15 +371,16 @@ const handleSubmit = (e) => {
             </p>
           )}
 
-          {/* File Upload */}
           <div className="custom-file-input">
-            <h4 className="FileName">You Want to Attach a file?</h4>
+            <h4 className="FileName">{supportPageData.fileUploadLabel}</h4>
+
             <label
               htmlFor={!formData.file ? "file-upload" : undefined}
               className={formData.file ? "file-selected" : ""}
             >
-              {formData.file ? formData.file.name : "Choose File"}
+              {formData.file ? formData.file.name : supportPageData.chooseFileText}
             </label>
+
             <input
               type="file"
               id="file-upload"
@@ -567,6 +388,7 @@ const handleSubmit = (e) => {
               accept="image/*"
               onChange={handleChange}
             />
+
             {formData.file && (
               <button
                 type="button"
@@ -578,11 +400,13 @@ const handleSubmit = (e) => {
             )}
           </div>
 
-          <button type="submit" className="btn-primary">
-            Submit
+          <button type="submit" className="btn-primary" disabled={submitLoading}>
+            {submitLoading
+              ? supportPageData.submittingButtonText
+              : supportPageData.submitButtonText}
           </button>
 
-          <p className="response-note">We'll reply within 24 hours.</p>
+          <p className="response-note">{supportPageData.responseNote}</p>
         </form>
       </section>
 

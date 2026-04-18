@@ -1,109 +1,119 @@
-import React, { useEffect } from "react";
-import { FileText, Flame, Palette, TrendingUp, Lightbulb, Rocket } from "lucide-react";
-import Header from '../components/Header';
-import Footer from '../components/Footer';
-import '../styles/Features.css'
+import React, { useEffect, useState } from "react";
+import {
+  FileText,
+  Flame,
+  Palette,
+  TrendingUp,
+  Lightbulb,
+  Rocket,
+} from "lucide-react";
+import Header from "../components/Header";
+import Footer from "../components/Footer";
+import "../styles/Features.css";
 import { useNavigate } from "react-router-dom";
 
-const features = [
-  {
-    title: "AI Script Generator",
-    desc: "Generate high-converting scripts for Reels, YouTube, or Shorts instantly using AI.",
-    icon: <FileText size={28} />,
-    premium: false
-  },
-  {
-    title: "Caption & Hashtag Wizard",
-    desc: "Craft perfect captions and trending hashtags that boost engagement effortlessly.",
-    icon: <Flame size={28} />,
-    premium: false
-  },
-  {
-    title: "Thumbnail Editor",
-    desc: "Design professional thumbnails with smart AI layouts and color optimization.",
-    icon: <Palette size={28} />,
-    premium: true
-  },
-  {
-    title: "Trend Analyzer",
-    desc: "Stay ahead of the curve by tracking what’s trending across social media platforms.",
-    icon: <TrendingUp size={28} />,
-    premium: true
-  },
-  {
-    title: "Content Insights",
-    desc: "Get real-time analytics and actionable tips to maximize reach and growth.",
-    icon: <Lightbulb size={28} />,
-    premium: true
-  },
-  {
-    title: "Creator Growth Tools",
-    desc: "Access all-in-one utilities built to simplify the creator journey and amplify success.",
-    icon: <Rocket size={28} />,
-    premium: false
-  }
-];
-
 const Features = () => {
+  const [featurePageData, setFeaturePageData] = useState(null);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    fetch("http://localhost:5000/api/features-page")
+      .then((res) => res.json())
+      .then((data) => setFeaturePageData(data))
+      .catch((err) => console.log("Fetch error:", err));
+  }, []);
+
   useEffect(() => {
     const revealElements = document.querySelectorAll(".ai-ft-reveal");
+
     const revealOnScroll = () => {
       revealElements.forEach((el) => {
         const top = el.getBoundingClientRect().top;
-        if (top < window.innerHeight - 100) el.classList.add("active");
+        if (top < window.innerHeight - 100) {
+          el.classList.add("active");
+        }
       });
     };
+
     window.addEventListener("scroll", revealOnScroll);
     revealOnScroll();
+
     return () => window.removeEventListener("scroll", revealOnScroll);
-  }, []);
+  }, [featurePageData]);
 
-  const navigate = useNavigate();
+  if (!featurePageData) {
+    return <div>Loading...</div>;
+  }
 
-  const handleClick = () => {
-    navigate("/auth");
+  const iconMap = {
+    FileText: <FileText size={28} />,
+    Flame: <Flame size={28} />,
+    Palette: <Palette size={28} />,
+    TrendingUp: <TrendingUp size={28} />,
+    Lightbulb: <Lightbulb size={28} />,
+    Rocket: <Rocket size={28} />,
   };
 
+  const handleClick = () => {
+    navigate(featurePageData.ctaButtonRoute);
+  };
 
   return (
-
     <section id="ai-ft-container">
       <Header />
+
       {/* Hero Section */}
       <div className="ai-ft-hero ai-ft-reveal">
         <h1>
-          Empowering <span>Creators</span> with <span>AI Innovation</span>
+          {featurePageData.heroTitlePart1}{" "}
+          <span>{featurePageData.heroTitleHighlight1}</span>{" "}
+          {featurePageData.heroTitlePart2}{" "}
+          <span>{featurePageData.heroTitleHighlight2}</span>
         </h1>
         <p>
-          The <strong>AI Creator Tool</strong> gives influencers and marketers the power to create, analyze, and grow faster than ever before.
+          {featurePageData.heroDescription}
         </p>
       </div>
 
       {/* Feature Grid */}
       <div className="ai-ft-grid">
-        {features.map((f, idx) => (
+        {featurePageData.features.map((f, idx) => (
           <div
             className={`ai-ft-card ai-ft-reveal ${f.premium ? "ai-ft-premium" : ""}`}
             key={idx}
           >
-            {f.premium && <span className="ai-ft-badge">Premium</span>}
-            <div className="ai-ft-icon">{f.icon}</div>
+            {f.premium && (
+              <span className="ai-ft-badge">
+                {featurePageData.premiumBadgeText}
+              </span>
+            )}
+
+            <div className="ai-ft-icon">{iconMap[f.icon]}</div>
+
             <h3>{f.title}</h3>
             <p>{f.desc}</p>
-            {f.premium && <button className="ai-ft-btn-small" onClick={() => navigate("/pricing")}>Unlock Now</button>}
+
+            {f.premium && (
+              <button
+                className="ai-ft-btn-small"
+                onClick={() => navigate(featurePageData.premiumButtonRoute)}
+              >
+                {featurePageData.premiumButtonText}
+              </button>
+            )}
           </div>
         ))}
       </div>
 
       {/* CTA Section */}
       <div className="ai-ft-cta ai-ft-reveal">
-        <h2>Ready to Create Smarter?</h2>
-        <p>Start your free trial today and experience the future of content creation.</p>
-        <button className="ai-ft-btn" onClick={handleClick}>Get Started</button>
+        <h2>{featurePageData.ctaTitle}</h2>
+        <p>{featurePageData.ctaDescription}</p>
+        <button className="ai-ft-btn" onClick={handleClick}>
+          {featurePageData.ctaButtonText}
+        </button>
       </div>
 
-      {/* Footer */}
-     
       <Footer />
     </section>
   );

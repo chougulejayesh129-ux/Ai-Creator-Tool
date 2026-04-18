@@ -1,38 +1,85 @@
-import React from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
-import Header from '../components/Header';
-import '../styles/Payment.css';
+import React, { useEffect, useState } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import Header from "../components/Header";
+import "../styles/Payment.css";
 
 const Payment = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const plan = searchParams.get('plan') || 'pro';
+  const selectedPlanKey = searchParams.get("plan") || "pro";
 
-  // Plan configuration
-  const planDetails = {
-    pro: {
-      name: 'Pro Plan',
-      price: 19,
-      features: [
-        'Unlimited credits',
-        'Advanced AI tools',
-        'No watermark exports',
-        'Priority support'
-      ]
-    },
-    business: {
-      name: 'Business Plan',
-      price: 49,
-      features: [
-        'Everything in Pro',
-        'Team collaboration',
-        'Advanced analytics',
-        'Dedicated account manager'
-      ]
-    }
+  const [paymentPageData, setPaymentPageData] = useState(null);
+  const [successMessage, setSuccessMessage] = useState("");
+
+  const [formData, setFormData] = useState({
+    fullName: "",
+    email: "",
+    cardNumber: "",
+    expiry: "",
+    cvv: "",
+  });
+
+  useEffect(() => {
+    fetch("http://localhost:5000/api/payment-page")
+      .then((res) => res.json())
+      .then((data) => setPaymentPageData(data))
+      .catch((err) => console.log("Fetch error:", err));
+  }, []);
+
+  if (!paymentPageData) {
+    return <div>Loading...</div>;
+  }
+
+  const currentPlan =
+    paymentPageData.plans.find((plan) => plan.key === selectedPlanKey) ||
+    paymentPageData.plans[0];
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
   };
 
-  const currentPlan = planDetails[plan];
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    try {
+      const response = await fetch("http://localhost:5000/api/payment-orders", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          fullName: formData.fullName,
+          email: formData.email,
+          cardNumber: formData.cardNumber,
+          expiry: formData.expiry,
+          cvv: formData.cvv,
+          planKey: currentPlan.key,
+          planName: currentPlan.name,
+          amount: currentPlan.price,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        setSuccessMessage("Payment order saved successfully!");
+        setFormData({
+          fullName: "",
+          email: "",
+          cardNumber: "",
+          expiry: "",
+          cvv: "",
+        });
+      } else {
+        console.log(data);
+      }
+    } catch (error) {
+      console.log("Submit error:", error);
+    }
+  };
 
   return (
     <div className="payment-page">
@@ -41,19 +88,18 @@ const Payment = () => {
       {/* Back Button */}
       <button
         className="back-arrow"
-        onClick={() => navigate('/pricing')}
+        onClick={() => navigate(paymentPageData.backButtonRoute)}
       >
         ←
       </button>
 
       <section className="payment-wrapper">
         <div className="payment-card">
-
           {/* LEFT */}
           <div className="payment-left">
             <h2>{currentPlan.name}</h2>
             <p className="amount">
-              ${currentPlan.price} <span>/ month</span>
+              ${currentPlan.price} <span>{paymentPageData.periodText}</span>
             </p>
 
             <ul>
@@ -63,56 +109,89 @@ const Payment = () => {
             </ul>
 
             <div className="guarantee">
-              ✔ 14-day money back guarantee
+              {paymentPageData.guaranteeText}
             </div>
           </div>
 
           {/* RIGHT */}
           <div className="payment-right">
-            <h3>Card Details</h3>
+            <h3>{paymentPageData.cardDetailsHeading}</h3>
 
-            <form>
+            <form onSubmit={handleSubmit}>
               <div className="field">
-                <label>Full Name</label>
-                <input type="text" required />
+                <label>{paymentPageData.fullNameLabel}</label>
+                <input
+                  type="text"
+                  name="fullName"
+                  value={formData.fullName}
+                  onChange={handleChange}
+                  required
+                />
               </div>
 
               <div className="field">
-                <label>Email</label>
-                <input type="email" required />
+                <label>{paymentPageData.emailLabel}</label>
+                <input
+                  type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  required
+                />
               </div>
 
               <div className="field">
-                <label>Card Number</label>
-                <input type="text" required />
+                <label>{paymentPageData.cardNumberLabel}</label>
+                <input
+                  type="text"
+                  name="cardNumber"
+                  value={formData.cardNumber}
+                  onChange={handleChange}
+                  required
+                />
               </div>
 
               <div className="field-row">
                 <div className="field">
-                  <label>Expiry</label>
-                  <input type="text" required />
+                  <label>{paymentPageData.expiryLabel}</label>
+                  <input
+                    type="text"
+                    name="expiry"
+                    value={formData.expiry}
+                    onChange={handleChange}
+                    required
+                  />
                 </div>
 
                 <div className="field">
-                  <label>CVV</label>
-                  <input type="password" required />
+                  <label>{paymentPageData.cvvLabel}</label>
+                  <input
+                    type="password"
+                    name="cvv"
+                    value={formData.cvv}
+                    onChange={handleChange}
+                    required
+                  />
                 </div>
               </div>
 
-              <button className="pay-btn">
-                Pay ${currentPlan.price} & Upgrade
+              <button type="submit" className="pay-btn">
+                Pay ${currentPlan.price} {paymentPageData.payButtonSuffix}
               </button>
 
               <p className="secure-note">
-                🔒 Secure payment powered by SSL encryption
+                {paymentPageData.secureNote}
               </p>
+
+              {successMessage && (
+                <p style={{ color: "green", marginTop: "10px" }}>
+                  {successMessage}
+                </p>
+              )}
             </form>
           </div>
-
         </div>
       </section>
-
-    
     </div>
   );
 };

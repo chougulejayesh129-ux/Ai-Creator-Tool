@@ -10,8 +10,6 @@ import {
   Zap,
   Battery,
   Crown,
-  Check,
-  Hourglass
 } from "lucide-react";
 
 const Dashboard = () => {
@@ -76,21 +74,21 @@ const Dashboard = () => {
   const recentActivity = [
     {
       type: 'script',
-      title: 'How to Grow on Instagram 2024',
+      title: 'How to Grow on Instagram 2026',
       createdAt: '2 hours ago',
-      status: 'completed'
+      // status: 'completed'
     },
     {
       type: 'caption',
       title: 'Motivation Monday Post',
       createdAt: '5 hours ago',
-      status: 'completed'
+      // status: 'completed'
     },
     {
       type: 'thumbnail',
       title: 'Tech Review Thumbnail',
       createdAt: '1 day ago',
-      status: 'in-progress'
+      // status: 'in-progress'
     }
   ];
 
@@ -321,7 +319,7 @@ const Dashboard = () => {
                   </div>
                   <div className={`activity-status ${item.status}`}>
                     {/* {item.status === 'completed' ? '✓' : '⏳'} */}
-                    {item.status === 'completed' ? <Check size={18}/> : <Hourglass size={18}/>}
+                    {/* {item.status === 'completed' ? <Check size={18}/> : <Hourglass size={18}/>} */}
                   </div>
                 </div>
               ))

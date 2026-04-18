@@ -1,14 +1,21 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import "../styles/Header.css";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [headerData, setHeaderData] = useState(null);
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
-  // 🔥 initials logic
+  useEffect(() => {
+    fetch("http://localhost:5000/api/header")
+      .then((res) => res.json())
+      .then((data) => setHeaderData(data))
+      .catch((err) => console.log("Fetch error:", err));
+  }, []);
+
   const getInitials = (name) => {
     if (!name) return "";
     const parts = name.trim().split(" ");
@@ -26,33 +33,36 @@ const Header = () => {
     navigate("/", { replace: true });
   };
 
+  if (!headerData) {
+    return <div>Loading...</div>;
+  }
+
   return (
     <header className="header">
       <div className="header-content">
-
-        {/* ===== LOGO ===== */}
+        {/* LOGO */}
         <NavLink to="/" className="logo">
-          <span>Creator Tools</span>
+          <span>{headerData.logoText}</span>
         </NavLink>
 
-        {/* ===== DESKTOP NAV LINKS ===== */}
+        {/* DESKTOP NAV LINKS */}
         <nav className="nav desktop-nav">
-          <NavLink to="/" className="nav-link">Home</NavLink>
-          <NavLink to="/features" className="nav-link">Features</NavLink>
-          <NavLink to="/pricing" className="nav-link">Pricing</NavLink>
-          <NavLink to="/support" className="nav-link">Support</NavLink>
-           <NavLink to="/Dashboard" className="nav-link">Dashboard</NavLink>
+          {headerData.desktopNavLinks.map((link, index) => (
+            <NavLink key={index} to={link.path} className="nav-link">
+              {link.label}
+            </NavLink>
+          ))}
         </nav>
 
-        {/* ===== USER ACTIONS (DESKTOP + MOBILE VISIBLE) ===== */}
+        {/* USER ACTIONS */}
         <div className="user-actions">
           {!user ? (
             <>
-              <NavLink to="/auth" className="nav-link desktop-nav">
-                Sign In
+              <NavLink to={headerData.signInPath} className="nav-link desktop-nav">
+                {headerData.signInText}
               </NavLink>
-              <NavLink to="/auth" className="btn btn-primary desktop-nav">
-                Get Started
+              <NavLink to={headerData.getStartedPath} className="btn btn-primary desktop-nav">
+                {headerData.getStartedText}
               </NavLink>
             </>
           ) : (
@@ -63,51 +73,55 @@ const Header = () => {
 
               <div className="profile-dropdown">
                 <p className="profile-name">{user.name}</p>
-                <button onClick={handleLogout}>Logout</button>
+                <button onClick={handleLogout}>{headerData.logoutText}</button>
               </div>
             </div>
           )}
 
-          {/* ☰ Mobile Menu Toggle */}
+          {/* Mobile Menu Toggle */}
           <button
             className="mobile-menu-btn"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
-            
           </button>
         </div>
       </div>
 
-      {/* ===== MOBILE NAV ===== */}
+      {/* MOBILE NAV */}
       {isMenuOpen && (
         <div className="mobile-nav">
           <nav className="mobile-links">
-
-            <NavLink to="/" className="nav-link" onClick={() => setIsMenuOpen(false)}>
-              Home
-            </NavLink>
-            <NavLink to="/features" className="nav-link" onClick={() => setIsMenuOpen(false)}>
-              Features
-            </NavLink>
-            <NavLink to="/pricing" className="nav-link" onClick={() => setIsMenuOpen(false)}>
-              Pricing
-            </NavLink>
-            <NavLink to="/support" className="nav-link" onClick={() => setIsMenuOpen(false)}>
-              Support
-            </NavLink>
+            {headerData.mobileNavLinks.map((link, index) => (
+              <NavLink
+                key={index}
+                to={link.path}
+                className="nav-link"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                {link.label}
+              </NavLink>
+            ))}
 
             {!user ? (
               <>
-                <NavLink to="/auth" className="nav-link" onClick={() => setIsMenuOpen(false)}>
-                  Sign In
+                <NavLink
+                  to={headerData.signInPath}
+                  className="nav-link"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  {headerData.signInText}
                 </NavLink>
-                <NavLink to="/auth" className="btn btn-primary" onClick={() => setIsMenuOpen(false)}>
-                  Get Started
+                <NavLink
+                  to={headerData.getStartedPath}
+                  className="btn btn-primary"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  {headerData.getStartedText}
                 </NavLink>
               </>
             ) : (
               <button className="mobile-logout" onClick={handleLogout}>
-                Logout
+                {headerData.logoutText}
               </button>
             )}
           </nav>

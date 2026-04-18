@@ -1,21 +1,29 @@
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useEffect } from "react";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
-import { FcApproval } from "react-icons/fc";
 import { FcGoogle } from "react-icons/fc";
-import { Link, useNavigate, Navigate } from "react-router-dom";
+import { Link, useNavigate, Navigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import "../styles/AuthPage.css";
 
 const AuthPage = () => {
-  const { login, signup, loading, user } = useAuth();
+  const {
+    login,
+    signup,
+    loading,
+    user,
+    forgotPassword,
+    resetPasswordWithToken,
+  } = useAuth();
+
   const navigate = useNavigate();
-  // const errorTimerRef = useRef(null);
+  const [searchParams] = useSearchParams();
+  const resetToken = searchParams.get("token");
+
+  const [authPageData, setAuthPageData] = useState(null);
 
   const [isLogin, setIsLogin] = useState(true);
   const [showPassword, setShowPassword] = useState(false);
   const [isForgot, setIsForgot] = useState(false);
-  const [emailVerified, setEmailVerified] = useState(false);
-
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
   const [acceptedTerms, setAcceptedTerms] = useState(false);
@@ -28,7 +36,6 @@ const AuthPage = () => {
   });
 
   const [errors, setErrors] = useState({});
-  // const [submitted, setSubmitted] = useState(false); // informational only now
 
   const initialPasswordRules = {
     length: false,
@@ -39,20 +46,32 @@ const AuthPage = () => {
 
   const [passwordRules, setPasswordRules] = useState(initialPasswordRules);
 
+  useEffect(() => {
+    fetch("http://localhost:5000/api/auth-page")
+      .then((res) => res.json())
+      .then((data) => setAuthPageData(data))
+      .catch((err) => console.log("Fetch error:", err));
+  }, []);
+
   const validate = useCallback(() => {
     let newErrors = {};
 
-    // Required checks
-    if (!isLogin && !formData.name.trim())
+    if (!isLogin && !formData.name.trim()) {
       newErrors.name = "Username is required";
-    if (!formData.email.trim())
-      newErrors.email = "Email is required";
-    if (!formData.password && isLogin)
-      newErrors.password = "Password is required";
-    if (!isLogin && !formData.confirmPassword)
-      newErrors.confirmPassword = "Confirm your password";
+    }
 
-    // Email format
+    if (!formData.email.trim() && !resetToken) {
+      newErrors.email = "Email is required";
+    }
+
+    if (!formData.password && isLogin) {
+      newErrors.password = "Password is required";
+    }
+
+    if (!isLogin && !formData.confirmPassword) {
+      newErrors.confirmPassword = "Confirm your password";
+    }
+
     if (
       formData.email &&
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)
@@ -60,13 +79,11 @@ const AuthPage = () => {
       newErrors.email = "Invalid email format";
     }
 
-    // Max password length
     if (formData.password && formData.password.length > 15) {
       newErrors.password = "Password cannot exceed 15 characters";
     }
 
-    if (!isLogin) {
-      // Signup rules
+    if (!isLogin && !resetToken) {
       if (!passwordRules.length)
         newErrors.password = "Password must be at least 8 characters";
       else if (!passwordRules.uppercase)
@@ -76,36 +93,35 @@ const AuthPage = () => {
       else if (!passwordRules.symbol)
         newErrors.password = "Password must include a special symbol";
 
-      if (formData.password !== formData.confirmPassword)
+      if (formData.password !== formData.confirmPassword) {
         newErrors.confirmPassword = "Passwords do not match";
+      }
 
-      if (formData.name && !/^[A-Za-z ]+$/.test(formData.name))
+      if (formData.name && !/^[A-Za-z ]+$/.test(formData.name)) {
         newErrors.name = "Only alphabets allowed";
+      }
 
-      // Terms & conditions must be accepted for signup
       if (!acceptedTerms) {
         newErrors.terms = "Please accept our terms & conditions.";
       }
-    } else {
-      // Login min length
-      if (formData.password && formData.password.length < 6)
+    } else if (isLogin) {
+      if (formData.password && formData.password.length < 6) {
         newErrors.password = "Minimum 6 characters required";
+      }
     }
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
-  }, [formData, isLogin, passwordRules, acceptedTerms]);
+  }, [formData, isLogin, passwordRules, acceptedTerms, resetToken]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
 
     if (name === "password") {
-      // Agar length 15 se zyada → error dikhao
       if (value.length > 15) {
         setErrors({ password: "Password cannot exceed 15 characters" });
         return;
       }
-      // Jaise hi length 15 ya usse kam ho → error hata do
     }
 
     setFormData({ ...formData, [name]: value });
@@ -121,20 +137,14 @@ const AuthPage = () => {
 
     setErrors((prev) => {
       const updated = { ...prev };
-      // Input type karte hi field ka error clear
       delete updated[name];
-      // General login error bhi clear
       delete updated.general;
       return updated;
     });
   };
 
-  // ===== FORGOT PASSWORD START =====
-
   const handleForgotPassword = () => {
     setIsForgot(true);
-    setEmailVerified(false);
-
     setFormData({
       email: "",
       password: "",
@@ -144,85 +154,53 @@ const AuthPage = () => {
     setPasswordRules(initialPasswordRules);
     setAcceptedTerms(false);
     setErrors({});
+    setSuccessMessage("");
   };
 
-  const handleVerifyEmail = () => {
-    const users = JSON.parse(localStorage.getItem("users")) || [];
-
-    const exist = users.find((u) => u.email === formData.email);
-
-    if (!exist) {
-      setErrors({ email: "Enter your registered email" });
-      return;
+  const handleForgotPasswordSend = async () => {
+    try {
+      const message = await forgotPassword(formData.email);
+      setSuccessMessage(message);
+      setErrors({});
+      setFormData((prev) => ({
+        ...prev,
+        email: "",
+      }));
+      // setTimeout(() => {
+      //       setSuccessMessage("");
+      //       setIsForgot(false);
+      //     }, 2000);
+    } catch (err) {
+      setErrors({ email: err.message });
     }
-
-    setEmailVerified(true);
-    setErrors({});
   };
 
-  const handleSetNewPassword = () => {
-    // ==== SAME RULES AS SIGNUP ====
+  const handleResetPasswordSubmit = async () => {
+    try {
+      const message = await resetPasswordWithToken(
+        resetToken,
+        formData.password,
+        formData.confirmPassword
+      );
 
-    if (formData.password.length < 8) {
-      setErrors({ password: "Minimum 8 characters required" });
-      return;
+      setSuccessMessage(message);
+      setErrors({});
+
+      setTimeout(() => {
+        navigate("/auth");
+        window.location.reload();
+      }, 1500);
+    } catch (err) {
+      if (err.message.toLowerCase().includes("match")) {
+        setErrors({ confirmPassword: err.message });
+      } else {
+        setErrors({ password: err.message });
+      }
     }
-
-    if (!/[A-Z]/.test(formData.password)) {
-      setErrors({ password: "One uppercase required" });
-      return;
-    }
-
-    if (!/\d/.test(formData.password)) {
-      setErrors({ password: "One number required" });
-      return;
-    }
-
-    if (!/[\W_]/.test(formData.password)) {
-      setErrors({ password: "One special symbol required" });
-      return;
-    }
-
-    if (formData.password !== formData.confirmPassword) {
-      setErrors({ confirmPassword: "Passwords do not match" });
-      return;
-    }
-
-    // ==== UPDATE LOCAL STORAGE ====
-
-    let users = JSON.parse(localStorage.getItem("users")) || [];
-
-    users = users.map((u) =>
-      u.email === formData.email
-        ? { ...u, password: formData.password }
-        : u
-    );
-
-    localStorage.setItem("users", JSON.stringify(users));
-
-    setSuccessMessage("Password updated successfully");
-
-    setFormData({
-      email: "",
-      password: "",
-      confirmPassword: "",
-      name: "",
-    });
-    setPasswordRules(initialPasswordRules);
-
-    setTimeout(() => {
-      setIsForgot(false);
-      setIsLogin(true);
-      navigate("/auth");
-      setSuccessMessage("");
-    }, 1000);
   };
-
-  // ===== FORGOT PASSWORD END =====
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    // setSubmitted(true);
     if (!validate()) return;
 
     try {
@@ -237,7 +215,7 @@ const AuthPage = () => {
           formData.name
         );
 
-        setSuccessMessage("Signup successful! Please login.");
+        setSuccessMessage(authPageData.signupSuccessMessage);
 
         setFormData({
           email: "",
@@ -247,8 +225,6 @@ const AuthPage = () => {
         });
         setPasswordRules(initialPasswordRules);
         setAcceptedTerms(false);
-
-        // setSubmitted(false);
         setIsLogin(true);
 
         setTimeout(() => {
@@ -260,149 +236,125 @@ const AuthPage = () => {
     }
   };
 
-  if (user) return <Navigate to="/dashboard" replace />;
+  if (!authPageData) return <div>Loading...</div>;
+  if (user && !resetToken) return <Navigate to="/dashboard" replace />;
 
   return (
     <div className="auth-page">
       <div className="auth-container">
         <h1>
-          {isForgot ? (
-            emailVerified ? (
-              <>
-                Email Verified{" "}
-                <FcApproval
-                  style={{
-                    verticalAlign: "middle",
-                    marginLeft: "2px",
-                    marginBottom: "6px"
-                  }}
-                  size={30}
-                />
-              </>
-            ) : (
-              "Reset Password ?"
-            )
-          ) : isLogin ? (
-            "Login"
-          ) : (
-            "Sign Up"
-          )}
+          {resetToken
+            ? authPageData.forgotPasswordTitle
+            : isForgot
+              ? authPageData.forgotPasswordTitle
+              : isLogin
+                ? authPageData.loginTitle
+                : authPageData.signupTitle}
         </h1>
 
         {successMessage && <div className="success-msg">{successMessage}</div>}
         {errors.general && <div className="error-text">{errors.general}</div>}
 
         <form onSubmit={handleSubmit}>
-          {/* FORGOT PASSWORD FLOW */}
-          {isForgot ? (
+          {resetToken ? (
             <>
-              {!emailVerified && (
-                <div className="form-group">
+              <div className="form-group">
+                <div className="password-input-wrapper">
                   <input
-                    name="email"
-                    placeholder="Enter your registered email"
-                    value={formData.email}
+                    type={showPassword ? "text" : "password"}
+                    name="password"
+                    placeholder={authPageData.newPasswordPlaceholder}
+                    value={formData.password}
                     onChange={handleChange}
                   />
-                  {errors.email && (
-                    <span className="error-text">{errors.email}</span>
-                  )}
                   <button
                     type="button"
-                    className="verify-btn"
-                    onClick={handleVerifyEmail}
+                    className="eye-btn"
+                    onClick={() => setShowPassword(!showPassword)}
                   >
-                    Verify Email
+                    {showPassword ? <FaEyeSlash /> : <FaEye />}
                   </button>
                 </div>
-              )}
+                {errors.password && (
+                  <span className="error-text">{errors.password}</span>
+                )}
+              </div>
 
-              {emailVerified && (
-                <>
-                  {/* NEW PASSWORD */}
-                  <div className="form-group">
-                    <div className="password-input-wrapper">
-                      <input
-                        type={showPassword ? "text" : "password"}
-                        name="password"
-                        placeholder="New Password"
-                        value={formData.password}
-                        onChange={handleChange}
-                      />
-                      <button
-                        type="button"
-                        className="eye-btn"
-                        onClick={() => setShowPassword(!showPassword)}
-                      >
-                        {showPassword ? <FaEyeSlash /> : <FaEye />}
-                      </button>
-                    </div>
-                    {errors.password && (
-                      <span className="error-text">{errors.password}</span>
-                    )}
-                  </div>
+              <div className="password-tips vertical">
+                <p className={passwordRules.length ? "valid" : ""}>
+                  {authPageData.passwordTips[0]?.text}
+                </p>
+                <p className={passwordRules.uppercase ? "valid" : ""}>
+                  {authPageData.passwordTips[1]?.text}
+                </p>
+                <p className={passwordRules.number ? "valid" : ""}>
+                  {authPageData.passwordTips[2]?.text}
+                </p>
+                <p className={passwordRules.symbol ? "valid" : ""}>
+                  {authPageData.passwordTips[3]?.text}
+                </p>
+              </div>
 
-                  {/* PASSWORD RULES */}
-                  <div className="password-tips vertical">
-                    <p className={passwordRules.length ? "valid" : ""}>
-                      ✓ 8 characters
-                    </p>
-                    <p className={passwordRules.uppercase ? "valid" : ""}>
-                      ✓ One uppercase
-                    </p>
-                    <p className={passwordRules.number ? "valid" : ""}>
-                      ✓ One number
-                    </p>
-                    <p className={passwordRules.symbol ? "valid" : ""}>
-                      ✓ One special symbol
-                    </p>
-                  </div>
-
-                  {/* CONFIRM PASSWORD */}
-                  <div className="form-group">
-                    <div className="password-input-wrapper">
-                      <input
-                        type={showConfirmPassword ? "text" : "password"}
-                        name="confirmPassword"
-                        placeholder="Confirm Password"
-                        value={formData.confirmPassword}
-                        onChange={handleChange}
-                      />
-                      <button
-                        type="button"
-                        className="eye-btn"
-                        onClick={() =>
-                          setShowConfirmPassword(!showConfirmPassword)
-                        }
-                      >
-                        {showConfirmPassword ? <FaEyeSlash /> : <FaEye />}
-                      </button>
-                    </div>
-                    {errors.confirmPassword && (
-                      <span className="error-text">
-                        {errors.confirmPassword}
-                      </span>
-                    )}
-                  </div>
-
+              <div className="form-group">
+                <div className="password-input-wrapper">
+                  <input
+                    type={showConfirmPassword ? "text" : "password"}
+                    name="confirmPassword"
+                    placeholder={authPageData.confirmPasswordPlaceholder}
+                    value={formData.confirmPassword}
+                    onChange={handleChange}
+                  />
                   <button
                     type="button"
-                    className="setpass-btn"
-                    onClick={handleSetNewPassword}
+                    className="eye-btn"
+                    onClick={() =>
+                      setShowConfirmPassword(!showConfirmPassword)
+                    }
                   >
-                    Update Password
+                    {showConfirmPassword ? <FaEyeSlash /> : <FaEye />}
                   </button>
-                </>
-              )}
+                </div>
+                {errors.confirmPassword && (
+                  <span className="error-text">
+                    {errors.confirmPassword}
+                  </span>
+                )}
+              </div>
+
+              <button
+                type="button"
+                className="setpass-btn"
+                onClick={handleResetPasswordSubmit}
+              >
+                {authPageData.updatePasswordButtonText}
+              </button>
             </>
+          ) : isForgot ? (
+            <div className="form-group">
+              <input
+                name="email"
+                placeholder={authPageData.registeredEmailPlaceholder}
+                value={formData.email}
+                onChange={handleChange}
+              />
+              {errors.email && (
+                <span className="error-text">{errors.email}</span>
+              )}
+              <button
+                type="button"
+                className="verify-btn"
+                onClick={handleForgotPasswordSend}
+              >
+                {authPageData.verifyEmailButtonText}
+              </button>
+            </div>
           ) : (
             <>
-              {/* LOGIN / SIGNUP FLOW */}
               {!isLogin && (
                 <div className="form-group">
                   <input
                     name="name"
-                    placeholder="Full Name"
+                    placeholder={authPageData.namePlaceholder}
                     value={formData.name}
                     onChange={handleChange}
                   />
@@ -415,7 +367,7 @@ const AuthPage = () => {
               <div className="form-group">
                 <input
                   name="email"
-                  placeholder="Email Address"
+                  placeholder={authPageData.emailPlaceholder}
                   value={formData.email}
                   onChange={handleChange}
                 />
@@ -429,7 +381,7 @@ const AuthPage = () => {
                   <input
                     type={showPassword ? "text" : "password"}
                     name="password"
-                    placeholder="Password"
+                    placeholder={authPageData.passwordPlaceholder}
                     value={formData.password}
                     onChange={handleChange}
                   />
@@ -449,7 +401,7 @@ const AuthPage = () => {
               {isLogin && (
                 <div className="forgot-password">
                   <button type="button" onClick={handleForgotPassword}>
-                    Forgot Password?
+                    {authPageData.forgotPasswordText}
                   </button>
                 </div>
               )}
@@ -457,16 +409,16 @@ const AuthPage = () => {
               {!isLogin && (
                 <div className="password-tips vertical">
                   <p className={passwordRules.length ? "valid" : ""}>
-                    ✓ 8 characters
+                    {authPageData.passwordTips[0]?.text}
                   </p>
                   <p className={passwordRules.uppercase ? "valid" : ""}>
-                    ✓ One uppercase
+                    {authPageData.passwordTips[1]?.text}
                   </p>
                   <p className={passwordRules.number ? "valid" : ""}>
-                    ✓ One number
+                    {authPageData.passwordTips[2]?.text}
                   </p>
                   <p className={passwordRules.symbol ? "valid" : ""}>
-                    ✓ One special symbol
+                    {authPageData.passwordTips[3]?.text}
                   </p>
                 </div>
               )}
@@ -477,7 +429,7 @@ const AuthPage = () => {
                     <input
                       type={showConfirmPassword ? "text" : "password"}
                       name="confirmPassword"
-                      placeholder="Confirm Password"
+                      placeholder={authPageData.confirmPasswordPlaceholder}
                       value={formData.confirmPassword}
                       onChange={handleChange}
                     />
@@ -499,7 +451,6 @@ const AuthPage = () => {
                 </div>
               )}
 
-              {/* Terms & Conditions – only on Sign Up */}
               {!isLogin && (
                 <div>
                   <div className="terms-box">
@@ -518,9 +469,9 @@ const AuthPage = () => {
                       }}
                     />
                     <label htmlFor="terms">
-                      I agree to the{" "}
+                      {authPageData.termsTextPrefix}{" "}
                       <a href="/terms" target="_blank" rel="noreferrer">
-                        Terms & Conditions
+                        {authPageData.termsLinkText}
                       </a>
                     </label>
                   </div>
@@ -531,20 +482,22 @@ const AuthPage = () => {
               )}
 
               <button type="submit" disabled={loading}>
-                {isLogin ? "Login" : "Sign Up"}
+                {isLogin
+                  ? authPageData.loginButtonText
+                  : authPageData.signupButtonText}
               </button>
 
               <div className="google-auth">
                 <button type="button" className="google-btn">
                   <FcGoogle size={20} />
-                  <span>Continue with Google</span>
+                  <span>{authPageData.googleButtonText}</span>
                 </button>
               </div>
             </>
           )}
         </form>
 
-        {!isForgot && (
+        {!isForgot && !resetToken && (
           <div className="toggle-login">
             <button
               onClick={() => {
@@ -562,36 +515,27 @@ const AuthPage = () => {
               }}
             >
               {isLogin
-                ? "Don't have an account? Sign Up"
-                : "Already registered? Login"}
+                ? authPageData.signupToggleText
+                : authPageData.loginToggleText}
             </button>
           </div>
         )}
 
-        {isForgot ? (
+        {(isForgot || resetToken) ? (
           <div className="back-login">
             <button
               type="button"
               onClick={() => {
-                setIsForgot(false);
-                setEmailVerified(false);
-                setErrors({});
-                setFormData({
-                  email: "",
-                  password: "",
-                  confirmPassword: "",
-                  name: "",
-                });
-                setPasswordRules(initialPasswordRules);
-                setAcceptedTerms(false);
+                navigate("/auth");
+                window.location.reload();
               }}
             >
-              Back to Login
+              {authPageData.backToLoginText}
             </button>
           </div>
         ) : (
           <div className="back-home">
-            <Link to="/"> Back to Home</Link>
+            <Link to="/">{authPageData.backToHomeText}</Link>
           </div>
         )}
       </div>

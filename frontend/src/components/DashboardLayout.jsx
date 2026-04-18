@@ -20,7 +20,8 @@ const DashboardLayout = ({ children }) => {
   const { user, logout } = useAuth();
   const location = useLocation();
 
-  // ✅ Initialize from sessionStorage (persists across route changes)
+  const [layoutData, setLayoutData] = useState(null);
+
   const [isSidebarOpen, setIsSidebarOpen] = useState(() => {
     if (typeof window !== "undefined") {
       const saved = sessionStorage.getItem("dashboardSidebarOpen");
@@ -32,14 +33,19 @@ const DashboardLayout = ({ children }) => {
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
   const { isDark } = useTheme();
 
-  // Handle resize for mobile responsiveness
+  useEffect(() => {
+    fetch("http://localhost:5000/api/dashboard-layout")
+      .then((res) => res.json())
+      .then((data) => setLayoutData(data))
+      .catch((err) => console.log("Fetch error:", err));
+  }, []);
+
   useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth <= 768);
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  // Reset body styles
   useEffect(() => {
     document.body.style.margin = "0";
     document.body.style.padding = "0";
@@ -52,52 +58,37 @@ const DashboardLayout = ({ children }) => {
     };
   }, []);
 
-  // Apply theme class to body
   useEffect(() => {
     document.body.classList.remove("light", "dark");
     document.body.classList.add(isDark ? "dark" : "light");
     localStorage.setItem("theme", isDark ? "dark" : "light");
   }, [isDark]);
 
-  // ✅ NEW: Clear sidebar state when component unmounts
-useEffect(() => {
-  return () => {
-    // Jab DashboardLayout unmount ho, sidebar state clear kar do
-    sessionStorage.removeItem("dashboardSidebarOpen");
-  };
-}, []);
+  // useEffect(() => {
+  //   return () => {
+  //     sessionStorage.removeItem("dashboardSidebarOpen");
+  //   };
+  // }, []);
 
-  // ✅ Save sidebar state to sessionStorage on every change
   useEffect(() => {
     if (typeof window !== "undefined") {
       sessionStorage.setItem("dashboardSidebarOpen", JSON.stringify(isSidebarOpen));
     }
   }, [isSidebarOpen]);
 
-  const navigation = [
-  { name: "Dashboard", href: "/dashboard", icon: <LayoutDashboard size={20}/>, type: "link" },
-  { name: "Script Generator", href: "/tools/script-generator", icon: <Clapperboard size={20}/>, type: "link" },
-  { name: "Caption Generator", href: "/tools/caption-generator", icon: <MessageCircle size={20}/>, type: "link" },
-  { name: "Thumbnail Editor", href: "/tools/thumbnail-editor", icon: <Image size={20}/>, type: "link" },
-  { name: "Home", href: "/", icon: <Home size={20}/>, type: "link" },
-];
-
-const bottomNavigation = [
-  {
-    name: "Upgrade Plan",
-    href: "/pricing",
-    icon: <Crown size={20} />,
-    type: "link",
-    special: "upgrade"
-  },
-  {
-    name: "Sign Out",
-    href: "#",
-    icon: <LogOut size={20} />,
-    type: "button",
-    special: "logout"
+  if (!layoutData) {
+    return <div>Loading...</div>;
   }
-];
+
+  const iconMap = {
+    Home: <Home size={20} />,
+    Clapperboard: <Clapperboard size={20} />,
+    MessageCircle: <MessageCircle size={20} />,
+    Image: <Image size={20} />,
+    LayoutDashboard: <LayoutDashboard size={20} />,
+    Crown: <Crown size={20} />,
+    LogOut: <LogOut size={20} />,
+  };
 
   const isActive = (path) => location.pathname === path;
 
@@ -122,11 +113,11 @@ const bottomNavigation = [
   const renderNavItem = (item, index) => {
     const active = isActive(item.href);
     const ItemComponent = item.type === "link" ? Link : "button";
+
     const itemProps =
       item.type === "link"
         ? {
             to: item.href,
-            // ✅ MOBILE: Auto-close sidebar on link click
             onClick: () => {
               if (isMobile) {
                 setIsSidebarOpen(false);
@@ -186,7 +177,7 @@ const bottomNavigation = [
             justifyContent: "center",
           }}
         >
-          {item.icon}
+          {iconMap[item.icon]}
         </span>
         <span
           style={{
@@ -200,7 +191,6 @@ const bottomNavigation = [
     );
   };
 
-  // Sidebar width
   const sidebarWidth = isSidebarOpen ? 300 : 80;
   const sidebarMobileWidth = 280;
 
@@ -307,7 +297,6 @@ const bottomNavigation = [
         left: 0,
       }}
     >
-      {/* Mobile Overlay */}
       {isMobile && isSidebarOpen && (
         <div
           onClick={() => setIsSidebarOpen(false)}
@@ -320,9 +309,7 @@ const bottomNavigation = [
         />
       )}
 
-      {/* Sidebar */}
       <aside style={sidebarStyle}>
-        {/* Logo + Toggle Icon */}
         <div
           style={{
             padding: "1.5rem",
@@ -347,16 +334,14 @@ const bottomNavigation = [
             }}
           >
             <span style={{ fontSize: "1.4rem" }}>
-              {isSidebarOpen ? <X size={22}/> : <Menu size={22}/>}
+              {isSidebarOpen ? <X size={22} /> : <Menu size={22} />}
             </span>
-            {isSidebarOpen && <span>Creator Tools</span>}
+            {isSidebarOpen && <span>{layoutData.sidebarTitle}</span>}
           </div>
         </div>
 
-        {/* User Info */}
         {renderUserNameChar()}
 
-        {/* Navigation */}
         <div
           style={{
             flex: 1,
@@ -377,10 +362,9 @@ const bottomNavigation = [
               minHeight: 0,
             }}
           >
-            {navigation.map((item, index) => renderNavItem(item, index))}
+            {layoutData.navigation.map((item, index) => renderNavItem(item, index))}
           </div>
 
-          {/* Bottom Navigation */}
           <div
             style={{
               marginTop: "auto",
@@ -391,16 +375,14 @@ const bottomNavigation = [
               flexShrink: 0,
             }}
           >
-            {bottomNavigation.map((item, index) =>
+            {layoutData.bottomNavigation.map((item, index) =>
               renderNavItem(item, index + 100)
             )}
           </div>
         </div>
       </aside>
 
-      {/* Main Content */}
       <main style={mainContentStyle}>
-        {/* Top Bar */}
         <header
           style={{
             display: "flex",
@@ -416,7 +398,6 @@ const bottomNavigation = [
             marginLeft: "20px",
           }}
         >
-          {/* Left side - Mobile Toggle Button */}
           <div style={{ display: "flex", alignItems: "center" }}>
             {isMobile && (
               <button
@@ -434,7 +415,7 @@ const bottomNavigation = [
                 }}
                 aria-label="Open sidebar"
               >
-                <Menu size={22}/>
+                <Menu size={22} />
               </button>
             )}
 
@@ -445,12 +426,11 @@ const bottomNavigation = [
                 color: "var(--text-main)",
               }}
             >
-              Dashboard
+              {layoutData.topbarTitle}
             </span>
           </div>
         </header>
 
-        {/* Page Content */}
         <div
           style={{
             flex: 1,

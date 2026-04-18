@@ -14,8 +14,8 @@ import {
 } from "lucide-react";
 
 const Slidebar = () => {
-
   const [isOpen, setIsOpen] = useState(false);
+  const [slidebarData, setSlidebarData] = useState(null);
 
   const location = useLocation();
   const { isDark, toggleTheme } = useTheme();
@@ -34,7 +34,13 @@ const Slidebar = () => {
   };
 
   useEffect(() => {
+    fetch("http://localhost:5000/api/slidebar")
+      .then((res) => res.json())
+      .then((data) => setSlidebarData(data))
+      .catch((err) => console.log("Fetch error:", err));
+  }, []);
 
+  useEffect(() => {
     const handleEscape = (event) => {
       if (event.key === "Escape") {
         closeSidebar();
@@ -46,11 +52,9 @@ const Slidebar = () => {
     return () => {
       document.removeEventListener("keydown", handleEscape);
     };
-
   }, []);
 
   useEffect(() => {
-
     if (isOpen) {
       document.body.style.overflow = "hidden";
       document.body.classList.add("sidebar-open");
@@ -58,18 +62,27 @@ const Slidebar = () => {
       document.body.style.overflow = "";
       document.body.classList.remove("sidebar-open");
     }
-
   }, [isOpen]);
 
-  const allowedRoutes = ["/", "/features", "/pricing", "/support"];
+  if (!slidebarData) {
+    return <div>Loading...</div>;
+  }
 
-  if (!allowedRoutes.includes(location.pathname.toLowerCase())) {
+  if (!slidebarData.allowedRoutes.includes(location.pathname.toLowerCase())) {
     return null;
   }
 
+  const iconMap = {
+    Home: <Home size={18} />,
+    Sparkles: <Sparkles size={18} />,
+    IndianRupee: <IndianRupee size={18} />,
+    LifeBuoy: <LifeBuoy size={18} />,
+    LayoutDashboard: <LayoutDashboard size={18} />,
+    Rocket: <Rocket size={18} style={{ marginRight: "6px" }} />,
+  };
+
   return (
     <>
-      {/* toggle button */}
       <button
         className={`sidebar-toggle ${isOpen ? "active" : ""}`}
         onClick={toggleSidebar}
@@ -79,7 +92,6 @@ const Slidebar = () => {
         <span></span>
       </button>
 
-      {/* overlay */}
       {isOpen && (
         <div
           className="sidebar-overlay active"
@@ -87,68 +99,26 @@ const Slidebar = () => {
         />
       )}
 
-      {/* sidebar */}
       <aside className={`sidebar ${isOpen ? "open" : ""}`}>
-
         <div className="sidebar-header">
-          <h2>Creator Tool</h2>
+          <h2>{slidebarData.title}</h2>
         </div>
 
         <nav className="sidebar-nav">
+          {slidebarData.navLinks.map((link, index) => (
+            <NavLink
+              key={index}
+              to={link.path}
+              className={({ isActive }) =>
+                `nav-link ${isActive ? "active" : ""}`
+              }
+              onClick={closeSidebar}
+            >
+              {iconMap[link.icon]} <span>{link.label}</span>
+            </NavLink>
+          ))}
 
-          <NavLink
-            to="/"
-            className={({ isActive }) =>
-              `nav-link ${isActive ? "active" : ""}`
-            }
-            onClick={closeSidebar}
-          >
-            <Home size={18} /> <span>Home</span>
-          </NavLink>
-
-          <NavLink
-            to="/features"
-            className={({ isActive }) =>
-              `nav-link ${isActive ? "active" : ""}`
-            }
-            onClick={closeSidebar}
-          >
-            <Sparkles size={18} /> <span>Features</span>
-          </NavLink>
-
-          <NavLink
-            to="/pricing"
-            className={({ isActive }) =>
-              `nav-link ${isActive ? "active" : ""}`
-            }
-            onClick={closeSidebar}
-          >
-            <IndianRupee size={18} /> <span>Pricing</span>
-          </NavLink>
-
-          <NavLink
-            to="/support"
-            className={({ isActive }) =>
-              `nav-link ${isActive ? "active" : ""}`
-            }
-            onClick={closeSidebar}
-          >
-            <LifeBuoy size={18} /> <span>Support</span>
-          </NavLink>
-
-          <NavLink
-            to="/dashboard"
-            className={({ isActive }) =>
-              `nav-link ${isActive ? "active" : ""}`
-            }
-            onClick={closeSidebar}
-          >
-            <LayoutDashboard size={18} /> <span>Dashboard</span>
-          </NavLink>
-
-          {/* theme toggle */}
           <div className="theme-toggle-static">
-
             <div
               style={{
                 padding: "0.75rem 1rem",
@@ -169,27 +139,23 @@ const Slidebar = () => {
                   fontWeight: 500,
                 }}
               >
-                Theme
+                {slidebarData.themeLabel}
               </span>
 
               <ThemeToggle
                 isDark={isDark}
                 onToggle={handleThemeToggle}
               />
-
             </div>
-
           </div>
-
         </nav>
 
         <div className="sidebar-footer">
           <button className="logout-btn" onClick={closeSidebar}>
-            <Rocket size={18} style={{ marginRight: "6px" }} />
-            Get Started
+            {iconMap[slidebarData.footerButtonIcon]}
+            {slidebarData.footerButtonText}
           </button>
         </div>
-
       </aside>
     </>
   );
